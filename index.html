@@ -178,6 +178,9 @@ p{max-width:68ch}
 .result output{display:block;font-variation-settings:"wdth" 118;font-weight:750;font-size:clamp(1.9rem,3.6vw,2.8rem);line-height:1.1;color:var(--blue);font-variant-numeric:tabular-nums}
 .memorial .note{margin:16px 0 24px;max-width:none}
 .memorial .btn{width:100%}
+.auto{display:flex;align-items:baseline;gap:9px;font-size:.88rem;color:var(--ink-soft);margin:-8px 0 22px;max-width:none}
+.auto b{font-weight:600;color:var(--ink)}
+.auto .dot{flex:none;width:8px;height:8px;border-radius:50%;background:#1FAF55;box-shadow:0 0 0 3px rgba(31,175,85,.2);translate:0 -1px}
 
 /* ---------- Projetos ---------- */
 .filters{display:flex;flex-wrap:wrap;gap:8px}
@@ -519,7 +522,8 @@ p{max-width:68ch}
           <small>Faixa estimada da obra completa</small>
           <output id="m-faixa">–</output>
         </div>
-        <p class="note">O CUB não inclui fundações especiais, projetos, taxas e alguns acabamentos. Por isso a faixa soma de 15% a 35% sobre o custo básico. É uma estimativa, não um orçamento. CUB/PR de <span id="m-mes"></span>, Sinduscon-PR.</p>
+        <p class="note">O CUB não inclui fundações especiais, projetos, taxas e alguns acabamentos. Por isso a faixa soma de 15% a 35% sobre o custo básico. É uma estimativa, não um orçamento.</p>
+        <p class="auto"><span class="dot" aria-hidden="true"></span>CUB/PR de <b id="m-mes"></b> (Sinduscon-PR), atualizado automaticamente. Última verificação em <b id="m-verif"></b>.</p>
         <a class="btn btn-wa" id="sim-wa" href="#" target="_blank" rel="noopener">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .3-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 .9c.3.2.5.2.5.4.1.1.1.7-.1 1.3z"/></svg>
           Enviar esta simulação pelo WhatsApp
@@ -590,8 +594,8 @@ p{max-width:68ch}
       <div class="textos">
         <div class="t-pai">
           <h2 class="h-section">De pai para filho</h2>
-          <p class="lead">Antes da Construmendes, havia o mestre. Dalcy Mendes Santos, pai de Rodrigo, deixou na família o exemplo de trabalho sério e palavra cumprida.</p>
-          <p class="lead">É esse exemplo que segue em cada obra que leva o nome Mendes.</p>
+          <p class="lead">Rodrigo F. Mendes Santos é filho de Dalcy Mendes Santos (1929–2022).</p>
+          <p class="lead">O nome da família está em cada obra da Construmendes.</p>
         </div>
         <div class="t-filho">
           <h2 class="h-section">Quem assina a sua obra</h2>
@@ -739,11 +743,18 @@ if ('IntersectionObserver' in window) {
 
 /* Simulador CUB/PR — atualizar valores todo mês (fonte: sindusconpr.com.br) */
 const CUB = {
-  mes: 'setembro/2026',
+  mes: 'setembro/2026', verificado: '2026-11-28',
   res: { baixo: 2681.59, normal: 3365.21, alto: 4109.51, nome: 'R-1 (residência unifamiliar)' },
   com: { normal: 2674.19, alto: 2969.34, nome: 'CSL-8 (comercial salas e lojas)' },
   gal: { unico: 1475.96, nome: 'GI (galpão industrial)' }
 };
+/* Valores atualizados automaticamente toda semana em data/cub.json (GitHub Actions) */
+fetch('data/cub.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(j => {
+  if (!j) return;
+  CUB.mes = j.ref; CUB.verificado = j.verificado_em;
+  Object.assign(CUB.res, j.valores.res); Object.assign(CUB.com, j.valores.com); Object.assign(CUB.gal, j.valores.gal);
+  calc();
+}).catch(() => {});
 const brl = v => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
 const brl2 = v => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 const rng = $('#area-r'), num = $('#area-n');
@@ -765,6 +776,7 @@ function calc() {
   $('#m-base').textContent = brl(base);
   $('#m-faixa').textContent = area ? brl(base * 1.15) + ' a ' + brl(base * 1.35) : '–';
   $('#m-mes').textContent = CUB.mes;
+  $('#m-verif').textContent = CUB.verificado.split('-').reverse().join('/');
   const txt = `Olá! Fiz uma simulação no site da Construmendes:\n\n• Tipo: ${$('input[name=tipo]:checked + label').textContent}\n• Padrão: ${tipo === 'gal' ? '-' : $('input[name=padrao]:checked + label').textContent}\n• Área: ${area} m²\n• Estimativa: ${$('#m-faixa').textContent}\n\nGostaria de conversar sobre um orçamento.`;
   $('#sim-wa').href = `https://wa.me/${WA}?text=` + encodeURIComponent(txt);
 }

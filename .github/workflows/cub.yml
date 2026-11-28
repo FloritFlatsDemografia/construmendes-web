@@ -1,0 +1,27 @@
+name: Atualizar CUB/PR
+
+on:
+  schedule:
+    - cron: "17 11 * * 1"   # toda segunda-feira, 08:17 em Brasília
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  cub:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pypdf
+      - run: python scripts/atualizar_cub.py
+      - name: Salvar alterações
+        run: |
+          git config user.name "cub-bot"
+          git config user.email "cub-bot@users.noreply.github.com"
+          git add data/cub.json
+          git diff --cached --quiet || git commit -m "CUB/PR: verificação automática $(date +%F)"
+          git push

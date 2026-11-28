@@ -1,0 +1,12 @@
+{
+  "ano": 2026,
+  "mes": 9,
+  "ref": "setembro/2026",
+  "fonte": "https://sindusconpr.com.br/wp-content/uploads/2026/10/2026-9-Tabela-CUB-m2.pdf",
+  "valores": {
+    "res": {"baixo": 2681.59, "normal": 3365.21, "alto": 4109.51},
+    "com": {"normal": 2674.19, "alto": 2969.34},
+    "gal": {"unico": 1475.96}
+  },
+  "verificado_em": "2026-11-28"
+}
