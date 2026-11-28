@@ -155,6 +155,78 @@ p{max-width:68ch}
 @keyframes disco{to{transform:scale(1)}}
 html.intro-on body{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.intro{display:none}}
+/* ===== Obra que sobe com o scroll ===== */
+.obra-sobe{position:relative;height:420vh;background:#F4F7F9}
+.obra-sobe::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(2,125,195,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(2,125,195,.07) 1px,transparent 1px);background-size:28px 28px;pointer-events:none}
+.obra-palco{position:sticky;top:74px;height:calc(100svh - 74px);display:flex;align-items:center}
+.obra-grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:var(--gut);align-items:center;width:100%}
+.obra-txt h2{margin-bottom:10px}
+.obra-txt .lead{margin-bottom:28px}
+.etapas{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.etapas li{display:grid;grid-template-columns:34px 1fr;padding:14px 0;border-bottom:1px solid var(--line);opacity:.38;transition:opacity .35s ease}
+.etapas li b{display:block;font-size:1.05rem}
+.etapas li i{font-style:normal;color:var(--blue);font-weight:700}
+.etapas li p{grid-column:2;margin:4px 0 0;color:var(--ink-soft);font-size:.95rem;line-height:1.5;max-height:0;overflow:hidden;transition:max-height .4s ease}
+.etapas li.on{opacity:1}
+.etapas li.on p{max-height:120px}
+.obra-barra{height:3px;background:var(--line);margin-top:18px;position:relative;overflow:hidden}
+.obra-barra span{position:absolute;inset:0;background:var(--blue);transform-origin:left;transform:scaleX(var(--p,0))}
+.casa-svg{width:100%;height:auto;max-height:calc(100svh - 140px);display:block;overflow:visible}
+.casa-svg path{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:var(--o,1)}
+.casa-svg .fase[data-f="0"] path{stroke:#6B7A88}
+.casa-svg .fase[data-f="4"] path{stroke:var(--blue-deep);stroke-width:1.3}
+.casa-svg path.pre{stroke:none;stroke-dasharray:none;opacity:var(--c,0);transition:opacity .2s}
+.casa-svg path.vidro{fill:rgba(2,125,195,.16)}
+.casa-svg path.madeira{fill:rgba(142,50,32,.14)}
+.casa-svg text{font:600 13px Archivo,sans-serif;fill:var(--ink-soft);opacity:0;transition:opacity .4s}
+.obra-sobe[data-f="0"] .f0,.obra-sobe[data-f="1"] .f0{opacity:1}
+.obra-sobe[data-f="3"] .f3,.obra-sobe[data-f="4"] .f3,.obra-sobe[data-f="4"] .f4{opacity:1}
+@media (max-width:900px){
+  .obra-sobe{height:360vh}
+  .obra-grid{grid-template-columns:1fr;gap:14px}
+  .obra-txt .lead{display:none}
+  .obra-txt h2{font-size:1.7rem;margin-bottom:14px}
+  .obra-palco{align-items:center}
+  .obra-desenho{margin-inline:calc(var(--gut) * -1)}
+  .etapas li{padding:9px 0}
+  .etapas li:not(.on){display:none}
+  .casa-svg{max-height:none}
+}
+@media (prefers-reduced-motion:reduce){.obra-sobe{height:auto}.obra-palco{position:static;height:auto;padding-block:72px}.casa-svg path{--o:0!important}.casa-svg path.pre{--c:1!important}.etapas li{opacity:1;display:grid!important}.etapas li p{max-height:none}}
+
+/* ===== Qual serviço eu preciso? ===== */
+.quiz{max-width:760px}
+.quiz-passo{display:none}
+.quiz-passo.on{display:block;animation:quizIn .35s ease}
+@keyframes quizIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.quiz-q{font-size:clamp(1.25rem,2.4vw,1.6rem);font-weight:700;margin:0 0 18px;font-variation-settings:"wdth" 108}
+.quiz-n{color:var(--blue);font-weight:600;font-size:.95rem;margin-bottom:8px;display:block}
+.quiz-ops{display:grid;gap:10px}
+.quiz-ops button{text-align:left;font:inherit;font-size:1.05rem;padding:16px 20px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;transition:border-color .2s,background .2s,transform .15s}
+.quiz-ops button::after{content:"";width:9px;height:9px;border-right:2px solid var(--blue);border-top:2px solid var(--blue);transform:rotate(45deg);flex:none}
+.quiz-ops button:hover,.quiz-ops button:focus-visible{border-color:var(--blue);background:#F2F8FC;transform:translateX(3px)}
+.quiz-trilha{display:flex;gap:6px;margin-bottom:26px}
+.quiz-trilha span{flex:1;height:3px;background:var(--line);transition:background .3s}
+.quiz-trilha span.on{background:var(--blue)}
+.quiz-res{border:1px solid var(--line);background:#fff;padding:28px}
+.quiz-res h3{font-size:1.5rem;margin:6px 0 10px}
+.quiz-res p{color:var(--ink-soft);margin:0 0 20px}
+.quiz-acoes{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.quiz-volta{background:none;border:0;color:var(--blue);font:inherit;font-weight:600;cursor:pointer;padding:8px 0;text-decoration:underline}
+
+/* ===== Ver em planta ===== */
+.planta-bt{position:fixed;left:20px;bottom:20px;z-index:60;display:flex;align-items:center;gap:8px;padding:10px 14px;background:#fff;border:1px solid var(--line);color:var(--ink);font:600 .85rem Archivo,sans-serif;cursor:pointer;box-shadow:0 6px 18px rgba(24,41,58,.12);transition:transform .2s}
+.planta-bt:hover{transform:translateY(-2px)}
+.planta-bt svg{width:18px;height:18px}
+@media (max-width:760px){.planta-bt{display:none}}
+html.planta{filter:grayscale(1) invert(1) sepia(1) hue-rotate(170deg) saturate(2.6) brightness(.92) contrast(1.15)}
+html.planta img,html.planta .maplibregl-canvas{filter:contrast(1.25) brightness(1.05)}
+.planta-grade{position:fixed;inset:0;z-index:400;pointer-events:none;opacity:0;transition:opacity .5s;background-image:linear-gradient(rgba(0,0,0,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.09) 1px,transparent 1px),linear-gradient(rgba(0,0,0,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.05) 1px,transparent 1px);background-size:120px 120px,120px 120px,24px 24px,24px 24px}
+html.planta .planta-grade{opacity:1}
+.planta-selo{position:fixed;right:24px;top:96px;z-index:401;pointer-events:none;border:1.5px solid #000;padding:8px 12px;font:600 .8rem Archivo,sans-serif;color:#000;background:transparent;opacity:0;transform:translateY(-6px);transition:.4s}
+html.planta .planta-selo{opacity:.75;transform:none}
+html.troca{transition:filter .6s ease}
+
 
 /* ---------- Header ---------- */
 .top{position:sticky;top:0;z-index:50;background:rgba(251,252,253,.94);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
@@ -705,6 +777,25 @@ html.intro-on body{overflow:hidden}
   </div>
 </section>
 
+<!-- OBRA QUE SOBE COM O SCROLL -->
+<section class="obra-sobe" id="obra-sobe" data-f="0" aria-label="Etapas de uma obra">
+  <div class="obra-palco"><div class="wrap obra-grid">
+    <div class="obra-txt">
+      <h2 class="h-section">Do terreno à entrega</h2>
+      <p class="lead">Role a página e veja a obra subir, etapa por etapa.</p>
+      <ol class="etapas">
+        <li class="on"><i>1</i><div><b>Fundação</b></div><p>Sondagem do terreno e fundações dimensionadas por engenheiro. É aqui que se evita a maioria dos problemas futuros.</p></li>
+        <li><i>2</i><div><b>Estrutura</b></div><p>Pilares, vigas e lajes conferidos com o projeto estrutural antes de cada concretagem.</p></li>
+        <li><i>3</i><div><b>Alvenaria e instalações</b></div><p>Paredes, elétrica e hidráulica executadas na ordem certa, sem quebra-quebra depois.</p></li>
+        <li><i>4</i><div><b>Cobertura</b></div><p>Laje, impermeabilização e platibanda: a casa protegida antes dos acabamentos.</p></li>
+        <li><i>5</i><div><b>Acabamento e entrega</b></div><p>Esquadrias, revestimentos e vistoria final. Você recebe a obra no prazo e no custo previsto.</p></li>
+      </ol>
+      <div class="obra-barra"><span></span></div>
+    </div>
+    <div class="obra-desenho"><svg class="casa-svg" viewBox="0 0 900 540" role="img" aria-label="Desenho de uma casa sendo construída em cinco etapas"><g class="cota-txt"><text x="400" y="548" text-anchor="middle" class="f0">fundação · sapatas e baldrame</text><text x="440" y="102" text-anchor="middle" class="f4">13,20 m</text><text x="826" y="158" class="f3">+7,20</text></g><g class="fase" data-f="0"><path pathLength="1" d="M30,430 L870,430"/><path pathLength="1" d="M168,442h64v26h-64Z"/><path pathLength="1" d="M190,468 L190,508"/><path pathLength="1" d="M210,468 L210,508"/><path pathLength="1" d="M368,442h64v26h-64Z"/><path pathLength="1" d="M390,468 L390,508"/><path pathLength="1" d="M410,468 L410,508"/><path pathLength="1" d="M568,442h64v26h-64Z"/><path pathLength="1" d="M590,468 L590,508"/><path pathLength="1" d="M610,468 L610,508"/><path pathLength="1" d="M180,420h440v22h-440Z"/><path pathLength="1" d="M60,522 L74,508"/><path pathLength="1" d="M96,522 L110,508"/><path pathLength="1" d="M132,522 L146,508"/><path pathLength="1" d="M168,522 L182,508"/><path pathLength="1" d="M204,522 L218,508"/><path pathLength="1" d="M240,522 L254,508"/><path pathLength="1" d="M276,522 L290,508"/><path pathLength="1" d="M312,522 L326,508"/><path pathLength="1" d="M348,522 L362,508"/><path pathLength="1" d="M384,522 L398,508"/><path pathLength="1" d="M420,522 L434,508"/><path pathLength="1" d="M456,522 L470,508"/><path pathLength="1" d="M492,522 L506,508"/><path pathLength="1" d="M528,522 L542,508"/><path pathLength="1" d="M564,522 L578,508"/><path pathLength="1" d="M600,522 L614,508"/><path pathLength="1" d="M636,522 L650,508"/><path pathLength="1" d="M672,522 L686,508"/><path pathLength="1" d="M708,522 L722,508"/><path pathLength="1" d="M744,522 L758,508"/><path pathLength="1" d="M780,522 L794,508"/><path pathLength="1" d="M816,522 L830,508"/><path pathLength="1" d="M852,522 L866,508"/><path pathLength="1" d="M168,530 L632,530"/><path pathLength="1" d="M168,524 L168,536"/><path pathLength="1" d="M632,524 L632,536"/></g><g class="fase" data-f="1"><path pathLength="1" d="M193,176h14v244h-14Z"/><path pathLength="1" d="M393,176h14v244h-14Z"/><path pathLength="1" d="M593,176h14v244h-14Z"/><path pathLength="1" d="M120,292h640v14h-640Z"/><path pathLength="1" d="M110,162h660v14h-660Z"/><path pathLength="1" d="M740,176 L740,292"/><path pathLength="1" d="M140,176 L140,292"/><path pathLength="1" d="M200,306 L214,320"/><path pathLength="1" d="M400,306 L414,320"/><path pathLength="1" d="M600,306 L586,320"/></g><g class="fase" data-f="2"><path pathLength="1" d="M180,306 L180,420"/><path pathLength="1" d="M620,306 L620,420"/><path pathLength="1" d="M232,322h150v98h-150Z"/><path pathLength="1" d="M432,334h150v66h-150Z"/><path pathLength="1" d="M130,176 L130,292"/><path pathLength="1" d="M750,176 L750,292"/><path pathLength="1" d="M160,198h350v74h-350Z"/><path pathLength="1" d="M540,190h200v96h-200Z"/><path pathLength="1" d="M214,360 L386,360"/><path pathLength="1" d="M440,300 L440,320"/><path pathLength="1" d="M300,320 L300,300"/><path pathLength="1" d="M520,410 L520,306"/></g><g class="fase" data-f="3"><path pathLength="1" d="M110,146h660v16h-660Z"/><path pathLength="1" d="M116,146 L116,130"/><path pathLength="1" d="M764,146 L764,130"/><path pathLength="1" d="M116,130 L764,130"/><path pathLength="1" d="M150,140 L730,140"/><path pathLength="1" d="M780,162 L820,162"/><path pathLength="1" d="M800,150 L800,174"/></g><g class="fase" data-f="4"><path class="pre vidro" d="M232,322h150v98h-150Z"/><path class="pre vidro" d="M432,334h150v66h-150Z"/><path class="pre vidro" d="M160,198h350v74h-350Z"/><path class="pre madeira" d="M540,190h200v96h-200Z"/><path pathLength="1" d="M270,322 L270,420"/><path pathLength="1" d="M307,322 L307,420"/><path pathLength="1" d="M345,322 L345,420"/><path pathLength="1" d="M482,334 L482,400"/><path pathLength="1" d="M532,334 L532,400"/><path pathLength="1" d="M218,198 L218,272"/><path pathLength="1" d="M277,198 L277,272"/><path pathLength="1" d="M336,198 L336,272"/><path pathLength="1" d="M395,198 L395,272"/><path pathLength="1" d="M453,198 L453,272"/><path pathLength="1" d="M552,192 L552,284"/><path pathLength="1" d="M564,192 L564,284"/><path pathLength="1" d="M576,192 L576,284"/><path pathLength="1" d="M588,192 L588,284"/><path pathLength="1" d="M600,192 L600,284"/><path pathLength="1" d="M612,192 L612,284"/><path pathLength="1" d="M624,192 L624,284"/><path pathLength="1" d="M636,192 L636,284"/><path pathLength="1" d="M648,192 L648,284"/><path pathLength="1" d="M660,192 L660,284"/><path pathLength="1" d="M672,192 L672,284"/><path pathLength="1" d="M684,192 L684,284"/><path pathLength="1" d="M696,192 L696,284"/><path pathLength="1" d="M708,192 L708,284"/><path pathLength="1" d="M720,192 L720,284"/><path pathLength="1" d="M732,192 L732,284"/><path pathLength="1" d="M250,340 L272,362"/><path pathLength="1" d="M452,350 L470,334"/><path pathLength="1" d="M180,230 L205,205"/><path pathLength="1" d="M120,292 L120,262"/><path pathLength="1" d="M120,262 L150,262"/><path pathLength="1" d="M70,430 L72,360 M72,380 C40,372 30,340 46,318 C42,292 70,276 90,290 C112,278 136,300 124,324 C138,348 116,376 72,372"/><path pathLength="1" d="M640,430 C640,412 660,404 672,414 C680,400 704,404 704,420 C716,418 722,426 720,430"/><path pathLength="1" d="M800,430 L806,404 L812,430 M806,404 L806,380 M806,388 L796,400 M806,388 L816,398"/><path pathLength="1" d="M806,366 m-7,0 a7,7 0 1,0 14,0 a7,7 0 1,0 -14,0"/><path pathLength="1" d="M110,112 L770,112"/><path pathLength="1" d="M110,106 L110,118"/><path pathLength="1" d="M770,106 L770,118"/></g></svg></div>
+  </div></div>
+</section>
+
 <!-- SIMULADOR -->
 <section class="sec alt fundo" id="simulador" style="--foto:url(img/galpao.webp)">
   <div class="wrap">
@@ -937,6 +1028,39 @@ html.intro-on body{overflow:hidden}
   </div>
 </section>
 
+<!-- QUAL SERVIÇO EU PRECISO -->
+<section class="sec" id="qual-servico">
+  <div class="wrap">
+    <div class="sec-head"><h2 class="h-section">Qual serviço eu preciso?</h2><p class="lead">Três perguntas rápidas e indicamos o caminho certo para a sua obra.</p></div>
+    <div class="quiz" id="quiz">
+      <div class="quiz-trilha" aria-hidden="true"><span class="on"></span><span></span><span></span></div>
+      <div class="quiz-passo on" data-q="fase">
+        <span class="quiz-n">Pergunta 1 de 3</span>
+        <p class="quiz-q">Em que momento está a sua obra?</p>
+        <div class="quiz-ops"><button type="button" data-v="terreno">Tenho o terreno, ainda sem projeto</button><button type="button" data-v="projeto">Já tenho o projeto pronto</button><button type="button" data-v="andamento">A obra já começou</button></div>
+      </div>
+      <div class="quiz-passo" data-q="quem">
+        <span class="quiz-n">Pergunta 2 de 3</span>
+        <p class="quiz-q">Quem vai construir?</p>
+        <div class="quiz-ops"><button type="button" data-v="tudo">Quero que alguém cuide de tudo para mim</button><button type="button" data-v="tenho">Já tenho construtora ou empreiteiro</button><button type="button" data-v="naosei">Ainda não sei</button></div>
+      </div>
+      <div class="quiz-passo" data-q="tipo">
+        <span class="quiz-n">Pergunta 3 de 3</span>
+        <p class="quiz-q">Que tipo de obra é?</p>
+        <div class="quiz-ops"><button type="button" data-v="Casa">Casa</button><button type="button" data-v="Obra comercial">Comercial (loja, escritório, clínica)</button><button type="button" data-v="Galpão ou obra industrial">Galpão ou industrial</button><button type="button" data-v="Reforma ou ampliação">Reforma ou ampliação</button></div>
+      </div>
+      <div class="quiz-passo" data-q="res" aria-live="polite">
+        <div class="quiz-res">
+          <span class="quiz-n">Nossa indicação</span>
+          <h3 id="quiz-titulo"></h3>
+          <p id="quiz-texto"></p>
+          <div class="quiz-acoes"><a class="btn btn-up" id="quiz-wa" href="#" target="_blank" rel="noopener">Falar com o engenheiro</a><a id="quiz-link" class="saiba" href="#">Ver o serviço</a><button type="button" class="quiz-volta" id="quiz-volta">Refazer</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- CONTATO -->
 <section class="sec alt fundo" id="contato" style="--foto:url(img/obra-fachada.webp)">
   <div class="wrap">
@@ -1001,11 +1125,13 @@ html.intro-on body{overflow:hidden}
     </div>
     <div class="legal">
       <span>© <span id="ano2"></span> Construmendes Engenharia Ltda.</span>
-      <span class="legal-links"><a href="gerenciamento-de-obras-londrina.html">Gerenciamento de obras</a><a href="orcamento-de-obra-londrina.html">Orçamento de obra</a><a href="fiscalizacao-de-obra-londrina.html">Fiscalização de obra</a><a href="quanto-custa-construir-em-londrina.html">Quanto custa construir</a><a href="checklist-antes-de-construir.html">Checklist antes de construir</a><a href="privacidade.html">Política de privacidade</a><a href="https://www.instagram.com/construmendesengenharia/" target="_blank" rel="noopener">Instagram</a></span>
+      <span class="legal-links"><a href="gerenciamento-de-obras-londrina.html">Gerenciamento de obras</a><a href="orcamento-de-obra-londrina.html">Orçamento de obra</a><a href="fiscalizacao-de-obra-londrina.html">Fiscalização de obra</a><a href="quanto-custa-construir-em-londrina.html">Quanto custa construir</a><a href="checklist-antes-de-construir.html">Checklist antes de construir</a><a href="#" id="planta-link">Ver o site em planta</a><a href="privacidade.html">Política de privacidade</a><a href="https://www.instagram.com/construmendesengenharia/" target="_blank" rel="noopener">Instagram</a></span>
     </div>
   </div>
 </footer>
 
+<button class="planta-bt" id="planta-bt" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 4h18v16H3z M3 9h7v11 M10 9V4 M14 20v-6h7"/></svg><span>Ver em planta</span></button>
+<div class="planta-grade" aria-hidden="true"></div><div class="planta-selo" aria-hidden="true">MODO PLANTA · CONSTRUMENDES · ESC 1:100</div>
 <a class="wa" href="https://wa.me/5543991174505?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20falar%20sobre%20uma%20obra." target="_blank" rel="noopener" aria-label="Conversar no WhatsApp">
   <svg width="30" height="30" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .3-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 .9c.3.2.5.2.5.4.1.1.1.7-.1 1.3z"/></svg>
 </a>
@@ -1304,6 +1430,72 @@ $('#form').addEventListener('submit', e => {
   const txt = `Olá! Vim pelo site da Construmendes.\n\n*Nome:* ${v('#f-nome')}\n*Cidade da obra:* ${v('#f-cidade') || '-'}\n*Tipo:* ${v('#f-tipo')}\n\n${v('#f-msg')}`;
   window.open(`https://wa.me/${WA}?text=` + encodeURIComponent(txt), '_blank', 'noopener');
 });
+</script>
+
+<script>
+/* Obra que sobe com o scroll */
+(function(){
+  var sec=document.getElementById('obra-sobe'); if(!sec) return;
+  var fases=[].slice.call(sec.querySelectorAll('.fase')), lis=[].slice.call(sec.querySelectorAll('.etapas li')), barra=sec.querySelector('.obra-barra');
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var atual=-1, pedido=false;
+  function quadro(){
+    pedido=false;
+    var r=sec.getBoundingClientRect(), total=r.height-innerHeight*0.9;
+    var p=Math.min(1,Math.max(0,(-r.top+innerHeight*0.15)/total));
+    barra.style.setProperty('--p',p.toFixed(3));
+    var x=p*5;
+    fases.forEach(function(g,i){
+      var lp=Math.min(1,Math.max(0,(x-i)/0.85));
+      g.style.setProperty('--o',(1-lp).toFixed(3));
+      if(i===4) g.style.setProperty('--c',Math.max(0,(lp-0.6)/0.4).toFixed(3));
+    });
+    var f=Math.min(4,Math.floor(x));
+    if(f!==atual){atual=f;sec.setAttribute('data-f',f);lis.forEach(function(li,i){li.classList.toggle('on',i===f)});}
+  }
+  function pedir(){if(!pedido){pedido=true;requestAnimationFrame(quadro)}}
+  addEventListener('scroll',pedir,{passive:true}); addEventListener('resize',pedir); quadro();
+})();
+
+/* Qual serviço eu preciso? */
+(function(){
+  var q=document.getElementById('quiz'); if(!q) return;
+  var passos=[].slice.call(q.querySelectorAll('.quiz-passo')), trilha=[].slice.call(q.querySelectorAll('.quiz-trilha span')), r={}, n=0;
+  var SERV={
+    ger:['Gerenciamento completo da obra','Cuidamos de tudo: orçamento, planejamento, contratação, acompanhamento de custo e fiscalização, com engenheiro responsável do início ao fim.','gerenciamento-de-obras-londrina.html','gerenciamento completo'],
+    orc:['Orçamento de obra','Antes de fechar contrato, um orçamento detalhado item a item mostra quanto a obra vai custar de verdade e serve de referência para comparar propostas.','orcamento-de-obra-londrina.html','orçamento de obra'],
+    fis:['Fiscalização de obra','Um engenheiro do seu lado conferindo se o que está sendo executado segue o projeto e as normas, antes de cada pagamento.','fiscalizacao-de-obra-londrina.html','fiscalização de obra'],
+    orcfis:['Orçamento + fiscalização','Primeiro um orçamento independente para avaliar a proposta da sua construtora; depois, vistorias periódicas para garantir que a obra saia como foi contratada.','fiscalizacao-de-obra-londrina.html','orçamento e fiscalização']
+  };
+  var TXT={terreno:'tenho o terreno, ainda sem projeto',projeto:'já tenho o projeto pronto',andamento:'a obra já começou',tudo:'quero que alguém cuide de tudo',tenho:'já tenho construtora ou empreiteiro',naosei:'ainda não sei quem vai construir'};
+  function ir(i){n=i;passos.forEach(function(p,k){p.classList.toggle('on',k===i)});trilha.forEach(function(t,k){t.classList.toggle('on',k<=Math.min(i,2))});var b=passos[i].querySelector('button,a');if(b&&i>0)b.focus({preventScroll:true});}
+  function resultado(){
+    var k = r.quem==='tudo' ? 'ger' : r.quem==='tenho' ? (r.fase==='andamento'?'fis':'orcfis') : (r.fase==='andamento'?'fis':'orc');
+    var s=SERV[k];
+    document.getElementById('quiz-titulo').textContent=s[0];
+    document.getElementById('quiz-texto').textContent=s[1];
+    var l=document.getElementById('quiz-link'); l.href=s[2]; l.textContent='Ver como funciona';
+    var msg='Olá! Fiz o teste no site e a indicação foi '+s[3]+'. Minha obra: '+r.tipo+'; '+TXT[r.fase]+'; '+TXT[r.quem]+'. Podemos conversar?';
+    document.getElementById('quiz-wa').href='https://wa.me/5543991174505?text='+encodeURIComponent(msg);
+    ir(3);
+  }
+  q.addEventListener('click',function(e){
+    var b=e.target.closest('.quiz-ops button'); if(!b) return;
+    r[b.closest('.quiz-passo').getAttribute('data-q')]=b.getAttribute('data-v');
+    if(n<2) ir(n+1); else resultado();
+  });
+  document.getElementById('quiz-volta').addEventListener('click',function(){r={};ir(0);});
+})();
+
+/* Ver em planta */
+(function(){
+  var H=document.documentElement, bt=document.getElementById('planta-bt'), lk=document.getElementById('planta-link');
+  function alterna(e){ if(e) e.preventDefault(); H.classList.add('troca'); var on=H.classList.toggle('planta');
+    if(bt){bt.setAttribute('aria-pressed',on);bt.querySelector('span').textContent=on?'Voltar às cores':'Ver em planta';}
+    if(lk) lk.textContent=on?'Voltar às cores':'Ver o site em planta'; }
+  if(bt) bt.addEventListener('click',alterna); if(lk) lk.addEventListener('click',alterna);
+  addEventListener('keydown',function(e){if(e.key==='Escape'&&H.classList.contains('planta'))alterna();});
+})();
 </script>
 </body>
 </html>
