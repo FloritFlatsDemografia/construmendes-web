@@ -362,6 +362,20 @@ html.intro-on body{overflow:hidden}
 @media (hover:hover){.foto3 .dica::after{content:" Passe o mouse sobre cada pessoa."}}
 @media (max-width:900px){.geracoes .wrap{grid-template-columns:1fr}}
 
+/* ---------- Guias ---------- */
+.guias{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:2px solid var(--ink)}
+.guia{display:flex;flex-direction:column;gap:10px;padding:28px 28px 30px 0;text-decoration:none;color:var(--ink);border-right:1px solid var(--line)}
+.guia+.guia{padding-left:28px}
+.guia:last-child{border-right:0}
+.g-tag{font-variation-settings:"wdth" 75;color:var(--terra);font-weight:600;font-size:.92rem}
+.guia b{font-variation-settings:"wdth" 108;font-weight:700;font-size:1.25rem;line-height:1.25}
+.g-txt{color:var(--ink-soft)}
+.g-mais{margin-top:auto;padding-top:8px;color:var(--blue);font-weight:650}
+.g-mais::after{content:" →";transition:margin .2s}
+.guia:hover b{color:var(--blue-deep)}
+.guia:hover .g-mais::after{margin-left:4px}
+@media (max-width:900px){.guias{grid-template-columns:1fr}.guia,.guia+.guia{padding:22px 0;border-right:0;border-bottom:1px solid var(--line)}}
+
 /* ---------- FAQ ---------- */
 .faq{max-width:880px}
 .faq details{border-bottom:1px solid var(--line)}
@@ -447,6 +461,14 @@ html.intro-on body{overflow:hidden}
   .pin{transform:none;opacity:1;transition:none}
 }
 
+.barra-movel{display:none}
+@media (max-width:760px){
+  .barra-movel{display:grid;grid-template-columns:1fr 1.4fr;position:fixed;left:0;right:0;bottom:0;z-index:70;background:var(--paper);border-top:1px solid var(--line);padding:8px 10px calc(8px + env(safe-area-inset-bottom));gap:8px;box-shadow:0 -6px 20px rgba(24,41,58,.08)}
+  .barra-movel a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;text-decoration:none;font-weight:700;border:1.5px solid var(--ink);color:var(--ink);border-radius:2px}
+  .barra-movel a.wa-b{background:#1FAF55;border-color:#1FAF55;color:#fff}
+  .wa{display:none}
+  body{padding-bottom:72px}
+}
 /* ---------- Responsive ---------- */
 @media (max-width:1080px){
   .burger{display:block}
@@ -857,6 +879,21 @@ html.intro-on body{overflow:hidden}
   </div>
 </section>
 
+<!-- GUIAS -->
+<section class="sec guias-sec" id="guias">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="h-section">Guias para quem vai construir</h2>
+      <p class="lead">Informação prática, escrita por quem acompanha obras em Londrina há mais de 30 anos.</p>
+    </div>
+    <div class="guias">
+      <a class="guia" href="quanto-custa-construir-em-londrina.html"><span class="g-tag">Custos</span><b>Quanto custa construir uma casa em Londrina em 2026?</b><span class="g-txt">O custo do m² pelo CUB/PR atualizado, exemplos para 150, 200 e 300 m² e o que fica de fora.</span><span class="g-mais">Ler o guia</span></a>
+      <a class="guia" href="checklist-antes-de-construir.html"><span class="g-tag">Planejamento</span><b>Checklist antes de começar a obra</b><span class="g-txt">Projeto, ART, alvará, regras do condomínio, orçamento e cronograma: o que ter em mãos.</span><span class="g-mais">Ver o checklist</span></a>
+      <a class="guia" href="gerenciamento-de-obras-londrina.html"><span class="g-tag">Serviço</span><b>Como funciona o gerenciamento de obras</b><span class="g-txt">Da coordenação de projetos à fiscalização: o que está incluído e para que tipo de obra.</span><span class="g-mais">Conhecer o serviço</span></a>
+    </div>
+  </div>
+</section>
+
 <!-- FAQ -->
 <section class="sec" id="duvidas">
   <div class="wrap">
@@ -950,7 +987,7 @@ html.intro-on body{overflow:hidden}
     </div>
     <div class="legal">
       <span>© <span id="ano2"></span> Construmendes Engenharia Ltda.</span>
-      <span class="legal-links"><a href="gerenciamento-de-obras-londrina.html">Gerenciamento de obras</a><a href="quanto-custa-construir-em-londrina.html">Quanto custa construir</a><a href="privacidade.html">Política de privacidade</a><a href="https://www.instagram.com/construmendesengenharia/" target="_blank" rel="noopener">Instagram</a></span>
+      <span class="legal-links"><a href="gerenciamento-de-obras-londrina.html">Gerenciamento de obras</a><a href="quanto-custa-construir-em-londrina.html">Quanto custa construir</a><a href="checklist-antes-de-construir.html">Checklist antes de construir</a><a href="privacidade.html">Política de privacidade</a><a href="https://www.instagram.com/construmendesengenharia/" target="_blank" rel="noopener">Instagram</a></span>
     </div>
   </div>
 </footer>
@@ -958,6 +995,11 @@ html.intro-on body{overflow:hidden}
 <a class="wa" href="https://wa.me/5543991174505?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20falar%20sobre%20uma%20obra." target="_blank" rel="noopener" aria-label="Conversar no WhatsApp">
   <svg width="30" height="30" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .3-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 .9c.3.2.5.2.5.4.1.1.1.7-.1 1.3z"/></svg>
 </a>
+
+<nav class="barra-movel" aria-label="Contato rápido">
+  <a href="tel:+554333445464"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Ligar</a>
+  <a class="wa-b" href="https://wa.me/5543991174505?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20falar%20sobre%20uma%20obra." target="_blank" rel="noopener"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>WhatsApp</a>
+</nav>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Foto ampliada" hidden>
   <img alt="">
@@ -1188,6 +1230,7 @@ const marcarRv = (sel, cls, passo) => $$(sel).forEach((el, i) => { el.classList.
 marcarRv('main .h-section:not(.legado .h-section)', 'rvh');
 marcarRv('.sec-head .lead, .sec-head .filters, .crono-row, .extra, .sim > form, .memorial, .ba-grid > div, .faq details, .contato > div, .form, .mapa, .mapa-obras > *, .side > div, .geracoes .foto3, .geracoes .wrap > div', 'rv', 4);
 marcarRv('.caso', 'rv-l', 7);
+marcarRv('.guia', 'rv', 3);
 marcarRv('.pontos li', 'rv-l', 6);
 $$('#gallery button').forEach((b, i) => { b.classList.add('rvg'); b.style.setProperty('--rd', (i % 3) * 0.12 + 's'); });
 if (!semMov && 'IntersectionObserver' in window) {
