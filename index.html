@@ -234,18 +234,7 @@ html.intro-on body{overflow:hidden}
 .quiz-acoes{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 .quiz-volta{background:none;border:0;color:var(--blue);font:inherit;font-weight:600;cursor:pointer;padding:8px 0;text-decoration:underline}
 
-/* ===== Ver em planta ===== */
-.planta-bt{position:fixed;left:20px;bottom:20px;z-index:60;display:flex;align-items:center;gap:8px;padding:10px 14px;background:#fff;border:1px solid var(--line);color:var(--ink);font:600 .85rem Archivo,sans-serif;cursor:pointer;box-shadow:0 6px 18px rgba(24,41,58,.12);transition:transform .2s}
-.planta-bt:hover{transform:translateY(-2px)}
-.planta-bt svg{width:18px;height:18px}
-@media (max-width:760px){.planta-bt{display:none}}
-html.planta{filter:grayscale(1) invert(1) sepia(1) hue-rotate(170deg) saturate(2.6) brightness(.92) contrast(1.15)}
-html.planta img,html.planta .maplibregl-canvas{filter:contrast(1.25) brightness(1.05)}
-.planta-grade{position:fixed;inset:0;z-index:400;pointer-events:none;opacity:0;transition:opacity .5s;background-image:linear-gradient(rgba(0,0,0,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.09) 1px,transparent 1px),linear-gradient(rgba(0,0,0,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.05) 1px,transparent 1px);background-size:120px 120px,120px 120px,24px 24px,24px 24px}
-html.planta .planta-grade{opacity:1}
-.planta-selo{position:fixed;right:24px;top:96px;z-index:401;pointer-events:none;border:1.5px solid #000;padding:8px 12px;font:600 .8rem Archivo,sans-serif;color:#000;background:transparent;opacity:0;transform:translateY(-6px);transition:.4s}
-html.planta .planta-selo{opacity:.75;transform:none}
-html.troca{transition:filter .6s ease}
+
 
 
 /* ---------- Header ---------- */
@@ -1165,13 +1154,11 @@ html.troca{transition:filter .6s ease}
     </div>
     <div class="legal">
       <span>© <span id="ano2"></span> Construmendes Engenharia Ltda.</span>
-      <span class="legal-links"><a href="gerenciamento-de-obras-londrina.html">Gerenciamento de obras</a><a href="orcamento-de-obra-londrina.html">Orçamento de obra</a><a href="fiscalizacao-de-obra-londrina.html">Fiscalização de obra</a><a href="quanto-custa-construir-em-londrina.html">Quanto custa construir</a><a href="checklist-antes-de-construir.html">Checklist antes de construir</a><a href="#" id="planta-link">Ver o site em planta</a><a href="privacidade.html">Política de privacidade</a><a href="https://www.instagram.com/construmendesengenharia/" target="_blank" rel="noopener">Instagram</a></span>
+      <span class="legal-links"><a href="gerenciamento-de-obras-londrina.html">Gerenciamento de obras</a><a href="orcamento-de-obra-londrina.html">Orçamento de obra</a><a href="fiscalizacao-de-obra-londrina.html">Fiscalização de obra</a><a href="quanto-custa-construir-em-londrina.html">Quanto custa construir</a><a href="checklist-antes-de-construir.html">Checklist antes de construir</a><a href="privacidade.html">Política de privacidade</a><a href="https://www.instagram.com/construmendesengenharia/" target="_blank" rel="noopener">Instagram</a></span>
     </div>
   </div>
 </footer>
 
-<button class="planta-bt" id="planta-bt" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 4h18v16H3z M3 9h7v11 M10 9V4 M14 20v-6h7"/></svg><span>Ver em planta</span></button>
-<div class="planta-grade" aria-hidden="true"></div><div class="planta-selo" aria-hidden="true">MODO PLANTA · CONSTRUMENDES · ESC 1:100</div>
 <a class="wa" href="https://wa.me/5543991174505?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20falar%20sobre%20uma%20obra." target="_blank" rel="noopener" aria-label="Conversar no WhatsApp">
   <svg width="30" height="30" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .3-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 .9c.3.2.5.2.5.4.1.1.1.7-.1 1.3z"/></svg>
 </a>
@@ -1532,15 +1519,7 @@ $('#form').addEventListener('submit', e => {
   document.getElementById('quiz-volta').addEventListener('click',function(){r={};ir(0);});
 })();
 
-/* Ver em planta */
-(function(){
-  var H=document.documentElement, bt=document.getElementById('planta-bt'), lk=document.getElementById('planta-link');
-  function alterna(e){ if(e) e.preventDefault(); H.classList.add('troca'); var on=H.classList.toggle('planta');
-    if(bt){bt.setAttribute('aria-pressed',on);bt.querySelector('span').textContent=on?'Voltar às cores':'Ver em planta';}
-    if(lk) lk.textContent=on?'Voltar às cores':'Ver o site em planta'; }
-  if(bt) bt.addEventListener('click',alterna); if(lk) lk.addEventListener('click',alterna);
-  addEventListener('keydown',function(e){if(e.key==='Escape'&&H.classList.contains('planta'))alterna();});
-})();
+
 </script>
 </body>
 </html>
