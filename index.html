@@ -11,12 +11,12 @@
 <meta property="og:site_name" content="Construmendes Engenharia">
 <meta property="og:title" content="Construmendes Engenharia – Londrina, PR">
 <meta property="og:description" content="Sua obra no prazo combinado e no custo previsto, com engenheiro responsável do orçamento à entrega.">
-<meta property="og:image" content="https://floritflatsdemografia.github.io/construmendes-web/img/casa-balanco.jpg">
+<meta property="og:image" content="https://floritflatsdemografia.github.io/construmendes-web/img/res-concreto.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#027DC3">
 <link rel="icon" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<link rel="preload" as="image" href="img/casa-balanco.jpg" imagesrcset="img/casa-balanco-sm.jpg 800w, img/casa-balanco.jpg 1600w" imagesizes="(max-width: 900px) 100vw, 58vw">
+<link rel="preload" as="image" href="img/res-concreto.jpg" imagesrcset="img/res-concreto-sm.jpg 800w, img/res-concreto.jpg 1600w" imagesizes="(max-width: 900px) 100vw, 58vw">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&display=swap" rel="stylesheet">
@@ -27,7 +27,7 @@
   "name": "Construmendes Engenharia Ltda.",
   "url": "https://floritflatsdemografia.github.io/construmendes-web/",
   "logo": "https://floritflatsdemografia.github.io/construmendes-web/img/mark-512.png",
-  "image": "https://floritflatsdemografia.github.io/construmendes-web/img/casa-balanco.jpg",
+  "image": "https://floritflatsdemografia.github.io/construmendes-web/img/res-concreto.jpg",
   "telephone": "+55-43-3344-5464",
   "email": "construmendes@sercomtel.com.br",
   "address": {"@type": "PostalAddress", "streetAddress": "Rua José Oiticica, 110 – Jardim Los Angeles", "addressLocality": "Londrina", "addressRegion": "PR", "postalCode": "86060-360", "addressCountry": "BR"},
@@ -81,6 +81,23 @@ p{max-width:68ch}
 .btn-wa:hover{background:#178C44}
 .btn svg{flex:none}
 
+/* ---------- Intro: do traço à obra ---------- */
+.intro{position:fixed;inset:0;z-index:500;background:#F4F7F9;overflow:hidden;cursor:default}
+.intro::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(2,125,195,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(2,125,195,.07) 1px,transparent 1px);background-size:28px 28px}
+.intro-lines{position:absolute;inset:0;width:100%;height:100%}
+.intro-lines path{fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;animation-name:trace;animation-timing-function:cubic-bezier(.4,0,.2,1);animation-fill-mode:forwards}
+@keyframes trace{to{stroke-dashoffset:0}}
+.intro-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:ifade .9s ease 2.35s forwards}
+.intro-logo{position:absolute;left:50%;top:50%;translate:-50% -50%;width:min(560px,78vw);padding:22px 26px;background:var(--paper);box-shadow:0 18px 50px rgba(24,41,58,.18);clip-path:inset(0 100% 0 0);animation:iwipe .7s cubic-bezier(.6,0,.2,1) 1.55s forwards,iout .45s ease 3.05s forwards}
+.intro-logo img{width:100%;height:auto}
+@keyframes iwipe{to{clip-path:inset(0 0 0 0)}}
+@keyframes ifade{to{opacity:1}}
+@keyframes iout{to{opacity:0;transform:scale(.97)}}
+.intro.saindo{animation:iout .6s ease forwards;pointer-events:none}
+.intro.saindo-rapido{animation:iout .25s ease forwards;pointer-events:none}
+html.intro-on body{overflow:hidden}
+@media (prefers-reduced-motion:reduce){.intro{display:none}}
+
 /* ---------- Header ---------- */
 .top{position:sticky;top:0;z-index:50;background:rgba(251,252,253,.94);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;height:74px;gap:24px}
@@ -108,7 +125,7 @@ p{max-width:68ch}
 .signed b{display:block;font-weight:650}
 .signed span{font-variation-settings:"wdth" 75;color:var(--ink-soft);font-size:.95rem}
 .hero-photo{position:relative;overflow:hidden;background:var(--concrete)}
-.hero-photo>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:40% 60%}
+.hero-photo>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:42% 50%}
 .cotas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .cotas .ln{stroke:#fff;stroke-width:1.5;fill:none}
 .cotas .tick{stroke:#fff;stroke-width:2.2}
@@ -178,9 +195,21 @@ p{max-width:68ch}
 .result output{display:block;font-variation-settings:"wdth" 118;font-weight:750;font-size:clamp(1.9rem,3.6vw,2.8rem);line-height:1.1;color:var(--blue);font-variant-numeric:tabular-nums}
 .memorial .note{margin:16px 0 24px;max-width:none}
 .memorial .btn{width:100%}
-.auto{display:flex;align-items:baseline;gap:9px;font-size:.88rem;color:var(--ink-soft);margin:-8px 0 22px;max-width:none}
+.auto{display:block;font-size:.88rem;color:var(--ink-soft);margin:-8px 0 22px;max-width:none}
 .auto b{font-weight:600;color:var(--ink)}
-.auto .dot{flex:none;width:8px;height:8px;border-radius:50%;background:#1FAF55;box-shadow:0 0 0 3px rgba(31,175,85,.2);translate:0 -1px}
+.auto .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#1FAF55;box-shadow:0 0 0 3px rgba(31,175,85,.2);margin-right:9px;vertical-align:1px}
+
+/* ---------- Casos de sucesso ---------- */
+.casos{border-top:2px solid var(--ink)}
+.caso{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr) minmax(0,3fr);gap:var(--gut);padding:26px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.caso h3{font-variation-settings:"wdth" 110;font-weight:700;font-size:1.3rem;line-height:1.2}
+.caso ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.caso li{background:#fff;border:1px solid var(--line);padding:6px 12px;font-size:.95rem;font-weight:550}
+.caso .tipo{color:var(--ink-soft);font-variation-settings:"wdth" 80;text-align:right}
+.caso a{color:var(--blue);font-weight:650;text-decoration:none}
+.caso a:hover{text-decoration:underline}
+.casos-head{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr) minmax(0,3fr);gap:var(--gut);padding:10px 0;font-variation-settings:"wdth" 70;font-size:.85rem;color:var(--ink-soft);border-bottom:1px solid var(--line)}
+.casos-head span:last-child{text-align:right}
 
 /* ---------- Projetos ---------- */
 .filters{display:flex;flex-wrap:wrap;gap:8px}
@@ -239,6 +268,21 @@ p{max-width:68ch}
 .side div:first-child{border-left:0;padding-left:0}
 .side b{display:block;font-variation-settings:"wdth" 110;font-weight:700;font-size:1.15rem}
 .side span{color:var(--ink-soft);font-size:.95rem}
+
+/* ---------- Três gerações ---------- */
+.geracoes{background:var(--ink);color:#fff;padding-bottom:clamp(72px,9vw,120px)}
+.geracoes .wrap{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(32px,6vw,90px);align-items:center}
+.foto3{position:relative;max-width:620px}
+.foto3 img{width:100%;height:auto;filter:saturate(.9)}
+.pessoa{position:absolute;top:0;height:calc(100% - 44px);background:none;border:0;cursor:pointer;color:#fff}
+.pessoa .nome{position:absolute;left:50%;top:14px;translate:-50% 6px;white-space:nowrap;background:var(--paper);color:var(--ink);padding:7px 12px;font-weight:650;font-size:.92rem;line-height:1.25;text-align:center;opacity:0;transition:opacity .2s,translate .2s;pointer-events:none;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.pessoa .nome small{display:block;font-weight:500;color:var(--ink-soft);font-variation-settings:"wdth" 80;font-size:.82rem}
+.pessoa:hover .nome,.pessoa:focus-visible .nome,.pessoa[aria-pressed="true"] .nome{opacity:1;translate:-50% 0}
+.foto3 .dica{margin-top:12px;color:#8FA2B3;font-size:.92rem;font-variation-settings:"wdth" 80}
+.geracoes .lead{color:#D5DEE6}
+@media (hover:none){.foto3 .dica::after{content:" Toque em cada pessoa."}}
+@media (hover:hover){.foto3 .dica::after{content:" Passe o mouse sobre cada pessoa."}}
+@media (max-width:900px){.geracoes .wrap{grid-template-columns:1fr}}
 
 /* ---------- FAQ ---------- */
 .faq{max-width:880px}
@@ -304,6 +348,9 @@ p{max-width:68ch}
   .sec-head,.sim,.contato,.crono-scale,.crono-row{grid-template-columns:1fr}
   .sec-head{gap:18px}
   .crono-scale{display:none}
+  .caso,.casos-head{grid-template-columns:1fr;gap:12px}
+  .casos-head{display:none}
+  .caso .tipo{text-align:left}
   .crono-row{gap:14px}
   .legado{height:auto}
   .legado-stage{position:static;height:auto;padding-block:80px}
@@ -367,6 +414,33 @@ p{max-width:68ch}
 </style>
 </head>
 <body>
+<div class="intro" id="intro" aria-hidden="true" hidden>
+  <svg class="intro-lines" viewBox="0 0 1000 788" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M789,639 L708,656 L718,656 L717,659 L712,659 L722,660 L726,663 L723,661 L731,661 L719,660 L719,656 L713,656 L789,639 L896,655 L790,640" pathLength="1" style="animation-delay:0.15s;animation-duration:0.74s"/><path d="M928,636 L910,639 L916,641 L911,640 L928,636 L957,637 L929,636" pathLength="1" style="animation-delay:0.20s;animation-duration:0.59s"/><path d="M29,631 L35,632 L39,636 L50,634 L55,637 L80,634 L89,637 L96,635 L113,635 L116,637 L128,635 L167,637 L175,635 L181,638 L217,636 L221,632 L225,634 L238,631 L241,633 L246,632 L247,634 L244,635 L249,633 L250,635 L257,635 L259,638 L260,636 L263,638 L271,635 L284,638 L269,633 L261,637 L239,631 L234,633 L231,631 L225,634 L220,632 L217,635 L200,637 L176,635 L156,637 L152,634 L118,637 L101,634 L83,636 L78,632 L76,635 L55,637 L51,634 L39,636 L35,632 L30,632" pathLength="1" style="animation-delay:0.25s;animation-duration:0.79s"/><path d="M637,595 L592,604 L574,601 L566,602 L586,603 L586,605 L578,604 L598,609 L612,609 L756,629 L882,641 L904,645 L999,639 L904,645 L882,641 L756,629 L629,611 L598,609 L593,606 L597,602 L641,595 L638,595" pathLength="1" style="animation-delay:0.30s;animation-duration:0.97s"/><path d="M562,609 L494,621 L569,609 L563,609" pathLength="1" style="animation-delay:0.35s;animation-duration:0.61s"/><path d="M545,607 L482,618 L552,607 L546,607" pathLength="1" style="animation-delay:0.40s;animation-duration:0.61s"/><path d="M481,594 L419,604 L417,607 L420,604 L482,594" pathLength="1" style="animation-delay:0.45s;animation-duration:0.61s"/><path d="M449,587 L651,620 L450,587" pathLength="1" style="animation-delay:0.50s;animation-duration:0.72s"/><path d="M466,592 L393,603 L467,592" pathLength="1" style="animation-delay:0.55s;animation-duration:0.61s"/><path d="M585,585 L593,586 L594,595 L599,597 L620,593 L644,593 L620,593 L599,597 L594,594 L593,586 L586,585" pathLength="1" style="animation-delay:0.60s;animation-duration:0.61s"/><path d="M423,580 L348,591 L423,580 L445,585 L480,586 L482,584 L501,584 L537,590 L534,585 L535,590 L530,588 L531,585 L530,588 L501,584 L482,584 L479,586 L445,585 L424,580" pathLength="1" style="animation-delay:0.65s;animation-duration:0.72s"/><path d="M577,448 L576,493 L578,499 L576,525 L578,499 L576,493 L576,450 L578,448 L587,448 L594,454 L594,554 L591,557 L579,559 L577,558 L580,554 L578,557 L576,556 L578,557 L576,560 L578,560 L577,567 L579,568 L577,569 L579,571 L579,567 L586,559 L591,559 L594,562 L594,569 L586,571 L579,579 L581,576 L586,577 L581,576 L585,575 L586,572 L593,573 L587,573 L588,570 L594,570 L594,562 L592,559 L587,558 L593,557 L594,454 L590,449 L578,448" pathLength="1" style="animation-delay:0.70s;animation-duration:0.79s"/><path d="M288,372 L291,375 L291,432 L288,434 L302,435 L289,436 L300,437 L299,629 L292,632 L299,630 L300,595 L304,593 L300,592 L303,591 L300,589 L300,574 L337,569 L300,572 L300,437 L302,434 L291,433 L291,375 L289,372" pathLength="1" style="animation-delay:0.75s;animation-duration:0.82s"/><path d="M887,464 L883,470 L883,476 L886,477 L885,520 L886,476 L883,475 L883,471 L886,468 L889,472 L888,475 L891,471 L888,471 L887,465" pathLength="1" style="animation-delay:0.80s;animation-duration:0.61s"/><path d="M920,435 L921,459 L916,466 L917,468 L919,466 L917,470 L919,471 L896,474 L898,471 L896,471 L895,474 L964,469 L965,466 L996,466 L988,467 L987,462 L966,460 L957,461 L958,464 L959,461 L964,460 L979,461 L980,463 L981,461 L986,462 L987,465 L985,467 L941,465 L942,460 L955,461 L954,457 L952,461 L941,460 L940,462 L930,463 L927,467 L922,462 L927,468 L931,463 L940,462 L941,466 L954,466 L954,470 L942,471 L941,468 L940,471 L920,472 L920,436" pathLength="1" style="animation-delay:0.85s;animation-duration:0.76s"/><path d="M598,358 L434,368 L435,370 L432,371 L437,370 L454,390 L465,390 L482,408 L481,420 L488,426 L760,424 L761,426 L758,427 L766,424 L867,423 L886,425 L867,423 L605,426 L601,424 L599,358" pathLength="1" style="animation-delay:0.90s;animation-duration:0.96s"/><path d="M265,307 L267,355 L276,355 L278,357 L224,360 L225,371 L241,372 L249,383 L267,383 L267,432 L269,434 L283,434 L283,436 L30,435 L285,438 L285,634 L286,438 L284,434 L269,434 L267,432 L267,382 L250,383 L242,372 L276,369 L279,366 L277,355 L268,355 L266,352 L266,307" pathLength="1" style="animation-delay:0.95s;animation-duration:1.10s"/><path d="M42,270 L44,430 L89,432 L89,366 L90,430 L88,432 L44,430 L42,271" pathLength="1" style="animation-delay:1.00s;animation-duration:0.77s"/><path d="M597,359 L599,358 L600,361 L585,361 L600,363 L601,424 L599,426 L488,426 L481,419 L482,407 L467,391 L456,391 L439,373 L448,370 L465,370 L438,371 L435,369 L441,367 L596,359" pathLength="1" style="animation-delay:1.05s;animation-duration:0.76s"/><path d="M255,358 L274,357 L279,360 L279,366 L276,369 L227,372 L225,370 L225,363 L231,362 L225,362 L225,360 L254,358" pathLength="1" style="animation-delay:1.10s;animation-duration:0.61s"/><path d="M333,350 L379,352 L382,359 L467,363 L383,359 L380,352 L334,350" pathLength="1" style="animation-delay:1.15s;animation-duration:0.66s"/><path d="M263,304 L120,324 L122,327 L121,359 L76,364 L78,429 L76,365 L79,363 L89,364 L87,363 L93,361 L121,359 L122,361 L118,362 L122,363 L123,431 L91,432 L123,432 L122,328 L124,326 L263,308 L241,309 L241,311 L234,312 L226,311 L226,313 L219,312 L219,314 L212,313 L212,315 L122,327 L120,325 L122,323 L266,305 L264,304" pathLength="1" style="animation-delay:1.20s;animation-duration:1.01s"/><path d="M373,300 L373,343 L517,351 L524,344 L548,346 L548,348 L541,348 L548,348 L549,350 L549,346 L524,344 L520,345 L519,350 L374,343 L373,301 L386,300 L634,321 L641,323 L640,334 L642,322 L644,327 L643,339 L640,343 L640,350 L637,351 L640,351 L642,343 L644,345 L642,357 L633,357 L632,354 L631,356 L574,354 L643,357 L644,323 L374,300" pathLength="1" style="animation-delay:1.25s;animation-duration:1.08s"/><path d="M268,305 L291,308 L289,309 L290,354 L280,356 L293,355 L290,354 L291,348 L331,350 L331,348 L328,348 L330,350 L292,348 L290,346 L290,310 L292,307 L269,305" pathLength="1" style="animation-delay:1.30s;animation-duration:0.66s"/><path d="M333,225 L330,232 L326,234 L281,229 L285,239 L323,289 L330,295 L331,329 L329,331 L323,330 L254,241 L237,240 L236,251 L232,253 L202,249 L196,250 L195,261 L178,260 L196,261 L196,252 L202,249 L236,252 L238,240 L253,241 L323,331 L331,330 L330,291 L329,293 L323,288 L281,230 L286,228 L322,233 L325,238 L324,235 L329,233 L330,228 L334,225" pathLength="1" style="animation-delay:1.35s;animation-duration:0.88s"/><path d="M487,127 L424,146 L421,144 L419,147 L486,129 L487,161 L485,163 L434,152 L485,163 L487,161 L487,127 L537,139 L556,137 L560,144 L608,155 L610,189 L786,223 L788,225 L787,282 L785,284 L733,290 L733,366 L999,378 L734,366 L732,364 L733,290 L785,284 L787,282 L788,225 L786,223 L614,190 L609,187 L609,155 L561,144 L556,137 L537,139 L488,127" pathLength="1" style="animation-delay:1.40s;animation-duration:1.15s"/><path d="M488,163 L607,188 L489,164" pathLength="1" style="animation-delay:1.45s;animation-duration:0.65s"/><path d="M182,99 L166,106 L163,105 L157,110 L151,110 L151,112 L131,121 L120,123 L114,128 L110,127 L104,134 L101,132 L1,173 L4,174 L0,176 L36,161 L34,160 L37,158 L40,159 L38,160 L182,102 L184,140 L183,200 L0,251 L184,200 L183,103 L179,101 L183,99 L424,150 L183,99" pathLength="1" style="animation-delay:1.50s;animation-duration:1.15s"/></svg>
+  <img class="intro-photo" src="img/res-concreto.jpg" alt="">
+  <div class="intro-logo"><img src="img/logo.png" alt="" width="913" height="138"></div>
+</div>
+<script>
+/* Intro: só na primeira visita da sessão; qualquer toque, tecla ou rolagem encerra */
+(function () {
+  var el = document.getElementById('intro');
+  var reduz = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var visto = false; try { visto = sessionStorage.getItem('intro') === '1'; } catch (e) {}
+  if (reduz || visto) { el.remove(); return; }
+  el.hidden = false; document.documentElement.classList.add('intro-on');
+  try { sessionStorage.setItem('intro', '1'); } catch (e) {}
+  var feito = false;
+  function fim(rapido) {
+    if (feito) return; feito = true;
+    el.classList.add(rapido ? 'saindo-rapido' : 'saindo');
+    document.documentElement.classList.remove('intro-on');
+    setTimeout(function () { el.remove(); }, rapido ? 260 : 620);
+    ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(function (t) { removeEventListener(t, pular); });
+  }
+  function pular() { fim(true); }
+  ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(function (t) { addEventListener(t, pular, { passive: true }); });
+  setTimeout(function () { fim(false); }, 3500);
+})();
+</script>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 
 <header class="top">
@@ -376,6 +450,7 @@ p{max-width:68ch}
     <ul class="nav" id="nav">
       <li><a href="#como-trabalhamos">Como trabalhamos</a></li>
       <li><a href="#simulador">Simulador</a></li>
+      <li><a href="#casos">Casos de sucesso</a></li>
       <li><a href="#obras">Obras</a></li>
       <li><a href="#responsavel">Responsável técnico</a></li>
       <li><a href="#contato" class="btn btn-blue">Pedir orçamento</a></li>
@@ -400,7 +475,7 @@ p{max-width:68ch}
     </div>
   </div>
   <div class="hero-photo">
-    <img src="img/casa-balanco.jpg" srcset="img/casa-balanco-sm.jpg 800w, img/casa-balanco.jpg 1600w" sizes="(max-width: 900px) 100vw, 58vw" alt="Residência contemporânea com laje em balanço, executada pela Construmendes em Londrina" width="1440" height="1440" fetchpriority="high">
+    <img src="img/res-concreto.jpg" srcset="img/res-concreto-sm.jpg 800w, img/res-concreto.jpg 1600w" sizes="(max-width: 900px) 100vw, 58vw" alt="Residência contemporânea em condomínio, executada pela Construmendes em Londrina" width="1440" height="1135" fetchpriority="high">
     <svg class="cotas" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       <!-- cota horizontal: prazo -->
       <g>
@@ -533,6 +608,26 @@ p{max-width:68ch}
   </div>
 </section>
 
+<!-- CASOS DE SUCESSO -->
+<section class="sec" id="casos">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="h-section">Casos de sucesso</h2>
+      <p class="lead">Algumas das obras e clientes que confiaram na Construmendes em Londrina: condomínios residenciais, lojas nos principais shoppings da cidade e oficinas de alto padrão.</p>
+    </div>
+    <div class="casos-head" aria-hidden="true"><span>Local</span><span>Obras</span><span>Tipo</span></div>
+    <div class="casos">
+      <div class="caso"><h3>Condomínio Royal Park Residence</h3><ul><li>Residência 1</li><li>Residência 2</li><li>Residência 3</li></ul><span class="tipo">Residencial</span></div>
+      <div class="caso"><h3>Condomínio Morada Imperial</h3><ul><li>Residência</li></ul><span class="tipo">Residencial</span></div>
+      <div class="caso"><h3>Condomínio Recanto do Pitanguá</h3><ul><li>Residência</li></ul><span class="tipo">Residencial</span></div>
+      <div class="caso"><h3>Shopping Catuaí</h3><ul><li>Multi Stampa (duas lojas)</li><li>Botoclinic</li><li>Ibrahin</li></ul><span class="tipo">Comercial</span></div>
+      <div class="caso"><h3>Shopping Boulevard</h3><ul><li>Fátima Martins</li><li>Barbearia FM</li><li>Ibrahin</li></ul><span class="tipo">Comercial</span></div>
+      <div class="caso"><h3>Concessionárias e oficinas</h3><ul><li>German Car BMW</li><li>Oficina Honda Caiuá</li></ul><span class="tipo">Automotivo</span></div>
+      <div class="caso"><h3>Retrofit de loja de motos</h3><ul><li>Fachada</li><li>Interiores</li></ul><span class="tipo"><a href="#antes-depois">Ver antes e depois</a></span></div>
+    </div>
+  </div>
+</section>
+
 <!-- OBRAS -->
 <section class="sec" id="obras">
   <div class="wrap">
@@ -550,7 +645,7 @@ p{max-width:68ch}
     </div>
     <div class="gallery" id="gallery"></div>
 
-    <div class="ba-grid" style="margin-top:clamp(64px,8vw,110px)">
+    <div class="ba-grid" id="antes-depois" style="margin-top:clamp(64px,8vw,110px);scroll-margin-top:100px">
       <h3 class="h-section" style="font-size:clamp(1.6rem,2.6vw,2.2rem)">Antes e depois</h3>
       <div>
         <div class="ba" style="--x:50%">
@@ -606,6 +701,23 @@ p{max-width:68ch}
     </div>
   </div>
 </section>
+<!-- TRÊS GERAÇÕES -->
+<section class="geracoes" aria-label="Três gerações">
+  <div class="wrap">
+    <figure class="foto3">
+      <img src="img/geracoes.jpg" alt="Três gerações da família Mendes: o neto, Dalcy e Rodrigo" width="800" height="800" loading="lazy">
+      <button class="pessoa" style="left:8%;width:30%" aria-pressed="false"><span class="nome">Terceira geração<small>filho de Rodrigo</small></span></button>
+      <button class="pessoa" style="left:38%;width:23%" aria-pressed="false"><span class="nome">Dalcy Mendes Santos<small>1929–2022</small></span></button>
+      <button class="pessoa" style="left:61%;width:23%" aria-pressed="false"><span class="nome">Rodrigo F. Mendes Santos<small>CREA 21.575 D/PR</small></span></button>
+      <figcaption class="dica">Três gerações da família Mendes.</figcaption>
+    </figure>
+    <div>
+      <h2 class="h-section">Três gerações</h2>
+      <p class="lead" style="margin-top:18px">Avô, pai e neto. Uma família que acompanha o crescimento de Londrina, obra por obra.</p>
+    </div>
+  </div>
+</section>
+
 <section class="fatos" aria-label="Credenciais">
   <div class="wrap side">
     <div><b>CREA 21.575 D/PR</b><span>Registro profissional do responsável técnico</span></div>
@@ -864,6 +976,13 @@ function legado() {
 }
 addEventListener('scroll', () => requestAnimationFrame(legado), { passive: true });
 addEventListener('resize', legado); legado();
+
+/* Três gerações: tocar mostra o nome */
+$$('.pessoa').forEach(b => b.addEventListener('click', () => {
+  const on = b.getAttribute('aria-pressed') !== 'true';
+  $$('.pessoa').forEach(x => x.setAttribute('aria-pressed', 'false'));
+  b.setAttribute('aria-pressed', on);
+}));
 
 /* Formulário → WhatsApp */
 $('#form').addEventListener('submit', e => {
