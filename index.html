@@ -17,7 +17,7 @@
 <link rel="icon" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preload" as="image" href="img/casa-balanco.jpg" imagesrcset="img/casa-balanco-sm.jpg 800w, img/casa-balanco.jpg 1600w" imagesizes="(max-width: 900px) 100vw, 58vw">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" crossorigin="">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&display=swap" rel="stylesheet">
@@ -83,16 +83,17 @@ p{max-width:68ch}
 .btn svg{flex:none}
 
 /* ---------- Intro: do traço à obra ---------- */
-.intro{position:fixed;inset:0;z-index:500;background:#F4F7F9;overflow:hidden;cursor:default}
-.intro::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(2,125,195,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(2,125,195,.07) 1px,transparent 1px);background-size:28px 28px}
-.intro-lines{position:absolute;inset:0;width:100%;height:100%}
+.intro{position:fixed;inset:0;z-index:500;pointer-events:auto}
+.intro-papel{position:absolute;inset:0;background:#F4F7F9;transition:opacity .9s ease}
+.intro-papel::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(2,125,195,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(2,125,195,.07) 1px,transparent 1px);background-size:28px 28px}
+.intro-caixa{position:absolute;overflow:hidden;left:0;top:74px;width:100%;height:calc(100svh - 74px)}
+.intro-lines{position:absolute;left:0;top:0;width:100%;height:100%;transition:opacity .6s ease}
 .intro-lines path{fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;animation-name:trace;animation-timing-function:cubic-bezier(.4,0,.2,1);animation-fill-mode:forwards}
 @keyframes trace{to{stroke-dashoffset:0}}
-.intro-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0;opacity:0;animation:ifade .8s ease 1.65s forwards}
-@keyframes ifade{to{opacity:1}}
-@keyframes iout{to{opacity:0;transform:scale(.97)}}
-.intro.saindo{animation:iout .6s ease forwards;pointer-events:none}
-.intro.saindo-rapido{animation:iout .25s ease forwards;pointer-events:none}
+.intro.revela .intro-papel{opacity:0}
+.intro.revela .intro-lines path{stroke:#fff}
+.intro.some .intro-lines{opacity:0}
+.intro.rapido .intro-papel,.intro.rapido .intro-lines{transition-duration:.25s;opacity:0}
 html.intro-on body{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.intro{display:none}}
 
@@ -110,31 +111,31 @@ html.intro-on body{overflow:hidden}
 .burger[aria-expanded="true"] span:nth-child(2){opacity:0}
 .burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 
-/* ---------- Hero ---------- */
-.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);min-height:calc(100svh - 74px);max-height:900px;border-bottom:1px solid var(--line)}
-.hero-text{position:relative;display:flex;flex-direction:column;justify-content:center;padding:64px var(--gut) 56px max(var(--gut),calc((100vw - var(--wrap))/2 + var(--gut)));
-  background-image:linear-gradient(var(--concrete) 1px,transparent 1px),linear-gradient(90deg,var(--concrete) 1px,transparent 1px);background-size:32px 32px;background-position:-1px -1px}
-.hero-text>*{position:relative}
-.hero-text .h-display{margin-bottom:26px}
-.hero-text .lead{margin-bottom:34px;color:var(--ink)}
-.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:44px}
-.signed{display:flex;align-items:center;gap:14px;padding-top:22px;border-top:1px solid var(--line);max-width:440px}
-.signed img{width:52px;height:52px;border-radius:50%;object-fit:cover;filter:grayscale(1)}
-.signed b{display:block;font-weight:650}
-.signed span{font-variation-settings:"wdth" 75;color:var(--ink-soft);font-size:.95rem}
-.hero-photo{position:relative;overflow:hidden;background:var(--concrete)}
-.hero-photo>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
-.cotas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;transition:opacity .4s}
-.hero-photo>img{translate:0 var(--py,0px)}
-.cotas .ln{stroke:#fff;stroke-width:1.5;fill:none}
-.cotas .tick{stroke:#fff;stroke-width:2.2}
-.cotas .tag rect{fill:var(--terra)}
-.cotas .tag text{fill:#fff;font-family:"Archivo",sans-serif;font-variation-settings:"wdth" 80;font-weight:600;font-size:15px;letter-spacing:.01em}
-.cotas .draw{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:draw 1.1s var(--ease) forwards;animation-delay:var(--d,0s)}
-.cotas .tag{opacity:0;animation:fade .5s ease forwards;animation-delay:var(--d,0s)}
-@keyframes draw{to{stroke-dashoffset:0}}
-@keyframes fade{to{opacity:1}}
-.hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(24,41,58,.28),rgba(24,41,58,0) 40%);pointer-events:none}
+/* ---------- Hero (foto inteira, texto sobre véu claro) ---------- */
+.hero{position:relative;height:calc(100svh - 74px);min-height:620px;display:flex;align-items:center;overflow:hidden;border-bottom:1px solid var(--line);background:var(--concrete)}
+.hero-photo{position:absolute;inset:0}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 24%}
+.hero-veu{position:absolute;inset:0;background:linear-gradient(90deg,rgba(251,252,253,.97) 0%,rgba(251,252,253,.93) 28%,rgba(251,252,253,.72) 44%,rgba(251,252,253,.18) 60%,rgba(251,252,253,0) 70%)}
+.hero-text{position:relative;width:100%}
+.hero-text>div{max-width:640px;padding-block:32px}
+.hero-kicker{display:flex;align-items:center;gap:16px;font-variation-settings:"wdth" 100;font-weight:400;font-size:clamp(1.05rem,1.4vw,1.3rem);color:var(--ink-soft);margin-bottom:16px}
+.hero-kicker::before{content:"";width:36px;height:1.5px;background:var(--ink-soft)}
+.hero h1{font-variation-settings:"wdth" 100;font-weight:400;font-size:clamp(2.1rem,3.5vw,3.3rem);line-height:1.08;letter-spacing:-.01em;color:var(--ink);margin-bottom:24px}
+.hero h1 strong{display:block;font-variation-settings:"wdth" 108;font-weight:800;text-transform:uppercase;color:var(--blue-deep);letter-spacing:-.005em;line-height:1.04;margin:4px 0}
+.hero p{color:var(--ink-soft);font-size:1.06rem;line-height:1.75;margin-bottom:16px}
+.hero p b{color:var(--ink);font-weight:650}
+.hero blockquote{border-left:2px solid var(--ink-soft);padding:4px 0 4px 20px;margin:20px 0 28px;color:var(--ink-soft);font-size:1.06rem;line-height:1.6}
+.hero blockquote b{color:var(--ink);font-weight:650}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+.btn-up{text-transform:uppercase;letter-spacing:.06em;font-size:.86rem;min-height:54px;padding:0 26px}
+.btn-up::after{content:"→";font-size:1.05rem;letter-spacing:0;transition:transform .2s}
+.btn-up:hover::after{transform:translateX(4px)}
+.btn-ghost{background:rgba(251,252,253,.6);border:1.5px solid var(--ink);color:var(--ink)}
+.btn-ghost:hover{background:var(--ink);color:#fff}
+.js .hero-veu,.js .hero-text{opacity:0}
+.js.pronto .hero-veu{opacity:1;transition:opacity 1s ease}
+.js.pronto .hero-text{opacity:1;transition:opacity 1s ease .25s}
+
 
 /* ---------- Ficha técnica ---------- */
 .ficha{background:var(--ink);color:#fff}
@@ -220,14 +221,14 @@ html.intro-on body{overflow:hidden}
 .pontos .n.of{background:var(--blue)}
 .pontos b{display:block;font-weight:650;line-height:1.3}
 .pontos small{display:block;color:var(--ink-soft);font-size:.9rem;margin-top:2px}
-#mapa .leaflet-tile-pane{filter:grayscale(1) contrast(.92) brightness(1.04)}
 #mapa{min-height:540px;background:var(--concrete);border:1px solid var(--line);z-index:1}
 .pin{width:30px;height:30px;display:grid;place-items:center;background:var(--terra);color:#fff;font:700 14px/1 "Archivo",sans-serif;box-shadow:0 6px 16px rgba(24,41,58,.35);border:2px solid #fff;transform:translateY(-40px);opacity:0;transition:transform .55s cubic-bezier(.3,1.6,.5,1),opacity .3s}
 .pin.of{background:var(--blue)}
 .pin.cai{transform:none;opacity:1}
-.leaflet-popup-content-wrapper{border-radius:2px;font-family:"Archivo",sans-serif}
-.leaflet-popup-content{margin:14px 16px;font-size:.95rem;line-height:1.45}
-.leaflet-popup-content b{display:block;font-size:1.02rem;margin-bottom:4px}
+.maplibregl-popup-content{border-radius:2px;font-family:"Archivo",sans-serif;padding:14px 18px;font-size:.95rem;line-height:1.45;box-shadow:0 10px 30px rgba(24,41,58,.2)}
+.maplibregl-popup-content b{display:block;font-size:1.02rem;margin-bottom:4px}
+.maplibregl-popup-close-button{font-size:20px;padding:2px 8px}
+.pin{cursor:pointer}
 .mapa-nota{margin-top:14px;color:var(--ink-soft);font-size:.9rem}
 @media (max-width:900px){.mapa-obras{grid-template-columns:1fr}#mapa{min-height:380px;order:-1}}
 
@@ -364,15 +365,6 @@ html.intro-on body{overflow:hidden}
 .js .gallery button.rvg img{transform:scale(1.18);transition:transform 1.6s var(--ease);transition-delay:var(--rd,0s)}
 .js .gallery button.rvg.in img{transform:none}
 .gallery button:hover img{transform:scale(1.04)!important;transition:transform .5s var(--ease)!important}
-.js .hero-text>*{opacity:0;transform:translateY(30px)}
-.js.pronto .hero-text>*{opacity:1;transform:none;transition:opacity .9s var(--ease),transform 1s var(--ease)}
-.js.pronto .hero-text>*:nth-child(2){transition-delay:.12s}.js.pronto .hero-text>*:nth-child(3){transition-delay:.24s}.js.pronto .hero-text>*:nth-child(4){transition-delay:.36s}
-.js .hero-photo>img{transform:scale(1.14)}
-.js.pronto .hero-photo>img{transform:scale(1);transition:transform 6s cubic-bezier(.2,.6,.2,1)}
-.js .cotas{opacity:0}
-.js.pronto .cotas{opacity:1}
-.js .cotas .draw,.js .cotas .tag{animation-play-state:paused}
-.js.pronto .cotas .draw,.js.pronto .cotas .tag{animation-play-state:running}
 .top{transition:box-shadow .3s}
 .top.rolou{box-shadow:0 6px 24px rgba(24,41,58,.08)}
 .top .wrap{transition:height .3s var(--ease)}
@@ -388,8 +380,7 @@ html.intro-on body{overflow:hidden}
 .wa{animation:pulso 2.8s ease-in-out 4s infinite}
 @keyframes pulso{0%,100%{box-shadow:0 8px 24px rgba(24,41,58,.3),0 0 0 0 rgba(31,175,85,.45)}50%{box-shadow:0 8px 24px rgba(24,41,58,.3),0 0 0 14px rgba(31,175,85,0)}}
 @media (prefers-reduced-motion:reduce){
-  .js .rv,.js .rv-l,.js .h-section.rvh,.js .gallery button.rvg,.js .gallery button.rvg img,.js .hero-text>*,.js .hero-photo>img{opacity:1!important;transform:none!important;clip-path:none!important;transition:none!important}
-  .js .cotas{opacity:1}
+  .js .rv,.js .rv-l,.js .h-section.rvh,.js .gallery button.rvg,.js .gallery button.rvg img,.js .hero-veu,.js .hero-text{opacity:1!important;transform:none!important;clip-path:none!important;transition:none!important}
   .letreiro .faixa,.wa{animation:none}
   .pin{transform:none;opacity:1;transition:none}
 }
@@ -404,9 +395,10 @@ html.intro-on body{overflow:hidden}
   .selo>div:nth-child(n+3){border-top:1px solid var(--ink)}
 }
 @media (max-width:900px){
-  .hero{grid-template-columns:1fr;min-height:0;max-height:none}
-  .hero-photo{order:-1;aspect-ratio:4/3}
-  .hero-text{padding:44px var(--gut) 52px}
+  .hero{height:auto;min-height:0;display:block;background:var(--paper)}
+  .hero-photo{position:relative;height:52svh}
+  .hero-veu{display:none}
+  .hero-text{padding:40px 0 52px}
   .sec-head,.sim,.contato,.crono-scale,.crono-row{grid-template-columns:1fr}
   .sec-head{gap:18px}
   .crono-scale{display:none}
@@ -447,7 +439,6 @@ html.intro-on body{overflow:hidden}
   .selo>div+div{border-top:1px solid var(--ink)}
   .lb{padding:56px 8px 20px}
   .lb .prev,.lb .next{top:auto;bottom:6px;translate:none}
-  .cotas .tag text{font-size:20px}
   .track{display:none}
   .crono-row p{margin-left:0}
   .gallery{columns:2;column-gap:8px}
@@ -458,8 +449,6 @@ html.intro-on body{overflow:hidden}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .cotas .draw{animation:none;stroke-dashoffset:0}
-  .cotas .tag{animation:none;opacity:1}
   .bar{transition:none;transform:none}
   .legado{height:auto}
   .legado-stage{position:static;height:auto;padding-block:80px}
@@ -477,30 +466,42 @@ html.intro-on body{overflow:hidden}
 </head>
 <body>
 <div class="intro" id="intro" aria-hidden="true" hidden>
-  <svg class="intro-lines" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><path d="M145,981 L143,985 L139,985 L131,993 L126,992 L118,997 L112,996 L111,999 L113,996 L118,997 L124,993 L133,992 L139,985 L144,985 L145,981 L148,982 L146,983 L156,983 L146,981" pathLength="1" style="animation-delay:0.10s;animation-duration:0.52s"/><path d="M114,980 L91,990 L89,989 L90,986 L86,992 L72,999 L114,981" pathLength="1" style="animation-delay:0.11s;animation-duration:0.51s"/><path d="M146,977 L100,998 L141,979 L151,977 L147,977" pathLength="1" style="animation-delay:0.12s;animation-duration:0.52s"/><path d="M19,974 L16,977 L11,975 L9,978 L8,999 L10,977 L17,976 L19,979 L17,982 L14,980 L16,982 L21,978 L19,976 L26,977 L27,980 L27,976 L107,979 L99,980 L94,978 L91,980 L89,978 L74,979 L70,977 L27,975 L24,977 L18,975" pathLength="1" style="animation-delay:0.13s;animation-duration:0.61s"/><path d="M159,975 L268,978 L160,975" pathLength="1" style="animation-delay:0.14s;animation-duration:0.57s"/><path d="M297,975 L412,975" pathLength="1" style="animation-delay:0.15s;animation-duration:0.51s"/><path d="M369,973 L367,975 L297,975 L367,975 L370,973" pathLength="1" style="animation-delay:0.16s;animation-duration:0.53s"/><path d="M232,970 L229,974 L231,972 L240,975 L241,973 L276,975 L279,973 L279,970 L276,975 L267,975 L266,973 L263,975 L239,974 L232,971" pathLength="1" style="animation-delay:0.16s;animation-duration:0.52s"/><path d="M342,950 L326,959 L323,964 L317,965 L308,971 L317,966 L318,968 L318,965 L324,964 L327,959 L343,950" pathLength="1" style="animation-delay:0.17s;animation-duration:0.50s"/><path d="M210,949 L199,955 L197,953 L197,955 L190,958 L209,950 L301,950 L305,952 L305,956 L305,952 L311,950 L211,950" pathLength="1" style="animation-delay:0.18s;animation-duration:0.61s"/><path d="M920,931 L918,932 L918,939 L920,931 L999,932 L921,931" pathLength="1" style="animation-delay:0.19s;animation-duration:0.55s"/><path d="M920,931 L999,932" pathLength="1" style="animation-delay:0.20s;animation-duration:0.49s"/><path d="M936,925 L917,927 L945,925 L951,929 L952,926 L977,926 L979,929 L981,926 L993,927 L998,925 L993,927 L937,926" pathLength="1" style="animation-delay:0.21s;animation-duration:0.55s"/><path d="M718,921 L703,926 L683,925 L683,923 L679,925 L709,927 L703,926 L718,921 L722,924 L724,922 L719,922" pathLength="1" style="animation-delay:0.22s;animation-duration:0.52s"/><path d="M653,905 L639,906 L629,921 L626,918 L628,916 L624,920 L618,921 L621,923 L626,918 L629,921 L617,939 L624,928 L630,926 L627,925 L640,906 L736,906 L654,906" pathLength="1" style="animation-delay:0.23s;animation-duration:0.63s"/><path d="M408,907 L405,910 L384,911 L360,909 L153,910 L151,920 L157,920 L158,922 L188,919 L197,921 L211,921 L214,919 L221,922 L245,921 L249,918 L252,920 L248,918 L244,921 L221,922 L214,919 L211,921 L188,919 L159,922 L151,919 L154,910 L360,909 L367,911 L382,910 L385,912 L385,910 L412,908 L413,910 L410,911 L414,910 L417,915 L416,911 L409,908" pathLength="1" style="animation-delay:0.24s;animation-duration:0.91s"/><path d="M288,910 L405,910" pathLength="1" style="animation-delay:0.25s;animation-duration:0.52s"/><path d="M807,905 L803,908 L760,907 L759,920 L761,919 L761,907 L859,908 L863,913 L859,908 L851,907 L807,908 L806,906" pathLength="1" style="animation-delay:0.26s;animation-duration:0.59s"/><path d="M636,885 L601,941 L636,886" pathLength="1" style="animation-delay:0.27s;animation-duration:0.53s"/><path d="M762,900 L784,903 L830,902 L831,905 L833,903 L847,904 L849,902 L847,904 L824,901 L815,903 L763,901" pathLength="1" style="animation-delay:0.28s;animation-duration:0.56s"/><path d="M785,886 L785,888 L761,887 L761,897 L762,887 L845,889 L786,887" pathLength="1" style="animation-delay:0.28s;animation-duration:0.56s"/><path d="M791,883 L841,883" pathLength="1" style="animation-delay:0.29s;animation-duration:0.48s"/><path d="M761,872 L761,881 L772,884 L829,882 L858,885 L858,882 L857,885 L829,882 L772,884 L761,880 L762,872" pathLength="1" style="animation-delay:0.30s;animation-duration:0.58s"/><path d="M265,850 L265,875 L272,878 L273,882 L271,884 L276,883 L278,878 L289,879 L307,876 L311,879 L315,891 L318,892 L317,878 L320,876 L330,876 L333,882 L336,883 L337,878 L343,875 L384,875 L343,875 L337,877 L336,883 L331,876 L317,877 L319,890 L316,892 L311,878 L307,876 L289,879 L277,878 L274,883 L274,880 L265,874 L265,851" pathLength="1" style="animation-delay:0.31s;animation-duration:0.67s"/><path d="M772,872 L842,872 L848,879 L856,882 L850,876 L849,879 L843,872 L773,872" pathLength="1" style="animation-delay:0.32s;animation-duration:0.55s"/><path d="M772,872 L820,872" pathLength="1" style="animation-delay:0.33s;animation-duration:0.48s"/><path d="M694,871 L747,871" pathLength="1" style="animation-delay:0.34s;animation-duration:0.48s"/><path d="M667,857 L750,857" pathLength="1" style="animation-delay:0.35s;animation-duration:0.50s"/><path d="M472,840 L432,864 L412,873 L433,864 L473,840" pathLength="1" style="animation-delay:0.36s;animation-duration:0.53s"/><path d="M329,838 L331,857 L382,857 L377,853 L372,853 L379,854 L378,858 L332,857 L330,839" pathLength="1" style="animation-delay:0.37s;animation-duration:0.54s"/><path d="M677,817 L661,848 L651,858 L649,866 L637,883 L649,867 L651,859 L661,849 L677,818" pathLength="1" style="animation-delay:0.38s;animation-duration:0.54s"/><path d="M9,822 L12,833 L11,841 L6,840 L10,843 L8,866 L2,858 L9,866 L11,834 L16,830 L12,832 L10,822" pathLength="1" style="animation-delay:0.39s;animation-duration:0.53s"/><path d="M335,787 L330,821 L327,826 L322,827 L326,827 L327,830 L336,787" pathLength="1" style="animation-delay:0.40s;animation-duration:0.51s"/><path d="M426,786 L418,787 L418,828 L420,830 L433,830 L433,834 L436,830 L420,830 L418,828 L418,788 L427,786" pathLength="1" style="animation-delay:0.40s;animation-duration:0.53s"/><path d="M383,834 L383,775" pathLength="1" style="animation-delay:0.41s;animation-duration:0.48s"/><path d="M659,825 L692,778" pathLength="1" style="animation-delay:0.42s;animation-duration:0.48s"/><path d="M383,774 L383,848 L383,775" pathLength="1" style="animation-delay:0.43s;animation-duration:0.53s"/><path d="M332,778 L325,782 L334,778 L340,781 L337,799 L336,822 L329,832 L331,832 L336,822 L337,799 L341,780 L333,778" pathLength="1" style="animation-delay:0.44s;animation-duration:0.54s"/><path d="M303,788 L270,801 L263,801 L270,801 L304,788" pathLength="1" style="animation-delay:0.45s;animation-duration:0.50s"/><path d="M430,772 L428,776 L431,782 L433,808 L429,811 L426,810 L431,813 L433,807 L430,773" pathLength="1" style="animation-delay:0.46s;animation-duration:0.51s"/><path d="M526,769 L527,808 L525,811 L527,809 L526,770" pathLength="1" style="animation-delay:0.47s;animation-duration:0.50s"/><path d="M682,774 L688,774 L692,779 L654,830 L670,812 L671,807 L692,780 L692,776 L683,774" pathLength="1" style="animation-delay:0.48s;animation-duration:0.54s"/><path d="M23,736 L17,778 L12,787 L8,783 L10,779 L8,770 L10,772 L8,783 L13,787 L13,783 L17,778 L23,737" pathLength="1" style="animation-delay:0.49s;animation-duration:0.53s"/><path d="M747,769 L768,769 L769,771 L757,774 L732,774 L726,772 L728,769 L746,769" pathLength="1" style="animation-delay:0.50s;animation-duration:0.50s"/><path d="M932,767 L928,769 L859,769 L857,773 L862,776 L880,776 L877,773 L859,773 L858,771 L860,769 L878,770 L875,770 L875,768 L881,768 L883,771 L885,771 L884,769 L927,770 L933,767" pathLength="1" style="animation-delay:0.51s;animation-duration:0.58s"/><path d="M748,768 L727,769 L725,772 L757,774 L770,771 L770,769 L749,768" pathLength="1" style="animation-delay:0.51s;animation-duration:0.50s"/><path d="M639,768 L695,769" pathLength="1" style="animation-delay:0.52s;animation-duration:0.48s"/><path d="M589,763 L643,763" pathLength="1" style="animation-delay:0.53s;animation-duration:0.48s"/><path d="M871,759 L920,758" pathLength="1" style="animation-delay:0.54s;animation-duration:0.48s"/><path d="M733,757 L731,759 L698,758 L748,758 L759,760 L734,758" pathLength="1" style="animation-delay:0.55s;animation-duration:0.52s"/><path d="M3,730 L0,747 L2,755 L0,769 L2,770 L0,768 L2,763 L0,747 L3,731" pathLength="1" style="animation-delay:0.56s;animation-duration:0.50s"/><path d="M910,728 L960,757" pathLength="1" style="animation-delay:0.57s;animation-duration:0.48s"/><path d="M434,683 L428,693 L428,703 L425,707 L422,707 L420,716 L422,708 L427,706 L429,691 L436,683 L431,702 L433,710 L430,727 L432,747 L439,748 L433,749 L436,763 L435,765 L433,763 L436,766 L434,767 L436,768 L435,809 L437,822 L439,823 L435,809 L436,762 L433,750 L439,749 L442,745 L452,747 L450,745 L432,746 L430,723 L433,710 L431,702 L437,685 L435,683" pathLength="1" style="animation-delay:0.58s;animation-duration:0.70s"/><path d="M819,731 L855,731 L855,733 L858,731 L864,733 L865,731 L820,731" pathLength="1" style="animation-delay:0.59s;animation-duration:0.51s"/><path d="M750,727 L738,730 L692,730 L691,728 L687,731 L666,731 L663,729 L666,731 L687,731 L690,729 L738,730 L751,727" pathLength="1" style="animation-delay:0.60s;animation-duration:0.56s"/><path d="M628,724 L684,724" pathLength="1" style="animation-delay:0.61s;animation-duration:0.48s"/><path d="M731,722 L615,725 L752,722 L732,722" pathLength="1" style="animation-delay:0.62s;animation-duration:0.60s"/><path d="M705,723 L752,722" pathLength="1" style="animation-delay:0.63s;animation-duration:0.48s"/><path d="M874,704 L931,739" pathLength="1" style="animation-delay:0.63s;animation-duration:0.49s"/><path d="M471,704 L472,752 L471,705" pathLength="1" style="animation-delay:0.64s;animation-duration:0.50s"/><path d="M877,702 L926,730" pathLength="1" style="animation-delay:0.65s;animation-duration:0.48s"/><path d="M683,714 L739,713" pathLength="1" style="animation-delay:0.66s;animation-duration:0.48s"/><path d="M335,699 L340,723 L336,748 L340,728 L337,704 L342,705 L341,703 L337,704 L336,700" pathLength="1" style="animation-delay:0.67s;animation-duration:0.52s"/><path d="M751,712 L647,714 L781,712 L752,712" pathLength="1" style="animation-delay:0.68s;animation-duration:0.60s"/><path d="M622,688 L620,689 L612,723 L612,748 L612,724 L615,710 L640,708 L622,708 L617,704 L622,689" pathLength="1" style="animation-delay:0.69s;animation-duration:0.55s"/><path d="M660,696 L701,696 L661,696" pathLength="1" style="animation-delay:0.70s;animation-duration:0.49s"/><path d="M534,635 L538,745" pathLength="1" style="animation-delay:0.71s;animation-duration:0.51s"/><path d="M417,723 L417,637" pathLength="1" style="animation-delay:0.72s;animation-duration:0.50s"/><path d="M734,677 L729,679 L691,679 L728,678 L729,680 L733,678" pathLength="1" style="animation-delay:0.73s;animation-duration:0.50s"/><path d="M754,677 L752,679 L735,679 L752,679 L754,677 L784,678 L755,678" pathLength="1" style="animation-delay:0.74s;animation-duration:0.51s"/><path d="M535,624 L532,626 L535,627 L534,650 L540,810 L545,806 L544,804 L541,809 L539,808 L534,628 L536,624 L540,627 L554,628 L571,633 L578,637 L587,637 L578,637 L571,633 L541,627 L536,624" pathLength="1" style="animation-delay:0.75s;animation-duration:0.74s"/><path d="M417,637 L418,725 L417,638" pathLength="1" style="animation-delay:0.75s;animation-duration:0.55s"/><path d="M793,653 L794,655 L833,655 L839,660 L839,663 L845,666 L842,667 L850,665 L852,669 L850,671 L847,669 L850,671 L852,669 L852,659 L847,655 L793,654" pathLength="1" style="animation-delay:0.76s;animation-duration:0.54s"/><path d="M880,671 L925,653" pathLength="1" style="animation-delay:0.77s;animation-duration:0.48s"/><path d="M801,655 L847,655" pathLength="1" style="animation-delay:0.78s;animation-duration:0.48s"/><path d="M628,607 L688,635" pathLength="1" style="animation-delay:0.79s;animation-duration:0.49s"/><path d="M70,601 L135,598" pathLength="1" style="animation-delay:0.80s;animation-duration:0.49s"/><path d="M139,595 L118,596 L163,595 L140,595" pathLength="1" style="animation-delay:0.81s;animation-duration:0.50s"/><path d="M177,596 L233,594" pathLength="1" style="animation-delay:0.82s;animation-duration:0.48s"/><path d="M118,596 L210,593" pathLength="1" style="animation-delay:0.83s;animation-duration:0.50s"/><path d="M545,581 L75,600 L67,603 L63,601 L67,603 L75,600 L467,584 L471,587 L469,590 L469,597 L471,597 L469,596 L471,587 L506,585 L472,587 L471,584 L573,581 L546,581" pathLength="1" style="animation-delay:0.84s;animation-duration:1.00s"/><path d="M315,590 L442,586" pathLength="1" style="animation-delay:0.85s;animation-duration:0.52s"/><path d="M465,582 L512,581" pathLength="1" style="animation-delay:0.86s;animation-duration:0.48s"/><path d="M626,558 L657,584 L627,559" pathLength="1" style="animation-delay:0.87s;animation-duration:0.50s"/><path d="M601,521 L653,570" pathLength="1" style="animation-delay:0.87s;animation-duration:0.49s"/><path d="M625,537 L670,541" pathLength="1" style="animation-delay:0.88s;animation-duration:0.48s"/><path d="M730,536 L783,533" pathLength="1" style="animation-delay:0.89s;animation-duration:0.48s"/><path d="M428,533 L386,535 L429,533" pathLength="1" style="animation-delay:0.90s;animation-duration:0.50s"/><path d="M828,530 L685,537 L828,531" pathLength="1" style="animation-delay:0.91s;animation-duration:0.62s"/><path d="M438,533 L511,530" pathLength="1" style="animation-delay:0.92s;animation-duration:0.49s"/><path d="M570,527 L472,532 L588,527 L571,527" pathLength="1" style="animation-delay:0.93s;animation-duration:0.59s"/><path d="M648,493 L650,492 L655,500 L656,543 L654,546 L650,544 L648,494" pathLength="1" style="animation-delay:0.94s;animation-duration:0.51s"/><path d="M516,466 L526,467 L527,521 L522,524 L517,521 L516,467" pathLength="1" style="animation-delay:0.95s;animation-duration:0.53s"/><path d="M538,466 L544,466 L545,521 L543,523 L539,520 L538,467" pathLength="1" style="animation-delay:0.96s;animation-duration:0.52s"/><path d="M623,446 L625,475 L623,476 L625,477 L623,478 L625,479 L627,516 L625,522 L627,516 L633,523 L637,524 L635,523 L636,496 L634,495 L635,467 L630,460 L626,459 L626,452 L626,459 L624,459 L625,450 L623,447" pathLength="1" style="animation-delay:0.97s;animation-duration:0.57s"/><path d="M395,529 L395,434" pathLength="1" style="animation-delay:0.98s;animation-duration:0.50s"/><path d="M625,460 L629,460 L635,468 L634,517 L626,514 L625,461" pathLength="1" style="animation-delay:0.99s;animation-duration:0.52s"/><path d="M409,450 L409,506" pathLength="1" style="animation-delay:0.99s;animation-duration:0.48s"/><path d="M674,459 L678,470 L680,529 L678,470 L674,460" pathLength="1" style="animation-delay:1.00s;animation-duration:0.53s"/><path d="M610,426 L610,496 L620,508 L624,508 L622,507 L621,493 L624,491 L621,490 L621,461 L623,461 L611,460 L610,427" pathLength="1" style="animation-delay:1.01s;animation-duration:0.56s"/><path d="M413,455 L414,516 L413,456" pathLength="1" style="animation-delay:1.02s;animation-duration:0.52s"/><path d="M610,461 L619,460 L621,462 L621,508 L610,496 L609,462" pathLength="1" style="animation-delay:1.03s;animation-duration:0.51s"/><path d="M600,405 L686,544" pathLength="1" style="animation-delay:1.04s;animation-duration:0.54s"/><path d="M571,444 L572,490" pathLength="1" style="animation-delay:1.05s;animation-duration:0.48s"/><path d="M469,468 L553,464" pathLength="1" style="animation-delay:1.06s;animation-duration:0.50s"/><path d="M162,447 L147,448 L161,448 L161,450 L147,450 L187,448 L172,449 L173,447 L163,447" pathLength="1" style="animation-delay:1.07s;animation-duration:0.51s"/><path d="M499,447 L565,444" pathLength="1" style="animation-delay:1.08s;animation-duration:0.49s"/><path d="M587,388 L588,405 L585,408 L588,409 L588,424 L587,406 L588,395 L590,395 L590,459 L588,446 L589,461 L590,459 L592,462 L590,463 L590,472 L601,487 L605,489 L605,462 L591,461 L590,394 L587,389" pathLength="1" style="animation-delay:1.09s;animation-duration:0.63s"/><path d="M420,435 L473,432" pathLength="1" style="animation-delay:1.10s;animation-duration:0.48s"/><path d="M377,396 L308,401 L384,396 L386,471 L388,472 L386,471 L386,456 L388,453 L385,452 L385,436 L387,434 L385,434 L385,419 L388,416 L385,415 L385,396 L378,396" pathLength="1" style="animation-delay:1.10s;animation-duration:0.63s"/><path d="M406,433 L527,427" pathLength="1" style="animation-delay:1.11s;animation-duration:0.52s"/><path d="M494,430 L575,426" pathLength="1" style="animation-delay:1.12s;animation-duration:0.50s"/><path d="M594,402 L626,453" pathLength="1" style="animation-delay:1.13s;animation-duration:0.48s"/><path d="M574,93 L576,149 L574,151 L133,192 L47,198 L133,192 L584,150 L690,456 L637,459 L588,380 L629,447 L628,449 L626,447 L630,453 L631,451 L636,459 L634,460 L687,546 L683,548 L683,552 L685,552 L685,550 L683,551 L685,547 L689,552 L779,548 L781,550 L781,572 L841,570 L845,574 L843,572 L846,571 L782,572 L780,548 L689,552 L680,533 L637,464 L637,459 L689,457 L690,453 L585,150 L576,149 L574,94" pathLength="1" style="animation-delay:1.14s;animation-duration:1.00s"/><path d="M413,465 L413,386" pathLength="1" style="animation-delay:1.15s;animation-duration:0.49s"/><path d="M415,416 L491,412" pathLength="1" style="animation-delay:1.16s;animation-duration:0.49s"/><path d="M395,416 L470,411" pathLength="1" style="animation-delay:1.17s;animation-duration:0.49s"/><path d="M446,390 L413,392 L462,390 L447,390" pathLength="1" style="animation-delay:1.18s;animation-duration:0.51s"/><path d="M385,454 L385,326" pathLength="1" style="animation-delay:1.19s;animation-duration:0.52s"/><path d="M510,388 L566,385" pathLength="1" style="animation-delay:1.20s;animation-duration:0.48s"/><path d="M441,370 L439,371 L440,385 L438,387 L416,388 L413,386 L412,388 L439,387 L439,372 L441,370 L459,386 L585,378 L459,386 L442,371" pathLength="1" style="animation-delay:1.21s;animation-duration:0.67s"/><path d="M376,323 L383,322 L385,325 L385,390 L381,392 L311,396 L307,390 L307,385 L300,381 L300,330 L375,323" pathLength="1" style="animation-delay:1.22s;animation-duration:0.62s"/><path d="M300,382 L300,325" pathLength="1" style="animation-delay:1.22s;animation-duration:0.48s"/><path d="M347,288 L354,290 L384,320 L376,323 L301,329 L300,325 L300,382 L307,386 L306,389 L310,396 L381,392 L386,390 L384,318 L358,293 L348,288" pathLength="1" style="animation-delay:1.23s;animation-duration:0.68s"/><path d="M609,218 L690,454" pathLength="1" style="animation-delay:1.24s;animation-duration:0.59s"/><path d="M633,233 L689,418" pathLength="1" style="animation-delay:1.25s;animation-duration:0.56s"/><path d="M157,303 L122,306 L121,318 L123,306 L163,303 L158,303" pathLength="1" style="animation-delay:1.26s;animation-duration:0.51s"/><path d="M585,150 L690,456" pathLength="1" style="animation-delay:1.27s;animation-duration:0.63s"/><path d="M250,296 L213,299 L266,296 L251,296" pathLength="1" style="animation-delay:1.28s;animation-duration:0.51s"/><path d="M342,290 L303,293 L347,290 L343,290" pathLength="1" style="animation-delay:1.29s;animation-duration:0.50s"/><path d="M578,93 L685,424" pathLength="1" style="animation-delay:1.30s;animation-duration:0.64s"/><path d="M573,63 L0,121 L582,63 L689,418 L686,420 L682,415 L610,189 L580,103 L574,74 L555,74 L434,88 L0,130 L571,73 L575,77 L580,103 L606,177 L683,418 L686,420 L689,419 L639,255 L583,63 L574,63" pathLength="1" style="animation-delay:1.31s;animation-duration:1.00s"/><path d="M85,195 L296,177" pathLength="1" style="animation-delay:1.32s;animation-duration:0.57s"/><path d="M407,166 L508,157" pathLength="1" style="animation-delay:1.33s;animation-duration:0.51s"/><path d="M509,156 L584,150" pathLength="1" style="animation-delay:1.34s;animation-duration:0.49s"/><path d="M582,63 L635,237" pathLength="1" style="animation-delay:1.34s;animation-duration:0.55s"/><path d="M18,119 L150,106" pathLength="1" style="animation-delay:1.35s;animation-duration:0.52s"/><path d="M122,118 L254,105" pathLength="1" style="animation-delay:1.36s;animation-duration:0.52s"/><path d="M257,95 L360,85" pathLength="1" style="animation-delay:1.37s;animation-duration:0.51s"/><path d="M377,93 L571,73" pathLength="1" style="animation-delay:1.38s;animation-duration:0.56s"/><path d="M361,85 L412,80" pathLength="1" style="animation-delay:1.39s;animation-duration:0.48s"/><path d="M413,80 L472,74" pathLength="1" style="animation-delay:1.40s;animation-duration:0.48s"/></svg>
-  <img class="intro-photo" src="img/casa-balanco.jpg" alt="">
+  <div class="intro-papel"></div>
+  <div class="intro-caixa"><svg class="intro-lines" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true"><path d="M145,981 L143,985 L139,985 L131,993 L126,992 L118,997 L112,996 L111,999 L113,996 L118,997 L124,993 L133,992 L139,985 L144,985 L145,981 L148,982 L146,983 L156,983 L146,981" pathLength="1" style="animation-delay:0.10s;animation-duration:0.52s"/><path d="M114,980 L91,990 L89,989 L90,986 L86,992 L72,999 L114,981" pathLength="1" style="animation-delay:0.11s;animation-duration:0.51s"/><path d="M146,977 L100,998 L141,979 L151,977 L147,977" pathLength="1" style="animation-delay:0.12s;animation-duration:0.52s"/><path d="M19,974 L16,977 L11,975 L9,978 L8,999 L10,977 L17,976 L19,979 L17,982 L14,980 L16,982 L21,978 L19,976 L26,977 L27,980 L27,976 L107,979 L99,980 L94,978 L91,980 L89,978 L74,979 L70,977 L27,975 L24,977 L18,975" pathLength="1" style="animation-delay:0.13s;animation-duration:0.61s"/><path d="M159,975 L268,978 L160,975" pathLength="1" style="animation-delay:0.14s;animation-duration:0.57s"/><path d="M297,975 L412,975" pathLength="1" style="animation-delay:0.15s;animation-duration:0.51s"/><path d="M369,973 L367,975 L297,975 L367,975 L370,973" pathLength="1" style="animation-delay:0.16s;animation-duration:0.53s"/><path d="M232,970 L229,974 L231,972 L240,975 L241,973 L276,975 L279,973 L279,970 L276,975 L267,975 L266,973 L263,975 L239,974 L232,971" pathLength="1" style="animation-delay:0.16s;animation-duration:0.52s"/><path d="M342,950 L326,959 L323,964 L317,965 L308,971 L317,966 L318,968 L318,965 L324,964 L327,959 L343,950" pathLength="1" style="animation-delay:0.17s;animation-duration:0.50s"/><path d="M210,949 L199,955 L197,953 L197,955 L190,958 L209,950 L301,950 L305,952 L305,956 L305,952 L311,950 L211,950" pathLength="1" style="animation-delay:0.18s;animation-duration:0.61s"/><path d="M920,931 L918,932 L918,939 L920,931 L999,932 L921,931" pathLength="1" style="animation-delay:0.19s;animation-duration:0.55s"/><path d="M920,931 L999,932" pathLength="1" style="animation-delay:0.20s;animation-duration:0.49s"/><path d="M936,925 L917,927 L945,925 L951,929 L952,926 L977,926 L979,929 L981,926 L993,927 L998,925 L993,927 L937,926" pathLength="1" style="animation-delay:0.21s;animation-duration:0.55s"/><path d="M718,921 L703,926 L683,925 L683,923 L679,925 L709,927 L703,926 L718,921 L722,924 L724,922 L719,922" pathLength="1" style="animation-delay:0.22s;animation-duration:0.52s"/><path d="M653,905 L639,906 L629,921 L626,918 L628,916 L624,920 L618,921 L621,923 L626,918 L629,921 L617,939 L624,928 L630,926 L627,925 L640,906 L736,906 L654,906" pathLength="1" style="animation-delay:0.23s;animation-duration:0.63s"/><path d="M408,907 L405,910 L384,911 L360,909 L153,910 L151,920 L157,920 L158,922 L188,919 L197,921 L211,921 L214,919 L221,922 L245,921 L249,918 L252,920 L248,918 L244,921 L221,922 L214,919 L211,921 L188,919 L159,922 L151,919 L154,910 L360,909 L367,911 L382,910 L385,912 L385,910 L412,908 L413,910 L410,911 L414,910 L417,915 L416,911 L409,908" pathLength="1" style="animation-delay:0.24s;animation-duration:0.91s"/><path d="M288,910 L405,910" pathLength="1" style="animation-delay:0.25s;animation-duration:0.52s"/><path d="M807,905 L803,908 L760,907 L759,920 L761,919 L761,907 L859,908 L863,913 L859,908 L851,907 L807,908 L806,906" pathLength="1" style="animation-delay:0.26s;animation-duration:0.59s"/><path d="M636,885 L601,941 L636,886" pathLength="1" style="animation-delay:0.27s;animation-duration:0.53s"/><path d="M762,900 L784,903 L830,902 L831,905 L833,903 L847,904 L849,902 L847,904 L824,901 L815,903 L763,901" pathLength="1" style="animation-delay:0.28s;animation-duration:0.56s"/><path d="M785,886 L785,888 L761,887 L761,897 L762,887 L845,889 L786,887" pathLength="1" style="animation-delay:0.28s;animation-duration:0.56s"/><path d="M791,883 L841,883" pathLength="1" style="animation-delay:0.29s;animation-duration:0.48s"/><path d="M761,872 L761,881 L772,884 L829,882 L858,885 L858,882 L857,885 L829,882 L772,884 L761,880 L762,872" pathLength="1" style="animation-delay:0.30s;animation-duration:0.58s"/><path d="M265,850 L265,875 L272,878 L273,882 L271,884 L276,883 L278,878 L289,879 L307,876 L311,879 L315,891 L318,892 L317,878 L320,876 L330,876 L333,882 L336,883 L337,878 L343,875 L384,875 L343,875 L337,877 L336,883 L331,876 L317,877 L319,890 L316,892 L311,878 L307,876 L289,879 L277,878 L274,883 L274,880 L265,874 L265,851" pathLength="1" style="animation-delay:0.31s;animation-duration:0.67s"/><path d="M772,872 L842,872 L848,879 L856,882 L850,876 L849,879 L843,872 L773,872" pathLength="1" style="animation-delay:0.32s;animation-duration:0.55s"/><path d="M772,872 L820,872" pathLength="1" style="animation-delay:0.33s;animation-duration:0.48s"/><path d="M694,871 L747,871" pathLength="1" style="animation-delay:0.34s;animation-duration:0.48s"/><path d="M667,857 L750,857" pathLength="1" style="animation-delay:0.35s;animation-duration:0.50s"/><path d="M472,840 L432,864 L412,873 L433,864 L473,840" pathLength="1" style="animation-delay:0.36s;animation-duration:0.53s"/><path d="M329,838 L331,857 L382,857 L377,853 L372,853 L379,854 L378,858 L332,857 L330,839" pathLength="1" style="animation-delay:0.37s;animation-duration:0.54s"/><path d="M677,817 L661,848 L651,858 L649,866 L637,883 L649,867 L651,859 L661,849 L677,818" pathLength="1" style="animation-delay:0.38s;animation-duration:0.54s"/><path d="M9,822 L12,833 L11,841 L6,840 L10,843 L8,866 L2,858 L9,866 L11,834 L16,830 L12,832 L10,822" pathLength="1" style="animation-delay:0.39s;animation-duration:0.53s"/><path d="M335,787 L330,821 L327,826 L322,827 L326,827 L327,830 L336,787" pathLength="1" style="animation-delay:0.40s;animation-duration:0.51s"/><path d="M426,786 L418,787 L418,828 L420,830 L433,830 L433,834 L436,830 L420,830 L418,828 L418,788 L427,786" pathLength="1" style="animation-delay:0.40s;animation-duration:0.53s"/><path d="M383,834 L383,775" pathLength="1" style="animation-delay:0.41s;animation-duration:0.48s"/><path d="M659,825 L692,778" pathLength="1" style="animation-delay:0.42s;animation-duration:0.48s"/><path d="M383,774 L383,848 L383,775" pathLength="1" style="animation-delay:0.43s;animation-duration:0.53s"/><path d="M332,778 L325,782 L334,778 L340,781 L337,799 L336,822 L329,832 L331,832 L336,822 L337,799 L341,780 L333,778" pathLength="1" style="animation-delay:0.44s;animation-duration:0.54s"/><path d="M303,788 L270,801 L263,801 L270,801 L304,788" pathLength="1" style="animation-delay:0.45s;animation-duration:0.50s"/><path d="M430,772 L428,776 L431,782 L433,808 L429,811 L426,810 L431,813 L433,807 L430,773" pathLength="1" style="animation-delay:0.46s;animation-duration:0.51s"/><path d="M526,769 L527,808 L525,811 L527,809 L526,770" pathLength="1" style="animation-delay:0.47s;animation-duration:0.50s"/><path d="M682,774 L688,774 L692,779 L654,830 L670,812 L671,807 L692,780 L692,776 L683,774" pathLength="1" style="animation-delay:0.48s;animation-duration:0.54s"/><path d="M23,736 L17,778 L12,787 L8,783 L10,779 L8,770 L10,772 L8,783 L13,787 L13,783 L17,778 L23,737" pathLength="1" style="animation-delay:0.49s;animation-duration:0.53s"/><path d="M747,769 L768,769 L769,771 L757,774 L732,774 L726,772 L728,769 L746,769" pathLength="1" style="animation-delay:0.50s;animation-duration:0.50s"/><path d="M932,767 L928,769 L859,769 L857,773 L862,776 L880,776 L877,773 L859,773 L858,771 L860,769 L878,770 L875,770 L875,768 L881,768 L883,771 L885,771 L884,769 L927,770 L933,767" pathLength="1" style="animation-delay:0.51s;animation-duration:0.58s"/><path d="M748,768 L727,769 L725,772 L757,774 L770,771 L770,769 L749,768" pathLength="1" style="animation-delay:0.51s;animation-duration:0.50s"/><path d="M639,768 L695,769" pathLength="1" style="animation-delay:0.52s;animation-duration:0.48s"/><path d="M589,763 L643,763" pathLength="1" style="animation-delay:0.53s;animation-duration:0.48s"/><path d="M871,759 L920,758" pathLength="1" style="animation-delay:0.54s;animation-duration:0.48s"/><path d="M733,757 L731,759 L698,758 L748,758 L759,760 L734,758" pathLength="1" style="animation-delay:0.55s;animation-duration:0.52s"/><path d="M3,730 L0,747 L2,755 L0,769 L2,770 L0,768 L2,763 L0,747 L3,731" pathLength="1" style="animation-delay:0.56s;animation-duration:0.50s"/><path d="M910,728 L960,757" pathLength="1" style="animation-delay:0.57s;animation-duration:0.48s"/><path d="M434,683 L428,693 L428,703 L425,707 L422,707 L420,716 L422,708 L427,706 L429,691 L436,683 L431,702 L433,710 L430,727 L432,747 L439,748 L433,749 L436,763 L435,765 L433,763 L436,766 L434,767 L436,768 L435,809 L437,822 L439,823 L435,809 L436,762 L433,750 L439,749 L442,745 L452,747 L450,745 L432,746 L430,723 L433,710 L431,702 L437,685 L435,683" pathLength="1" style="animation-delay:0.58s;animation-duration:0.70s"/><path d="M819,731 L855,731 L855,733 L858,731 L864,733 L865,731 L820,731" pathLength="1" style="animation-delay:0.59s;animation-duration:0.51s"/><path d="M750,727 L738,730 L692,730 L691,728 L687,731 L666,731 L663,729 L666,731 L687,731 L690,729 L738,730 L751,727" pathLength="1" style="animation-delay:0.60s;animation-duration:0.56s"/><path d="M628,724 L684,724" pathLength="1" style="animation-delay:0.61s;animation-duration:0.48s"/><path d="M731,722 L615,725 L752,722 L732,722" pathLength="1" style="animation-delay:0.62s;animation-duration:0.60s"/><path d="M705,723 L752,722" pathLength="1" style="animation-delay:0.63s;animation-duration:0.48s"/><path d="M874,704 L931,739" pathLength="1" style="animation-delay:0.63s;animation-duration:0.49s"/><path d="M471,704 L472,752 L471,705" pathLength="1" style="animation-delay:0.64s;animation-duration:0.50s"/><path d="M877,702 L926,730" pathLength="1" style="animation-delay:0.65s;animation-duration:0.48s"/><path d="M683,714 L739,713" pathLength="1" style="animation-delay:0.66s;animation-duration:0.48s"/><path d="M335,699 L340,723 L336,748 L340,728 L337,704 L342,705 L341,703 L337,704 L336,700" pathLength="1" style="animation-delay:0.67s;animation-duration:0.52s"/><path d="M751,712 L647,714 L781,712 L752,712" pathLength="1" style="animation-delay:0.68s;animation-duration:0.60s"/><path d="M622,688 L620,689 L612,723 L612,748 L612,724 L615,710 L640,708 L622,708 L617,704 L622,689" pathLength="1" style="animation-delay:0.69s;animation-duration:0.55s"/><path d="M660,696 L701,696 L661,696" pathLength="1" style="animation-delay:0.70s;animation-duration:0.49s"/><path d="M534,635 L538,745" pathLength="1" style="animation-delay:0.71s;animation-duration:0.51s"/><path d="M417,723 L417,637" pathLength="1" style="animation-delay:0.72s;animation-duration:0.50s"/><path d="M734,677 L729,679 L691,679 L728,678 L729,680 L733,678" pathLength="1" style="animation-delay:0.73s;animation-duration:0.50s"/><path d="M754,677 L752,679 L735,679 L752,679 L754,677 L784,678 L755,678" pathLength="1" style="animation-delay:0.74s;animation-duration:0.51s"/><path d="M535,624 L532,626 L535,627 L534,650 L540,810 L545,806 L544,804 L541,809 L539,808 L534,628 L536,624 L540,627 L554,628 L571,633 L578,637 L587,637 L578,637 L571,633 L541,627 L536,624" pathLength="1" style="animation-delay:0.75s;animation-duration:0.74s"/><path d="M417,637 L418,725 L417,638" pathLength="1" style="animation-delay:0.75s;animation-duration:0.55s"/><path d="M793,653 L794,655 L833,655 L839,660 L839,663 L845,666 L842,667 L850,665 L852,669 L850,671 L847,669 L850,671 L852,669 L852,659 L847,655 L793,654" pathLength="1" style="animation-delay:0.76s;animation-duration:0.54s"/><path d="M880,671 L925,653" pathLength="1" style="animation-delay:0.77s;animation-duration:0.48s"/><path d="M801,655 L847,655" pathLength="1" style="animation-delay:0.78s;animation-duration:0.48s"/><path d="M628,607 L688,635" pathLength="1" style="animation-delay:0.79s;animation-duration:0.49s"/><path d="M70,601 L135,598" pathLength="1" style="animation-delay:0.80s;animation-duration:0.49s"/><path d="M139,595 L118,596 L163,595 L140,595" pathLength="1" style="animation-delay:0.81s;animation-duration:0.50s"/><path d="M177,596 L233,594" pathLength="1" style="animation-delay:0.82s;animation-duration:0.48s"/><path d="M118,596 L210,593" pathLength="1" style="animation-delay:0.83s;animation-duration:0.50s"/><path d="M545,581 L75,600 L67,603 L63,601 L67,603 L75,600 L467,584 L471,587 L469,590 L469,597 L471,597 L469,596 L471,587 L506,585 L472,587 L471,584 L573,581 L546,581" pathLength="1" style="animation-delay:0.84s;animation-duration:1.00s"/><path d="M315,590 L442,586" pathLength="1" style="animation-delay:0.85s;animation-duration:0.52s"/><path d="M465,582 L512,581" pathLength="1" style="animation-delay:0.86s;animation-duration:0.48s"/><path d="M626,558 L657,584 L627,559" pathLength="1" style="animation-delay:0.87s;animation-duration:0.50s"/><path d="M601,521 L653,570" pathLength="1" style="animation-delay:0.87s;animation-duration:0.49s"/><path d="M625,537 L670,541" pathLength="1" style="animation-delay:0.88s;animation-duration:0.48s"/><path d="M730,536 L783,533" pathLength="1" style="animation-delay:0.89s;animation-duration:0.48s"/><path d="M428,533 L386,535 L429,533" pathLength="1" style="animation-delay:0.90s;animation-duration:0.50s"/><path d="M828,530 L685,537 L828,531" pathLength="1" style="animation-delay:0.91s;animation-duration:0.62s"/><path d="M438,533 L511,530" pathLength="1" style="animation-delay:0.92s;animation-duration:0.49s"/><path d="M570,527 L472,532 L588,527 L571,527" pathLength="1" style="animation-delay:0.93s;animation-duration:0.59s"/><path d="M648,493 L650,492 L655,500 L656,543 L654,546 L650,544 L648,494" pathLength="1" style="animation-delay:0.94s;animation-duration:0.51s"/><path d="M516,466 L526,467 L527,521 L522,524 L517,521 L516,467" pathLength="1" style="animation-delay:0.95s;animation-duration:0.53s"/><path d="M538,466 L544,466 L545,521 L543,523 L539,520 L538,467" pathLength="1" style="animation-delay:0.96s;animation-duration:0.52s"/><path d="M623,446 L625,475 L623,476 L625,477 L623,478 L625,479 L627,516 L625,522 L627,516 L633,523 L637,524 L635,523 L636,496 L634,495 L635,467 L630,460 L626,459 L626,452 L626,459 L624,459 L625,450 L623,447" pathLength="1" style="animation-delay:0.97s;animation-duration:0.57s"/><path d="M395,529 L395,434" pathLength="1" style="animation-delay:0.98s;animation-duration:0.50s"/><path d="M625,460 L629,460 L635,468 L634,517 L626,514 L625,461" pathLength="1" style="animation-delay:0.99s;animation-duration:0.52s"/><path d="M409,450 L409,506" pathLength="1" style="animation-delay:0.99s;animation-duration:0.48s"/><path d="M674,459 L678,470 L680,529 L678,470 L674,460" pathLength="1" style="animation-delay:1.00s;animation-duration:0.53s"/><path d="M610,426 L610,496 L620,508 L624,508 L622,507 L621,493 L624,491 L621,490 L621,461 L623,461 L611,460 L610,427" pathLength="1" style="animation-delay:1.01s;animation-duration:0.56s"/><path d="M413,455 L414,516 L413,456" pathLength="1" style="animation-delay:1.02s;animation-duration:0.52s"/><path d="M610,461 L619,460 L621,462 L621,508 L610,496 L609,462" pathLength="1" style="animation-delay:1.03s;animation-duration:0.51s"/><path d="M600,405 L686,544" pathLength="1" style="animation-delay:1.04s;animation-duration:0.54s"/><path d="M571,444 L572,490" pathLength="1" style="animation-delay:1.05s;animation-duration:0.48s"/><path d="M469,468 L553,464" pathLength="1" style="animation-delay:1.06s;animation-duration:0.50s"/><path d="M162,447 L147,448 L161,448 L161,450 L147,450 L187,448 L172,449 L173,447 L163,447" pathLength="1" style="animation-delay:1.07s;animation-duration:0.51s"/><path d="M499,447 L565,444" pathLength="1" style="animation-delay:1.08s;animation-duration:0.49s"/><path d="M587,388 L588,405 L585,408 L588,409 L588,424 L587,406 L588,395 L590,395 L590,459 L588,446 L589,461 L590,459 L592,462 L590,463 L590,472 L601,487 L605,489 L605,462 L591,461 L590,394 L587,389" pathLength="1" style="animation-delay:1.09s;animation-duration:0.63s"/><path d="M420,435 L473,432" pathLength="1" style="animation-delay:1.10s;animation-duration:0.48s"/><path d="M377,396 L308,401 L384,396 L386,471 L388,472 L386,471 L386,456 L388,453 L385,452 L385,436 L387,434 L385,434 L385,419 L388,416 L385,415 L385,396 L378,396" pathLength="1" style="animation-delay:1.10s;animation-duration:0.63s"/><path d="M406,433 L527,427" pathLength="1" style="animation-delay:1.11s;animation-duration:0.52s"/><path d="M494,430 L575,426" pathLength="1" style="animation-delay:1.12s;animation-duration:0.50s"/><path d="M594,402 L626,453" pathLength="1" style="animation-delay:1.13s;animation-duration:0.48s"/><path d="M574,93 L576,149 L574,151 L133,192 L47,198 L133,192 L584,150 L690,456 L637,459 L588,380 L629,447 L628,449 L626,447 L630,453 L631,451 L636,459 L634,460 L687,546 L683,548 L683,552 L685,552 L685,550 L683,551 L685,547 L689,552 L779,548 L781,550 L781,572 L841,570 L845,574 L843,572 L846,571 L782,572 L780,548 L689,552 L680,533 L637,464 L637,459 L689,457 L690,453 L585,150 L576,149 L574,94" pathLength="1" style="animation-delay:1.14s;animation-duration:1.00s"/><path d="M413,465 L413,386" pathLength="1" style="animation-delay:1.15s;animation-duration:0.49s"/><path d="M415,416 L491,412" pathLength="1" style="animation-delay:1.16s;animation-duration:0.49s"/><path d="M395,416 L470,411" pathLength="1" style="animation-delay:1.17s;animation-duration:0.49s"/><path d="M446,390 L413,392 L462,390 L447,390" pathLength="1" style="animation-delay:1.18s;animation-duration:0.51s"/><path d="M385,454 L385,326" pathLength="1" style="animation-delay:1.19s;animation-duration:0.52s"/><path d="M510,388 L566,385" pathLength="1" style="animation-delay:1.20s;animation-duration:0.48s"/><path d="M441,370 L439,371 L440,385 L438,387 L416,388 L413,386 L412,388 L439,387 L439,372 L441,370 L459,386 L585,378 L459,386 L442,371" pathLength="1" style="animation-delay:1.21s;animation-duration:0.67s"/><path d="M376,323 L383,322 L385,325 L385,390 L381,392 L311,396 L307,390 L307,385 L300,381 L300,330 L375,323" pathLength="1" style="animation-delay:1.22s;animation-duration:0.62s"/><path d="M300,382 L300,325" pathLength="1" style="animation-delay:1.22s;animation-duration:0.48s"/><path d="M347,288 L354,290 L384,320 L376,323 L301,329 L300,325 L300,382 L307,386 L306,389 L310,396 L381,392 L386,390 L384,318 L358,293 L348,288" pathLength="1" style="animation-delay:1.23s;animation-duration:0.68s"/><path d="M609,218 L690,454" pathLength="1" style="animation-delay:1.24s;animation-duration:0.59s"/><path d="M633,233 L689,418" pathLength="1" style="animation-delay:1.25s;animation-duration:0.56s"/><path d="M157,303 L122,306 L121,318 L123,306 L163,303 L158,303" pathLength="1" style="animation-delay:1.26s;animation-duration:0.51s"/><path d="M585,150 L690,456" pathLength="1" style="animation-delay:1.27s;animation-duration:0.63s"/><path d="M250,296 L213,299 L266,296 L251,296" pathLength="1" style="animation-delay:1.28s;animation-duration:0.51s"/><path d="M342,290 L303,293 L347,290 L343,290" pathLength="1" style="animation-delay:1.29s;animation-duration:0.50s"/><path d="M578,93 L685,424" pathLength="1" style="animation-delay:1.30s;animation-duration:0.64s"/><path d="M573,63 L0,121 L582,63 L689,418 L686,420 L682,415 L610,189 L580,103 L574,74 L555,74 L434,88 L0,130 L571,73 L575,77 L580,103 L606,177 L683,418 L686,420 L689,419 L639,255 L583,63 L574,63" pathLength="1" style="animation-delay:1.31s;animation-duration:1.00s"/><path d="M85,195 L296,177" pathLength="1" style="animation-delay:1.32s;animation-duration:0.57s"/><path d="M407,166 L508,157" pathLength="1" style="animation-delay:1.33s;animation-duration:0.51s"/><path d="M509,156 L584,150" pathLength="1" style="animation-delay:1.34s;animation-duration:0.49s"/><path d="M582,63 L635,237" pathLength="1" style="animation-delay:1.34s;animation-duration:0.55s"/><path d="M18,119 L150,106" pathLength="1" style="animation-delay:1.35s;animation-duration:0.52s"/><path d="M122,118 L254,105" pathLength="1" style="animation-delay:1.36s;animation-duration:0.52s"/><path d="M257,95 L360,85" pathLength="1" style="animation-delay:1.37s;animation-duration:0.51s"/><path d="M377,93 L571,73" pathLength="1" style="animation-delay:1.38s;animation-duration:0.56s"/><path d="M361,85 L412,80" pathLength="1" style="animation-delay:1.39s;animation-duration:0.48s"/><path d="M413,80 L472,74" pathLength="1" style="animation-delay:1.40s;animation-duration:0.48s"/></svg></div>
 </div>
 <script>
-/* Intro: só na primeira visita da sessão; qualquer toque, tecla ou rolagem encerra */
+/* Intro: só na primeira visita da sessão. Os traços são desenhados exatamente sobre a foto de capa;
+   depois o papel some, a foto aparece no mesmo lugar e nada se desloca. */
 (function () {
-  var el = document.getElementById('intro');
+  var el = document.getElementById('intro'), H = document.documentElement;
   var reduz = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var visto = false; try { visto = sessionStorage.getItem('intro') === '1'; } catch (e) {}
-  if (reduz || visto) { el.remove(); document.documentElement.classList.add('pronto'); return; }
-  el.hidden = false; document.documentElement.classList.add('intro-on');
+  if (reduz || visto) { el.remove(); H.classList.add('pronto'); return; }
+  el.hidden = false; H.classList.add('intro-on');
   try { sessionStorage.setItem('intro', '1'); } catch (e) {}
-  var feito = false;
+  var svg = el.querySelector('svg'), caixa = el.querySelector('.intro-caixa');
+  function alinhar() {
+    var f = document.querySelector('.hero-photo img'); if (!f) return;
+    var r = f.getBoundingClientRect(), iw = 1440, ih = 1440;
+    var pos = getComputedStyle(f).objectPosition.split(' ').map(function (v) { return parseFloat(v) / 100; });
+    var k = Math.max(r.width / iw, r.height / ih), dw = iw * k, dh = ih * k;
+    caixa.style.cssText = 'left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height + 'px';
+    svg.style.cssText = 'left:' + (r.width - dw) * pos[0] + 'px;top:' + (r.height - dh) * pos[1] + 'px;width:' + dw + 'px;height:' + dh + 'px';
+  }
+  document.addEventListener('DOMContentLoaded', alinhar); addEventListener('resize', alinhar);
+  var feito = false, timers = [];
   function fim(rapido) {
-    if (feito) return; feito = true;
-    el.classList.add(rapido ? 'saindo-rapido' : 'saindo');
-    document.documentElement.classList.remove('intro-on');
-    document.documentElement.classList.add('pronto');
-    setTimeout(function () { el.remove(); }, rapido ? 260 : 620);
+    if (feito) return; feito = true; timers.forEach(clearTimeout);
+    if (rapido) el.classList.add('rapido');
+    H.classList.remove('intro-on'); H.classList.add('pronto');
+    setTimeout(function () { el.remove(); }, rapido ? 300 : 700);
     ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(function (t) { removeEventListener(t, pular); });
   }
   function pular() { fim(true); }
   ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(function (t) { addEventListener(t, pular, { passive: true }); });
-  setTimeout(function () { fim(false); }, 2900);
+  timers.push(setTimeout(function () { el.classList.add('revela'); }, 1750));
+  timers.push(setTimeout(function () { el.classList.add('some'); }, 2550));
+  timers.push(setTimeout(function () { fim(false); }, 3000));
 })();
 </script>
 <script>document.documentElement.classList.add("js")</script>
@@ -525,40 +526,21 @@ html.intro-on body{overflow:hidden}
 
 <!-- HERO -->
 <section class="hero" id="inicio">
-  <div class="hero-text">
-    <h1 class="h-display">Sua obra no prazo combinado e no custo previsto.</h1>
-    <p class="lead">Há mais de 30 anos em Londrina, a Construmendes orça, planeja, acompanha e fiscaliza obras residenciais, comerciais e industriais, com engenheiro responsável do primeiro orçamento à entrega das chaves.</p>
-    <div class="hero-actions">
-      <a href="#simulador" class="btn btn-blue">Simular custo da obra</a>
-      <a href="#obras" class="btn btn-line">Ver obras entregues</a>
-    </div>
-    <div class="signed">
-      <img src="img/rodrigo-sm.jpg" alt="" width="52" height="52">
-      <div><b>Eng. Rodrigo F. Mendes Santos</b><span>Engenheiro civil, CREA 21.575 D/PR</span></div>
-    </div>
-  </div>
   <div class="hero-photo">
-    <img src="img/casa-balanco.jpg" srcset="img/casa-balanco-sm.jpg 800w, img/casa-balanco.jpg 1600w" sizes="(max-width: 900px) 100vw, 58vw" alt="Residência contemporânea com laje em balanço, executada pela Construmendes em Londrina" width="1440" height="1440" fetchpriority="high">
-    <svg class="cotas" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <!-- cota horizontal: prazo -->
-      <g>
-        <line class="ln draw" x1="150" y1="90" x2="150" y2="170" style="--len:80;--d:.2s"/>
-        <line class="ln draw" x1="860" y1="90" x2="860" y2="170" style="--len:80;--d:.2s"/>
-        <line class="ln draw" x1="130" y1="120" x2="880" y2="120" style="--len:750;--d:.45s"/>
-        <line class="tick draw" x1="140" y1="130" x2="160" y2="110" style="--len:29;--d:.45s"/>
-        <line class="tick draw" x1="850" y1="130" x2="870" y2="110" style="--len:29;--d:1.2s"/>
-        <g class="tag" style="--d:1.25s"><rect x="415" y="104" width="170" height="32" rx="1"/><text x="500" y="126" text-anchor="middle">prazo combinado</text></g>
-      </g>
-      <!-- cota vertical: custo -->
-      <g>
-        <line class="ln draw" x1="880" y1="250" x2="960" y2="250" style="--len:80;--d:.6s"/>
-        <line class="ln draw" x1="880" y1="900" x2="960" y2="900" style="--len:80;--d:.6s"/>
-        <line class="ln draw" x1="930" y1="230" x2="930" y2="920" style="--len:690;--d:.85s"/>
-        <line class="tick draw" x1="920" y1="260" x2="940" y2="240" style="--len:29;--d:.85s"/>
-        <line class="tick draw" x1="920" y1="910" x2="940" y2="890" style="--len:29;--d:1.6s"/>
-        <g class="tag" style="--d:1.65s" transform="rotate(-90 930 575)"><rect x="845" y="559" width="170" height="32" rx="1"/><text x="930" y="581" text-anchor="middle">custo controlado</text></g>
-      </g>
-    </svg>
+    <img src="img/casa-balanco.jpg" srcset="img/casa-balanco-sm.jpg 800w, img/casa-balanco.jpg 1600w" sizes="100vw" alt="Residência contemporânea com laje em balanço, executada pela Construmendes em Londrina" width="1440" height="1440" fetchpriority="high">
+  </div>
+  <div class="hero-veu" aria-hidden="true"></div>
+  <div class="wrap hero-text">
+    <div>
+      <p class="hero-kicker">Engenharia civil em Londrina</p>
+      <h1>Obras entregues<strong>no prazo e no custo previsto</strong>em Londrina e região.</h1>
+      <p>Há mais de 30 anos cuidamos de obras <b>residenciais, comerciais e industriais</b>, reunindo <b>orçamento, planejamento, controle de custo e fiscalização técnica</b> com engenheiro responsável do início ao fim.</p>
+      <blockquote>Construir com a gente é <b>ter tranquilidade em cada etapa do processo.</b></blockquote>
+      <div class="hero-actions">
+        <a href="#simulador" class="btn btn-blue btn-up">Simular custo da obra</a>
+        <a href="#contato" class="btn btn-ghost btn-up">Pedir orçamento</a>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -700,7 +682,7 @@ html.intro-on body{overflow:hidden}
   <div class="wrap">
     <div class="sec-head">
       <h2 class="h-section">Onde estão nossas obras</h2>
-      <p class="lead">Condomínios e shoppings de Londrina onde a Construmendes já trabalhou. Toque em um ponto para ver o que foi feito ali.</p>
+      <p class="lead">Condomínios e shoppings de Londrina onde a Construmendes já trabalhou. Escolha um local na lista para voar até ele.</p>
     </div>
     <div class="mapa-obras">
       <ol class="pontos" id="pontos"></ol>
@@ -1082,7 +1064,7 @@ $$('.pessoa').forEach(b => b.addEventListener('click', () => {
 }));
 
 
-/* ---------- Mapa de obras (Leaflet + OpenStreetMap) ---------- */
+/* ---------- Mapa de obras (MapLibre + OpenFreeMap, sem chave) ---------- */
 const PONTOS = [
   { n: 'm', of: true, nome: 'Escritório Construmendes', obras: 'Rua José Oiticica, 110, Jardim Los Angeles', ll: [-23.30995, -51.17246] },
   { n: 1, nome: 'Royal Park Residence & Resort', obras: 'Residências 1, 2 e 3', tipo: 'Residencial', ll: [-23.35177, -51.20789] },
@@ -1095,37 +1077,40 @@ const lista = $('#pontos');
 lista.innerHTML = PONTOS.map((p, i) => `<li><button data-i="${i}"><span class="n${p.of ? ' of' : ''}">${p.n}</span><span><b>${p.nome}</b><small>${p.obras}</small></span></button></li>`).join('');
 let mapa, marcas = [];
 function iniciarMapa() {
-  if (mapa || !window.L) return;
-  mapa = L.map('mapa', { scrollWheelZoom: false, zoomControl: true }).setView([-23.33, -51.175], 13);
-  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-  }).addTo(mapa);
-  PONTOS.forEach((p, i) => {
-    const icon = L.divIcon({ className: '', html: `<div class="pin${p.of ? ' of' : ''}">${p.n}</div>`, iconSize: [30, 30], iconAnchor: [15, 15], popupAnchor: [0, -16] });
-    const m = L.marker(p.ll, { icon, title: p.nome }).addTo(mapa)
-      .bindPopup(`<b>${p.nome}</b>${p.obras}${p.tipo ? '<br><span style="color:#4E5E6D">' + p.tipo + '</span>' : ''}`);
-    m.on('click', () => marcar(i));
-    marcas.push(m);
+  if (mapa || !window.maplibregl) return;
+  mapa = new maplibregl.Map({
+    container: 'mapa', style: 'https://tiles.openfreemap.org/styles/liberty',
+    center: [-51.18, -23.33], zoom: 12.3, pitch: 35, bearing: -12, cooperativeGestures: true, attributionControl: { compact: true }
   });
-  mapa.fitBounds(L.latLngBounds(PONTOS.map(p => p.ll)).pad(0.15));
-  // pinos caem um a um
-  setTimeout(() => $$('#mapa .pin').forEach((el, i) => setTimeout(() => el.classList.add('cai'), i * 140)), 250);
+  mapa.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'top-right');
+  mapa.on('load', () => {
+    const b = new maplibregl.LngLatBounds();
+    PONTOS.forEach((p, i) => {
+      const lnglat = [p.ll[1], p.ll[0]]; b.extend(lnglat);
+      const el = document.createElement('div'); el.title = p.nome; el.innerHTML = `<div class="pin${p.of ? ' of' : ''}">${p.n}</div>`;
+      const pop = new maplibregl.Popup({ offset: 22, closeButton: true }).setHTML(`<b>${p.nome}</b>${p.obras}${p.tipo ? '<br><span style="color:#4E5E6D">' + p.tipo + '</span>' : ''}`);
+      const m = new maplibregl.Marker({ element: el }).setLngLat(lnglat).setPopup(pop).addTo(mapa);
+      el.addEventListener('click', () => marcar(i));
+      marcas.push(m);
+    });
+    mapa.fitBounds(b, { padding: 70, pitch: 35, bearing: -12, duration: 0 });
+    setTimeout(() => $$('#mapa .pin').forEach((el, i) => setTimeout(() => el.classList.add('cai'), i * 140)), 300);
+  });
 }
-function marcar(i) {
-  $$('#pontos button').forEach(b => b.setAttribute('aria-current', b.dataset.i == i));
-}
+function marcar(i) { $$('#pontos button').forEach(b => b.setAttribute('aria-current', b.dataset.i == i)); }
 lista.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b || !mapa) return;
-  const i = +b.dataset.i;
-  mapa.flyTo(PONTOS[i].ll, 15, { duration: 1.1 });
-  setTimeout(() => marcas[i].openPopup(), 1100);
+  const i = +b.dataset.i, p = PONTOS[i];
+  marcas.forEach(m => m.getPopup().isOpen() && m.togglePopup());
+  mapa.flyTo({ center: [p.ll[1], p.ll[0]], zoom: 16.2, pitch: 60, bearing: -25, duration: 2200, essential: true });
+  mapa.once('moveend', () => marcas[i].togglePopup());
   marcar(i);
 });
 const scr = document.createElement('script');
-scr.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js'; scr.crossOrigin = '';
+scr.src = 'https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js'; scr.crossOrigin = '';
 scr.onload = () => {
   if ('IntersectionObserver' in window) {
-    new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { iniciarMapa(); o.disconnect(); } }, { rootMargin: '200px' }).observe($('#mapa'));
+    new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { iniciarMapa(); o.disconnect(); } }, { rootMargin: '300px' }).observe($('#mapa'));
   } else iniciarMapa();
 };
 document.body.appendChild(scr);
@@ -1162,11 +1147,10 @@ if (!semMov && 'IntersectionObserver' in window) {
   new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { contar(); o.disconnect(); } }, { threshold: .4 }).observe(ficha);
 }
 
-/* Cabeçalho compacto e leve paralaxe na foto de capa */
-const topo = $('.top'), capa = $('.hero-photo');
+/* Cabeçalho compacto ao rolar */
+const topo = $('.top');
 addEventListener('scroll', () => {
   topo.classList.toggle('rolou', scrollY > 30);
-  if (!semMov && scrollY < innerHeight * 1.2) capa.style.setProperty('--py', (scrollY * 0.12).toFixed(1) + 'px');
 }, { passive: true });
 
 
