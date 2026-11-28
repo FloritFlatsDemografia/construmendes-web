@@ -11,12 +11,16 @@
 <meta property="og:site_name" content="Construmendes Engenharia">
 <meta property="og:title" content="Construmendes Engenharia – Londrina, PR">
 <meta property="og:description" content="Sua obra no prazo combinado e no custo previsto, com engenheiro responsável do orçamento à entrega.">
-<meta property="og:image" content="https://floritflatsdemografia.github.io/construmendes-web/img/casa-balanco.jpg">
+<meta property="og:image" content="https://floritflatsdemografia.github.io/construmendes-web/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://floritflatsdemografia.github.io/construmendes-web/">
+<meta name="twitter:image" content="https://floritflatsdemografia.github.io/construmendes-web/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#027DC3">
 <link rel="icon" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<link rel="preload" as="image" href="img/casa-balanco.jpg" imagesrcset="img/casa-balanco-sm.jpg 800w, img/casa-balanco.jpg 1600w" imagesizes="(max-width: 900px) 100vw, 58vw">
+<link rel="preload" as="image" href="img/casa-balanco.jpg" imagesrcset="img/casa-balanco-sm.webp 800w, img/casa-balanco.webp 1600w" imagesizes="(max-width: 900px) 100vw, 58vw">
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" crossorigin="">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -35,6 +39,54 @@
   "areaServed": {"@type": "City", "name": "Londrina"},
   "employee": {"@type": "Person", "name": "Rodrigo F. Mendes Santos", "jobTitle": "Engenheiro Civil", "identifier": "CREA 21.575 D/PR"},
   "sameAs": ["https://www.instagram.com/construmendesengenharia/"]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Preciso já ter o projeto arquitetônico?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Não. Se você ainda não tem projeto, indicamos arquitetos parceiros e coordenamos os projetos complementares. Se já tem, começamos pelo orçamento."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Vocês podem fazer só o orçamento ou só a fiscalização?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Sim. Os serviços podem ser contratados separadamente: orçamento, planejamento, acompanhamento de custo, fiscalização ou o gerenciamento completo da obra."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Atendem fora de Londrina?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Atendemos Londrina e cidades da região. Conte onde fica a sua obra pelo WhatsApp e respondemos se conseguimos atender."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "O que é o CUB e por que ele não é o preço final?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "O CUB (Custo Unitário Básico) é um valor de referência por metro quadrado, calculado pelo Sinduscon-PR conforme a NBR 12.721. Ele não inclui itens como fundações especiais, projetos, taxas e alguns equipamentos. Serve para uma primeira ideia; o orçamento real é feito sobre o seu projeto."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Como peço um orçamento?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Mande uma mensagem pelo WhatsApp ou pelo formulário abaixo com o tipo de obra, a localização e, se tiver, o projeto. Retornamos para entender o que você precisa."
+   }
+  }
+ ]
 }
 </script>
 <style>
@@ -132,6 +184,7 @@ html.intro-on body{overflow:hidden}
 .btn-up:hover::after{transform:translateX(4px)}
 .btn-ghost{background:rgba(251,252,253,.6);border:1.5px solid var(--ink);color:var(--ink)}
 .btn-ghost:hover{background:var(--ink);color:#fff}
+@media (max-width:1280px){.hero-veu{background:linear-gradient(90deg,rgba(251,252,253,.97) 0%,rgba(251,252,253,.94) 40%,rgba(251,252,253,.75) 58%,rgba(251,252,253,.2) 76%,rgba(251,252,253,0) 86%)}}
 .js .hero-veu,.js .hero-text{opacity:0}
 .js.pronto .hero-veu{opacity:1;transition:opacity 1s ease}
 .js.pronto .hero-text{opacity:1;transition:opacity 1s ease .25s}
@@ -333,6 +386,8 @@ html.intro-on body{overflow:hidden}
 .form .err{color:var(--terra);font-size:.9rem;margin-top:4px;display:none}
 .form .invalid input,.form .invalid textarea{border-color:var(--terra)}
 .form .invalid .err{display:block}
+.nota-form{font-size:.85rem;color:var(--ink-soft);margin-top:-4px}
+.nota-form a{color:var(--ink-soft)}
 .mapa{margin-top:var(--gut);border:1px solid var(--line);height:360px;background:var(--concrete)}
 .mapa iframe{width:100%;height:100%;border:0;display:block}
 
@@ -348,6 +403,9 @@ html.intro-on body{overflow:hidden}
 .selo a:hover{color:var(--blue)}
 .selo img{height:34px;width:auto}
 .legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:18px;color:var(--ink-soft);font-size:.88rem}
+.legal-links{display:flex;gap:22px}
+.legal a{color:var(--ink-soft)}
+.legal a:hover{color:var(--blue)}
 
 /* ---------- WhatsApp flutuante ---------- */
 .wa{position:fixed;right:20px;bottom:20px;z-index:60;width:58px;height:58px;border-radius:50%;background:#1FAF55;display:grid;place-items:center;box-shadow:0 8px 24px rgba(24,41,58,.3);transition:transform .2s}
@@ -387,6 +445,12 @@ html.intro-on body{overflow:hidden}
 
 /* ---------- Responsive ---------- */
 @media (max-width:1080px){
+  .burger{display:block}
+  .nav{position:absolute;top:74px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:var(--paper);border-bottom:1px solid var(--line);padding:8px var(--gut) 20px;display:none}
+  .nav.open{display:flex}
+  .nav li a:not(.btn){display:block;padding:14px 0;border-bottom:1px solid var(--concrete)}
+  .nav .btn{margin-top:14px;width:100%}
+  .top.rolou .nav{top:62px}
   .ficha ul{grid-template-columns:repeat(3,1fr)}
   .ficha li:nth-child(4){border-left:0;padding-left:0}
   .ficha li:nth-child(n+4){border-top:1px solid rgba(255,255,255,.16)}
@@ -398,7 +462,7 @@ html.intro-on body{overflow:hidden}
   .hero{height:auto;min-height:0;display:block;background:var(--paper)}
   .hero-photo{position:relative;height:52svh}
   .hero-veu{display:none}
-  .hero-text{padding:40px 0 52px}
+  .hero-text{padding-block:40px 52px}
   .sec-head,.sim,.contato,.crono-scale,.crono-row{grid-template-columns:1fr}
   .sec-head{gap:18px}
   .crono-scale{display:none}
@@ -422,11 +486,6 @@ html.intro-on body{overflow:hidden}
 }
 @media (max-width:760px){
   body{font-size:16px}
-  .burger{display:block}
-  .nav{position:absolute;top:74px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:var(--paper);border-bottom:1px solid var(--line);padding:8px var(--gut) 20px;display:none}
-  .nav.open{display:flex}
-  .nav li a:not(.btn){display:block;padding:14px 0;border-bottom:1px solid var(--concrete)}
-  .nav .btn{margin-top:14px;width:100%}
   .top .logo img{height:30px}
   .ficha ul{grid-template-columns:1fr 1fr}
   .ficha li,.ficha li:nth-child(4){border-left:0;padding-left:0;border-top:1px solid rgba(255,255,255,.16)}
@@ -527,12 +586,12 @@ html.intro-on body{overflow:hidden}
 <!-- HERO -->
 <section class="hero" id="inicio">
   <div class="hero-photo">
-    <img src="img/casa-balanco.jpg" srcset="img/casa-balanco-sm.jpg 800w, img/casa-balanco.jpg 1600w" sizes="100vw" alt="Residência contemporânea com laje em balanço, executada pela Construmendes em Londrina" width="1440" height="1440" fetchpriority="high">
+    <img src="img/casa-balanco.jpg" srcset="img/casa-balanco-sm.webp 800w, img/casa-balanco.webp 1600w" sizes="100vw" alt="Residência contemporânea com laje em balanço, executada pela Construmendes em Londrina" width="1440" height="1440" fetchpriority="high">
   </div>
   <div class="hero-veu" aria-hidden="true"></div>
   <div class="wrap hero-text">
     <div>
-      <p class="hero-kicker">Engenharia civil em Londrina</p>
+      <p class="hero-kicker">Construmendes Engenharia</p>
       <h1>Obras entregues<strong>no prazo e no custo previsto</strong>em Londrina e região.</h1>
       <p>Há mais de 30 anos cuidamos de obras <b>residenciais, comerciais e industriais</b>, reunindo <b>orçamento, planejamento, controle de custo e fiscalização técnica</b> com engenheiro responsável do início ao fim.</p>
       <blockquote>Construir com a gente é <b>ter tranquilidade em cada etapa do processo.</b></blockquote>
@@ -567,7 +626,7 @@ html.intro-on body{overflow:hidden}
   <div class="wrap">
     <div class="sec-head">
       <h2 class="h-section">Como trabalhamos</h2>
-      <p class="lead">Cada obra segue um cronograma. Entramos onde você precisar: só no orçamento, no planejamento, ou acompanhando tudo até a entrega.</p>
+      <p class="lead">Cada obra segue um cronograma. Entramos onde você precisar: só no orçamento, no planejamento ou acompanhando tudo até a entrega.</p>
     </div>
     <div class="crono" id="crono">
       <div class="crono-scale" aria-hidden="true"><span class="note">Etapa</span><div class="months"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span></div></div>
@@ -584,15 +643,15 @@ html.intro-on body{overflow:hidden}
         <div class="track" aria-hidden="true"><span class="bar" style="--s:20%;--w:10%"></span></div>
       </div>
       <div class="crono-row">
-        <div><h3 class="h-sub"><i>4</i>Contratação e execução</h3><p>Contratamos e coordenamos as equipes e fornecedores e conduzimos a execução da obra.</p></div>
+        <div><h3 class="h-sub"><i>4</i>Contratação e execução</h3><p>Contratamos e coordenamos equipes e fornecedores, conduzindo a execução da obra.</p></div>
         <div class="track" aria-hidden="true"><span class="bar" style="--s:28%;--w:66%"></span></div>
       </div>
       <div class="crono-row">
-        <div><h3 class="h-sub"><i>5</i>Acompanhamento de custo</h3><p>Todo mês, o previsto contra o realizado. Desvios aparecem cedo, quando ainda dá para corrigir.</p></div>
+        <div><h3 class="h-sub"><i>5</i>Acompanhamento de custo</h3><p>Todo mês comparamos o previsto com o realizado. Assim, os desvios aparecem cedo, quando ainda dá para corrigir.</p></div>
         <div class="track" aria-hidden="true"><span class="bar" style="--s:28%;--w:72%"></span></div>
       </div>
       <div class="crono-row">
-        <div><h3 class="h-sub"><i>6</i>Fiscalização técnica</h3><p>Vistorias periódicas para garantir que o que está sendo construído é o que foi projetado, conforme as normas.</p></div>
+        <div><h3 class="h-sub"><i>6</i>Fiscalização técnica</h3><p>Vistorias periódicas para garantir que o que está sendo construído seja o que foi projetado, conforme as normas técnicas.</p></div>
         <div class="track" aria-hidden="true"><span class="bar" style="--s:30%;--w:70%"></span></div>
       </div>
       <div class="crono-row">
@@ -646,7 +705,7 @@ html.intro-on body{overflow:hidden}
           <small>Faixa estimada da obra completa</small>
           <output id="m-faixa">–</output>
         </div>
-        <p class="note">O CUB não inclui fundações especiais, projetos, taxas e alguns acabamentos. Por isso a faixa soma de 15% a 35% sobre o custo básico. É uma estimativa, não um orçamento.</p>
+        <p class="note">O CUB não inclui fundações especiais, projetos, taxas e alguns acabamentos. Por isso, a faixa acrescenta de 15% a 35% ao custo básico. É uma estimativa, não um orçamento.</p>
         <p class="auto"><span class="dot" aria-hidden="true"></span>CUB/PR de <b id="m-mes"></b> (Sinduscon-PR), atualizado automaticamente. Última verificação em <b id="m-verif"></b>.</p>
         <a class="btn btn-wa" id="sim-wa" href="#" target="_blank" rel="noopener">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .3-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 .9c.3.2.5.2.5.4.1.1.1.7-.1 1.3z"/></svg>
@@ -662,7 +721,7 @@ html.intro-on body{overflow:hidden}
   <div class="wrap">
     <div class="sec-head">
       <h2 class="h-section">Casos de sucesso</h2>
-      <p class="lead">Algumas das obras e clientes que confiaram na Construmendes em Londrina: condomínios residenciais, lojas nos principais shoppings da cidade e oficinas de alto padrão.</p>
+      <p class="lead">Algumas das obras e dos clientes que confiaram na Construmendes em Londrina: condomínios residenciais, lojas nos principais shoppings da cidade e oficinas de alto padrão.</p>
     </div>
     <div class="casos-head" aria-hidden="true"><span>Local</span><span>Obras</span><span>Tipo</span></div>
     <div class="casos">
@@ -713,8 +772,8 @@ html.intro-on body{overflow:hidden}
       <h3 class="h-section" style="font-size:clamp(1.6rem,2.6vw,2.2rem)">Antes e depois</h3>
       <div>
         <div class="ba" style="--x:50%">
-          <img src="img/antes-fac.jpg" srcset="img/antes-fac-sm.jpg 800w, img/antes-fac.jpg 1600w" sizes="(max-width:1240px) 100vw, 1180px" alt="Fachada antes da reforma: casa antiga verde com portas de madeira" loading="lazy">
-          <img class="after" src="img/depois-fac.jpg" srcset="img/depois-fac-sm.jpg 800w, img/depois-fac.jpg 1600w" sizes="(max-width:1240px) 100vw, 1180px" alt="Fachada depois da reforma: loja de motos moderna com vitrines" loading="lazy">
+          <img src="img/antes-fac.jpg" srcset="img/antes-fac-sm.webp 800w, img/antes-fac.webp 1600w" sizes="(max-width:1240px) 100vw, 1180px" alt="Fachada antes da reforma: casa antiga verde com portas de madeira" loading="lazy">
+          <img class="after" src="img/depois-fac.jpg" srcset="img/depois-fac-sm.webp 800w, img/depois-fac.webp 1600w" sizes="(max-width:1240px) 100vw, 1180px" alt="Fachada depois da reforma: loja de motos moderna com vitrines" loading="lazy">
           <span class="lbl a">Antes</span><span class="lbl d">Depois</span>
           <span class="handle"></span>
           <input type="range" min="0" max="100" value="50" aria-label="Comparar antes e depois da fachada">
@@ -723,8 +782,8 @@ html.intro-on body{overflow:hidden}
       </div>
       <div>
         <div class="ba" style="--x:50%">
-          <img src="img/antes-int.jpg" srcset="img/antes-int-sm.jpg 800w, img/antes-int.jpg 1600w" sizes="(max-width:1240px) 100vw, 1180px" alt="Interior antes da reforma: paredes verdes e forro danificado" loading="lazy">
-          <img class="after" src="img/depois-int.jpg" srcset="img/depois-int-sm.jpg 800w, img/depois-int.jpg 1600w" sizes="(max-width:1240px) 100vw, 1180px" alt="Interior depois da reforma: bar com balcão de madeira e iluminação pendente" loading="lazy">
+          <img src="img/antes-int.jpg" srcset="img/antes-int-sm.webp 800w, img/antes-int.webp 1600w" sizes="(max-width:1240px) 100vw, 1180px" alt="Interior antes da reforma: paredes verdes e forro danificado" loading="lazy">
+          <img class="after" src="img/depois-int.jpg" srcset="img/depois-int-sm.webp 800w, img/depois-int.webp 1600w" sizes="(max-width:1240px) 100vw, 1180px" alt="Interior depois da reforma: bar com balcão de madeira e iluminação pendente" loading="lazy">
           <span class="lbl a">Antes</span><span class="lbl d">Depois</span>
           <span class="handle"></span>
           <input type="range" min="0" max="100" value="50" aria-label="Comparar antes e depois do interior">
@@ -741,8 +800,8 @@ html.intro-on body{overflow:hidden}
     <div class="wrap legado-grid">
       <figure class="retratos">
         <div class="moldura">
-          <img class="p-pai" src="img/dalcy.jpg" alt="Dalcy Mendes Santos, pai de Rodrigo" width="640" height="800" loading="lazy">
-          <img class="p-filho" src="img/rodrigo-retrato.jpg" alt="Engenheiro Rodrigo F. Mendes Santos" width="640" height="800" loading="lazy">
+          <img class="p-pai" src="img/dalcy.webp" alt="Dalcy Mendes Santos, pai de Rodrigo" width="640" height="800" loading="lazy">
+          <img class="p-filho" src="img/rodrigo-retrato.webp" alt="Engenheiro Rodrigo F. Mendes Santos" width="640" height="800" loading="lazy">
         </div>
         <figcaption>
           <span class="c-pai">Dalcy Mendes Santos, 1929–2022</span>
@@ -769,7 +828,7 @@ html.intro-on body{overflow:hidden}
 <section class="geracoes" aria-label="Três gerações">
   <div class="wrap">
     <figure class="foto3">
-      <img src="img/geracoes.jpg" alt="Três gerações da família Mendes: Leonardo, Dalcy e Rodrigo" width="800" height="800" loading="lazy">
+      <img src="img/geracoes.webp" alt="Três gerações da família Mendes: Leonardo, Dalcy e Rodrigo" width="800" height="800" loading="lazy">
       <button class="pessoa" style="left:8%;width:30%" aria-pressed="false"><span class="nome">Leonardo<small>filho de Rodrigo</small></span></button>
       <button class="pessoa" style="left:38%;width:23%" aria-pressed="false"><span class="nome">Dalcy Mendes Santos<small>1929–2022</small></span></button>
       <button class="pessoa" style="left:61%;width:23%" aria-pressed="false"><span class="nome">Rodrigo F. Mendes Santos<small>CREA 21.575 D/PR</small></span></button>
@@ -855,6 +914,7 @@ html.intro-on body{overflow:hidden}
           <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>
           Enviar pelo WhatsApp
         </button>
+        <p class="nota-form">Seus dados vão direto para a conversa no WhatsApp e não ficam guardados no site. <a href="privacidade.html">Política de privacidade</a></p>
       </form>
     </div>
     <div class="mapa">
@@ -883,7 +943,7 @@ html.intro-on body{overflow:hidden}
     </div>
     <div class="legal">
       <span>© <span id="ano2"></span> Construmendes Engenharia Ltda.</span>
-      <a href="https://www.instagram.com/construmendesengenharia/" target="_blank" rel="noopener">Instagram</a>
+      <span class="legal-links"><a href="privacidade.html">Política de privacidade</a><a href="https://www.instagram.com/construmendesengenharia/" target="_blank" rel="noopener">Instagram</a></span>
     </div>
   </div>
 </footer>
@@ -1006,7 +1066,7 @@ const OBRAS = [
 ];
 const gal = $('#gallery');
 gal.innerHTML = OBRAS.map(([f, c, t, w, h], i) =>
-  `<button data-c="${c}" data-i="${i}" aria-label="Ampliar: ${t}"><img src="img/${f}-sm.jpg" srcset="img/${f}-sm.jpg 800w, img/${f}.jpg 1600w" sizes="(max-width:700px) 100vw, 400px" alt="${t}" width="${w}" height="${h}" loading="lazy"><span class="cap">${t}</span></button>`).join('');
+  `<button data-c="${c}" data-i="${i}" aria-label="Ampliar: ${t}"><img src="img/${f}-sm.jpg" srcset="img/${f}-sm.webp 800w, img/${f}.webp 1600w" sizes="(max-width:700px) 100vw, 400px" alt="${t}" width="${w}" height="${h}" loading="lazy"><span class="cap">${t}</span></button>`).join('');
 $$('.filters button').forEach(b => b.addEventListener('click', () => {
   $$('.filters button').forEach(x => x.setAttribute('aria-pressed', x === b));
   const f = b.dataset.f;
@@ -1020,7 +1080,7 @@ const vis = () => $$('#gallery button:not([hidden])');
 function show(i) {
   const v = vis(); cur = (i + v.length) % v.length;
   const [f, , t] = OBRAS[+v[cur].dataset.i];
-  lbImg.src = `img/${f}.jpg`; lbImg.alt = t; lbCap.textContent = t;
+  lbImg.src = `img/${f}.webp`; lbImg.alt = t; lbCap.textContent = t;
 }
 function open(i) { lastFocus = document.activeElement; show(i); lb.hidden = false; document.body.style.overflow = 'hidden'; $('.x', lb).focus(); }
 function close() { lb.hidden = true; document.body.style.overflow = ''; lastFocus && lastFocus.focus(); }
