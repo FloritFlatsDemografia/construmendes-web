@@ -1,9 +1,9 @@
 # Construmendes Engenharia – site
 
-Site estático (HTML + CSS, sem dependências) publicado com GitHub Pages.
+Site estático (HTML, CSS e JS num único `index.html`, sem dependências), publicado com GitHub Pages.
 
-- `index.html` – página única: Início, Sobre, Serviços, Projetos, Contato
-- `img/` – logo e fotos das obras
-- O formulário de orçamento abre o WhatsApp (43) 9 9117-4505 com a mensagem preenchida
+## Atualizar o CUB/PR do simulador
+Todo mês o Sinduscon-PR publica a tabela nova em sindusconpr.com.br. No `index.html`, procure `const CUB = {` e troque `mes` e os valores de R-1, CSL-8 e GI.
 
-Para trocar fotos: substitua o arquivo em `img/` mantendo o mesmo nome, ou edite o bloco `<div class="gallery">` no `index.html`.
+## Trocar fotos da galeria
+Coloque a foto em `img/` em dois tamanhos (`nome.jpg` até 1600 px e `nome-sm.jpg` até 800 px) e acrescente uma linha na lista `const OBRAS = [`.
