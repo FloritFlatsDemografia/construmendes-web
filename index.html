@@ -214,6 +214,13 @@ html.intro-on body{overflow:hidden}
 .sec-head{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--gut);align-items:end;margin-bottom:56px}
 .sec-head .lead{justify-self:start}
 .alt{background:var(--concrete)}
+/* Fotos de obra em transparência atrás dos blocos claros */
+.fundo{position:relative;isolation:isolate}
+.fundo::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(180deg,var(--lav) 0%,var(--lav2) 45%,var(--lav) 100%),var(--foto) center/cover no-repeat;
+  --lav:rgba(251,252,253,.95);--lav2:rgba(251,252,253,.86)}
+.alt.fundo::before{--lav:rgba(232,236,239,.94);--lav2:rgba(232,236,239,.84)}
+@media (min-width:1024px) and (hover:hover){.fundo::before{background-attachment:scroll,fixed}}
 
 /* ---------- Cronograma (como trabalhamos) ---------- */
 .crono{border-top:2px solid var(--ink)}
@@ -463,7 +470,7 @@ html.intro-on body{overflow:hidden}
 .letreiro{background:var(--paper);border-bottom:1px solid var(--line);overflow:hidden;padding:20px 0;white-space:nowrap}
 .letreiro .faixa{display:inline-flex;gap:56px;padding-right:56px;animation:corre 38s linear infinite}
 .letreiro span{font-variation-settings:"wdth" 118;font-weight:700;font-size:1.35rem;color:var(--ink);display:inline-flex;align-items:center;gap:56px}
-.letreiro span::after{content:"";width:9px;height:9px;background:var(--terra);display:inline-block}
+.letreiro span::after{content:"";width:9px;height:9px;background:var(--blue);display:inline-block}
 .letreiro:hover .faixa{animation-play-state:paused}
 @keyframes corre{to{transform:translateX(-50%)}}
 .wa{animation:pulso 2.8s ease-in-out 4s infinite}
@@ -656,7 +663,7 @@ html.intro-on body{overflow:hidden}
 </div>
 
 <!-- COMO TRABALHAMOS -->
-<section class="sec" id="como-trabalhamos">
+<section class="sec fundo" id="como-trabalhamos" style="--foto:url(img/obra-estrutura.webp)">
   <div class="wrap">
     <div class="sec-head">
       <h2 class="h-section">Como trabalhamos</h2>
@@ -699,7 +706,7 @@ html.intro-on body{overflow:hidden}
 </section>
 
 <!-- SIMULADOR -->
-<section class="sec alt" id="simulador">
+<section class="sec alt fundo" id="simulador" style="--foto:url(img/galpao.webp)">
   <div class="wrap">
     <div class="sec-head">
       <h2 class="h-section">Quanto custa construir?</h2>
@@ -753,7 +760,7 @@ html.intro-on body{overflow:hidden}
 </section>
 
 <!-- CASOS DE SUCESSO -->
-<section class="sec" id="casos">
+<section class="sec fundo" id="casos" style="--foto:url(img/res-concreto.webp)">
   <div class="wrap">
     <div class="sec-head">
       <h2 class="h-section">Casos de sucesso</h2>
@@ -887,7 +894,7 @@ html.intro-on body{overflow:hidden}
 </section>
 
 <!-- GUIAS -->
-<section class="sec guias-sec" id="guias">
+<section class="sec guias-sec fundo" id="guias" style="--foto:url(img/escritorio.webp)">
   <div class="wrap">
     <div class="sec-head">
       <h2 class="h-section">Guias para quem vai construir</h2>
@@ -931,7 +938,7 @@ html.intro-on body{overflow:hidden}
 </section>
 
 <!-- CONTATO -->
-<section class="sec alt" id="contato">
+<section class="sec alt fundo" id="contato" style="--foto:url(img/obra-fachada.webp)">
   <div class="wrap">
     <div class="contato">
       <div>
