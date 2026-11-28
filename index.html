@@ -420,15 +420,28 @@ html.troca{transition:filter .6s ease}
 
 /* ---------- Antes e depois ---------- */
 .ba-grid{display:grid;gap:40px}
-.ba{position:relative;overflow:hidden;aspect-ratio:1440/505;background:var(--concrete);user-select:none;touch-action:pan-y}
-.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ba{position:relative;overflow:hidden;aspect-ratio:1405/505;background:var(--concrete);user-select:none;-webkit-user-select:none;touch-action:pan-y;border-radius:18px;box-shadow:0 24px 50px -28px rgba(24,41,58,.45);cursor:ew-resize;isolation:isolate}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
 .ba .after{clip-path:inset(0 0 0 var(--x,50%))}
-.ba .handle{position:absolute;top:0;bottom:0;left:var(--x,50%);width:2px;background:#fff;translate:-1px 0;pointer-events:none}
-.ba .handle::after{content:"";position:absolute;top:50%;left:50%;width:46px;height:46px;translate:-50% -50%;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 24 24' fill='none' stroke='%2318293A' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 6l-6 6 6 6M15 6l6 6-6 6'/%3E%3C/svg%3E") center/26px no-repeat;box-shadow:0 2px 10px rgba(0,0,0,.25)}
-.ba input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
-.ba .lbl{position:absolute;top:14px;padding:5px 12px;background:var(--paper);font-weight:650;font-size:.9rem;pointer-events:none}
-.ba .lbl.a{left:14px}.ba .lbl.d{right:14px;background:var(--terra);color:#fff}
-.ba-cap{margin-top:12px;color:var(--ink-soft)}
+.ba .linha{position:absolute;top:0;bottom:0;left:var(--x,50%);width:2px;translate:-1px 0;background:linear-gradient(180deg,rgba(255,255,255,0),#fff 18%,#fff 82%,rgba(255,255,255,0));box-shadow:0 0 18px rgba(0,0,0,.25);pointer-events:none;z-index:2}
+.ba .alca{position:absolute;top:50%;left:clamp(34px,var(--x,50%),calc(100% - 34px));width:56px;height:56px;translate:-50% -50%;border-radius:50%;z-index:3;pointer-events:none;display:grid;place-items:center;
+  background:rgba(255,255,255,.28);-webkit-backdrop-filter:blur(10px) saturate(1.4);backdrop-filter:blur(10px) saturate(1.4);border:1.5px solid rgba(255,255,255,.85);box-shadow:0 10px 30px rgba(0,0,0,.28);transition:transform .25s cubic-bezier(.3,1.4,.5,1),background .25s,border-color .25s}
+.ba .alca svg{width:26px;height:26px;color:#fff;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}
+.ba:hover .alca,.ba.arrastando .alca{transform:scale(1.1);background:rgba(2,125,195,.55);border-color:#fff}
+.ba:has(input:focus-visible) .alca{outline:3px solid var(--blue);outline-offset:3px}
+.ba input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;margin:0}
+.ba .lbl{position:absolute;top:16px;z-index:2;padding:7px 14px;border-radius:999px;font-weight:650;font-size:.88rem;letter-spacing:.01em;pointer-events:none;color:#fff;
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:opacity .3s ease,transform .3s ease}
+.ba .lbl.a{left:16px;background:rgba(24,41,58,.55);opacity:clamp(0,calc((var(--xn,50) - 12) / 12),1)}
+.ba .lbl.d{right:16px;background:var(--blue);box-shadow:0 6px 18px rgba(2,125,195,.35);opacity:clamp(0,calc((88 - var(--xn,50)) / 12),1)}
+.ba-pe{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-top:14px;flex-wrap:wrap}
+.ba-cap{margin:0;color:var(--ink-soft)}
+.ba-seg{display:inline-flex;padding:4px;border-radius:999px;background:var(--concrete);position:relative;flex:none}
+.ba-seg button{position:relative;z-index:1;border:0;background:none;font:600 .9rem Archivo,sans-serif;color:var(--ink-soft);padding:8px 16px;border-radius:999px;cursor:pointer;transition:color .25s}
+.ba-seg button[aria-pressed="true"]{color:#fff}
+.ba-seg::before{content:"";position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:999px;background:var(--ink);transition:transform .35s cubic-bezier(.5,0,.2,1),background .35s}
+.ba-seg.d::before{transform:translateX(100%);background:var(--blue)}
+.ba-seg.meio::before{opacity:0}
 
 /* ---------- De pai para filho ---------- */
 .legado{position:relative;height:280vh;background:var(--ink);color:#fff;--t:0}
@@ -706,7 +719,7 @@ html.troca{transition:filter .6s ease}
       <li><a href="#simulador">Simulador</a></li>
       <li><a href="#casos">Casos de sucesso</a></li>
       <li><a href="#mapa-obras">Mapa</a></li>
-      <li><a href="#responsavel">Família</a></li>
+      <li><a href="#responsavel">Quem somos</a></li>
       <li class="li-tel"><a class="tel" href="tel:+554333445464" aria-label="Ligar para (43) 3344-5464"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>(43) 3344-5464</a></li>
       <li><a href="#contato" class="btn btn-blue">Pedir orçamento</a></li>
     </ul>
@@ -932,24 +945,24 @@ html.troca{transition:filter .6s ease}
     <div class="ba-grid" id="antes-depois" style="margin-top:clamp(64px,8vw,110px);scroll-margin-top:100px">
       <h3 class="h-section" style="font-size:clamp(1.6rem,2.6vw,2.2rem)">Antes e depois</h3>
       <div>
-        <div class="ba" style="--x:50%">
+        <div class="ba" style="--x:50%;--xn:50">
           <img src="img/antes-fac.jpg" srcset="img/antes-fac-sm.webp 800w, img/antes-fac.webp 1600w" sizes="(max-width:1240px) 100vw, 1180px" alt="Fachada antes da reforma: casa antiga verde com portas de madeira" loading="lazy">
           <img class="after" src="img/depois-fac.jpg" srcset="img/depois-fac-sm.webp 800w, img/depois-fac.webp 1600w" sizes="(max-width:1240px) 100vw, 1180px" alt="Fachada depois da reforma: loja de motos moderna com vitrines" loading="lazy">
           <span class="lbl a">Antes</span><span class="lbl d">Depois</span>
-          <span class="handle"></span>
+          <span class="linha"></span><span class="alca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
           <input type="range" min="0" max="100" value="50" aria-label="Comparar antes e depois da fachada">
         </div>
-        <p class="ba-cap">Retrofit comercial: residência antiga transformada em loja e oficina de motocicletas.</p>
+        <div class="ba-pe"><p class="ba-cap">Retrofit comercial: residência antiga transformada em loja e oficina de motocicletas.</p><div class="ba-seg meio" role="group" aria-label="Mostrar"><button type="button" data-v="100" aria-pressed="false">Antes</button><button type="button" data-v="0" aria-pressed="false">Depois</button></div></div>
       </div>
       <div>
-        <div class="ba" style="--x:50%">
+        <div class="ba" style="--x:50%;--xn:50">
           <img src="img/antes-int.jpg" srcset="img/antes-int-sm.webp 800w, img/antes-int.webp 1600w" sizes="(max-width:1240px) 100vw, 1180px" alt="Interior antes da reforma: paredes verdes e forro danificado" loading="lazy">
           <img class="after" src="img/depois-int.jpg" srcset="img/depois-int-sm.webp 800w, img/depois-int.webp 1600w" sizes="(max-width:1240px) 100vw, 1180px" alt="Interior depois da reforma: bar com balcão de madeira e iluminação pendente" loading="lazy">
           <span class="lbl a">Antes</span><span class="lbl d">Depois</span>
-          <span class="handle"></span>
+          <span class="linha"></span><span class="alca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
           <input type="range" min="0" max="100" value="50" aria-label="Comparar antes e depois do interior">
         </div>
-        <p class="ba-cap">O mesmo imóvel por dentro: novo forro, instalações e acabamentos.</p>
+        <div class="ba-pe"><p class="ba-cap">O mesmo imóvel por dentro: novo forro, instalações e acabamentos.</p><div class="ba-seg meio" role="group" aria-label="Mostrar"><button type="button" data-v="100" aria-pressed="false">Antes</button><button type="button" data-v="0" aria-pressed="false">Depois</button></div></div>
       </div>
     </div>
   </div>
@@ -1316,19 +1329,31 @@ document.addEventListener('keydown', e => {
   if (e.key === 'ArrowRight') show(cur + 1);
 });
 
-/* Antes e depois */
+/* Antes e depois: arrastar, seguir o mouse, teclado e botões */
 $$('.ba').forEach(ba => {
-  const r = $('input', ba);
-  r.addEventListener('input', () => ba.style.setProperty('--x', r.value + '%'));
-  // dica: a alça balança uma vez quando aparece
+  const r = $('input', ba), seg = ba.parentElement.querySelector('.ba-seg'), bts = seg ? $$('button', seg) : [];
+  let x = 50, alvo = 50, anim = null, mexeu = false, arrastando = false;
+  const pinta = v => { ba.style.setProperty('--x', v + '%'); ba.style.setProperty('--xn', v.toFixed(1)); r.value = Math.round(v);
+    if (seg) { const lado = v > 85 ? 'a' : v < 15 ? 'd' : ''; seg.classList.toggle('d', lado === 'd'); seg.classList.toggle('meio', !lado);
+      bts[0].setAttribute('aria-pressed', lado === 'a'); bts[1].setAttribute('aria-pressed', lado === 'd'); } };
+  const loop = () => { x += (alvo - x) * 0.18; if (Math.abs(alvo - x) < 0.05) x = alvo; pinta(x); anim = x === alvo ? null : requestAnimationFrame(loop); };
+  const ir = (v, ja) => { alvo = Math.min(100, Math.max(0, v)); if (ja) { x = alvo; pinta(x); } else if (!anim) anim = requestAnimationFrame(loop); };
+  const pos = e => { const b = ba.getBoundingClientRect(); return (e.clientX - b.left) / b.width * 100; };
+  ba.addEventListener('pointerdown', e => { mexeu = true; arrastando = true; ba.classList.add('arrastando'); ba.setPointerCapture(e.pointerId); ir(pos(e)); });
+  ba.addEventListener('pointermove', e => { if (arrastando || e.pointerType === 'mouse') { mexeu = true; ir(pos(e)); } });
+  const solta = () => { arrastando = false; ba.classList.remove('arrastando'); };
+  ba.addEventListener('pointerup', solta); ba.addEventListener('pointercancel', solta);
+  r.addEventListener('input', () => { mexeu = true; ir(+r.value, true); });
+  ba.tabIndex = -1; ba.addEventListener('click', () => r.focus({ preventScroll: true }));
+  bts.forEach(b => b.addEventListener('click', () => { mexeu = true; ir(+b.dataset.v); }));
+  // dica: a linha passeia uma vez quando aparece
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
     new IntersectionObserver((es, o) => { if (!es[0].isIntersecting) return; o.disconnect();
-      let t0 = null; const passo = t => { if (!t0) t0 = t; const k = (t - t0) / 1400; if (k >= 1 || r.dataset.mexeu) { if (!r.dataset.mexeu) ba.style.setProperty('--x', '50%'); return; }
-        ba.style.setProperty('--x', (50 + Math.sin(k * Math.PI * 2) * 14 * (1 - k)) + '%'); requestAnimationFrame(passo); };
-      setTimeout(() => requestAnimationFrame(passo), 400);
+      let t0 = null; const passo = t => { if (mexeu) return; if (!t0) t0 = t; const k = (t - t0) / 1600; if (k >= 1) { ir(50, true); return; }
+        ir(50 + Math.sin(k * Math.PI * 2) * 18 * (1 - k), true); requestAnimationFrame(passo); };
+      setTimeout(() => requestAnimationFrame(passo), 450);
     }, { threshold: .6 }).observe(ba);
   }
-  r.addEventListener('pointerdown', () => r.dataset.mexeu = 1);
 });
 
 
