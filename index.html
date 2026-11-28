@@ -1346,14 +1346,6 @@ $$('.ba').forEach(ba => {
   r.addEventListener('input', () => { mexeu = true; ir(+r.value, true); });
   ba.tabIndex = -1; ba.addEventListener('click', () => r.focus({ preventScroll: true }));
   bts.forEach(b => b.addEventListener('click', () => { mexeu = true; ir(+b.dataset.v); }));
-  // dica: a linha passeia uma vez quando aparece
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
-    new IntersectionObserver((es, o) => { if (!es[0].isIntersecting) return; o.disconnect();
-      let t0 = null; const passo = t => { if (mexeu) return; if (!t0) t0 = t; const k = (t - t0) / 1600; if (k >= 1) { ir(50, true); return; }
-        ir(50 + Math.sin(k * Math.PI * 2) * 18 * (1 - k), true); requestAnimationFrame(passo); };
-      setTimeout(() => requestAnimationFrame(passo), 450);
-    }, { threshold: .6 }).observe(ba);
-  }
 });
 
 
