@@ -98,7 +98,7 @@
   --ink-soft:#4E5E6D;
   --blue:#027DC3;
   --blue-deep:#015C91;
-  --terra:#8E3220;
+  --terra:#027DC3;
   --line:#CBD4DB;
   --wrap:1240px;
   --gut:clamp(20px,4vw,48px);
@@ -156,7 +156,7 @@ p{max-width:68ch}
 html.intro-on body{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.intro{display:none}}
 /* ===== Obra que sobe com o scroll ===== */
-.obra-sobe{position:relative;height:420vh;background:#F4F7F9}
+.obra-sobe{position:relative;height:470vh;background:#F4F7F9}
 .obra-sobe::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(2,125,195,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(2,125,195,.07) 1px,transparent 1px);background-size:28px 28px;pointer-events:none}
 .obra-palco{position:sticky;top:74px;height:calc(100svh - 74px);display:flex;align-items:center}
 .obra-grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:var(--gut);align-items:center;width:100%}
@@ -171,18 +171,18 @@ html.intro-on body{overflow:hidden}
 .etapas li.on p{max-height:120px}
 .obra-barra{height:3px;background:var(--line);margin-top:18px;position:relative;overflow:hidden}
 .obra-barra span{position:absolute;inset:0;background:var(--blue);transform-origin:left;transform:scaleX(var(--p,0))}
-.casa-svg{width:100%;height:auto;max-height:calc(100svh - 140px);display:block;overflow:visible}
+.casa-svg{width:100%;height:auto;max-height:calc(100svh - 300px);display:block;overflow:visible}
 .casa-svg path{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:var(--o,1)}
 .casa-svg .fase[data-f="0"] path{stroke:#6B7A88}
 .casa-svg .fase[data-f="4"] path{stroke:var(--blue-deep);stroke-width:1.3}
 .casa-svg path.pre{stroke:none;stroke-dasharray:none;opacity:var(--c,0);transition:opacity .2s}
 .casa-svg path.vidro{fill:rgba(2,125,195,.16)}
-.casa-svg path.madeira{fill:rgba(142,50,32,.14)}
+.casa-svg path.madeira{fill:rgba(24,41,58,.10)}
 .casa-svg text{font:600 13px Archivo,sans-serif;fill:var(--ink-soft);opacity:0;transition:opacity .4s}
 .obra-sobe[data-f="0"] .f0,.obra-sobe[data-f="1"] .f0{opacity:1}
 .obra-sobe[data-f="3"] .f3,.obra-sobe[data-f="4"] .f3,.obra-sobe[data-f="4"] .f4{opacity:1}
 @media (max-width:900px){
-  .obra-sobe{height:360vh}
+  .obra-sobe{height:410vh}
   .obra-grid{grid-template-columns:1fr;gap:14px}
   .obra-txt .lead{display:none}
   .obra-txt h2{font-size:1.7rem;margin-bottom:14px}
@@ -194,6 +194,26 @@ html.intro-on body{overflow:hidden}
 }
 @media (prefers-reduced-motion:reduce){.obra-sobe{height:auto}.obra-palco{position:static;height:auto;padding-block:72px}.casa-svg path{--o:0!important}.casa-svg path.pre{--c:1!important}.etapas li{opacity:1;display:grid!important}.etapas li p{max-height:none}}
 
+
+/* Carimbo e selo no fim da obra */
+.obra-desenho{position:relative}
+.cimbo{position:relative;margin:-7% 0 0 auto;width:min(340px,50%);background:#fff;border:1.5px solid var(--ink);font:500 11px/1.25 Archivo,sans-serif;color:var(--ink);display:grid;grid-template-columns:1fr 1fr;clip-path:inset(0 100% 0 0);transition:clip-path .7s cubic-bezier(.6,0,.2,1)}
+.cimbo>div{padding:5px 8px;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.cimbo>div:nth-child(odd){border-left:0}
+.cimbo .cab{grid-column:1/-1;display:flex;gap:9px;align-items:center;border-top:0;padding:8px}
+.cimbo .cab img{width:30px;height:30px;flex:none}
+.cimbo .cab b{display:block;font-size:12.5px;font-weight:700;font-variation-settings:"wdth" 105}
+.cimbo .largo{grid-column:1/-1;border-left:0}
+.cimbo small{display:block;font-size:9px;letter-spacing:.02em;color:var(--ink-soft);margin-bottom:1px}
+.selo-obra{position:absolute;right:3%;top:-4%;width:min(118px,17%);aspect-ratio:1;opacity:0;transform:scale(1.7) rotate(-24deg);pointer-events:none}
+.selo-obra svg{width:100%;height:100%;overflow:visible}
+.obra-sobe.assinado .cimbo{clip-path:inset(0 0 0 0)}
+.obra-sobe.assinado .selo-obra{animation:carimbar .45s cubic-bezier(.5,0,.75,0) .75s forwards}
+.obra-sobe.assinado .casa-svg{animation:baque .3s ease 1.2s}
+@keyframes carimbar{0%{opacity:0;transform:scale(1.7) rotate(-24deg)}70%{opacity:.92;transform:scale(.96) rotate(-12deg)}100%{opacity:.88;transform:scale(1) rotate(-12deg)}}
+@keyframes baque{0%,100%{transform:none}40%{transform:translateY(2px)}}
+@media (max-width:900px){.cimbo{width:auto;margin:-2% var(--gut) 0;font-size:9px}.cimbo .cab b{font-size:10.5px}.cimbo .cab img{width:22px;height:22px}.cimbo small{font-size:8px}.cimbo>div{padding:3px 6px}.selo-obra{width:20%;top:-8%;right:calc(var(--gut) + 2%)}}
+@media (prefers-reduced-motion:reduce){.cimbo{clip-path:none}.selo-obra{opacity:.88;transform:rotate(-12deg)}}
 /* ===== Qual serviço eu preciso? ===== */
 .quiz{max-width:760px}
 .quiz-passo{display:none}
@@ -365,12 +385,12 @@ html.troca{transition:filter .6s ease}
 .pontos button{display:grid;grid-template-columns:34px 1fr;gap:12px;width:100%;text-align:left;background:none;border:0;padding:16px 6px;cursor:pointer;align-items:start;transition:background .2s}
 .pontos button:hover,.pontos button[aria-current="true"]{background:#fff}
 .pontos .n{display:grid;place-items:center;width:28px;height:28px;background:var(--terra);color:#fff;font-weight:700;font-size:.9rem;font-variation-settings:"wdth" 80}
-.pontos .n.of{background:var(--blue)}
+.pontos .n.of{background:var(--ink)}
 .pontos b{display:block;font-weight:650;line-height:1.3}
 .pontos small{display:block;color:var(--ink-soft);font-size:.9rem;margin-top:2px}
 #mapa{min-height:540px;background:var(--concrete);border:1px solid var(--line);z-index:1}
 .pin{width:30px;height:30px;display:grid;place-items:center;background:var(--terra);color:#fff;font:700 14px/1 "Archivo",sans-serif;box-shadow:0 6px 16px rgba(24,41,58,.35);border:2px solid #fff;transform:translateY(-40px);opacity:0;transition:transform .55s cubic-bezier(.3,1.6,.5,1),opacity .3s}
-.pin.of{background:var(--blue)}
+.pin.of{background:var(--ink)}
 .pin.cai{transform:none;opacity:1}
 .maplibregl-popup-content{border-radius:2px;font-family:"Archivo",sans-serif;padding:14px 18px;font-size:.95rem;line-height:1.45;box-shadow:0 10px 30px rgba(24,41,58,.2)}
 .maplibregl-popup-content b{display:block;font-size:1.02rem;margin-bottom:4px}
@@ -419,7 +439,7 @@ html.troca{transition:filter .6s ease}
 .moldura img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .p-pai{filter:sepia(.35) contrast(.95);transform:scale(calc(1 + var(--t) * .06));transform-origin:50% 30%}
 .p-filho{clip-path:inset(calc((1 - var(--t)) * 100%) 0 0 0)}
-.moldura::after{content:"";position:absolute;left:0;right:0;height:2px;background:var(--terra);top:calc((1 - var(--t)) * 100%);opacity:calc(var(--t) * (1 - var(--t)) * 4);box-shadow:0 0 0 1px rgba(142,50,32,.3)}
+.moldura::after{content:"";position:absolute;left:0;right:0;height:2px;background:var(--terra);top:calc((1 - var(--t)) * 100%);opacity:calc(var(--t) * (1 - var(--t)) * 4);box-shadow:0 0 0 1px rgba(2,125,195,.3)}
 .retratos figcaption{position:relative;height:1.6em;margin-top:14px;font-variation-settings:"wdth" 80;color:#C9D4DE;font-size:.95rem}
 .retratos figcaption span{position:absolute;inset:0;transition:opacity .3s}
 .c-pai{opacity:calc(1 - var(--t) * 2)}
@@ -493,8 +513,8 @@ html.troca{transition:filter .6s ease}
 .form input,.form select,.form textarea{width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:2px;background:var(--paper);font-size:1rem}
 .form input:focus,.form select:focus,.form textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(2,125,195,.18)}
 .form textarea{min-height:130px;resize:vertical}
-.form .err{color:var(--terra);font-size:.9rem;margin-top:4px;display:none}
-.form .invalid input,.form .invalid textarea{border-color:var(--terra)}
+.form .err{color:#B3261E;font-size:.9rem;margin-top:4px;display:none}
+.form .invalid input,.form .invalid textarea{border-color:#B3261E}
 .form .invalid .err{display:block}
 .nota-form{font-size:.85rem;color:var(--ink-soft);margin-top:-4px}
 .nota-form a{color:var(--ink-soft)}
@@ -792,7 +812,14 @@ html.troca{transition:filter .6s ease}
       </ol>
       <div class="obra-barra"><span></span></div>
     </div>
-    <div class="obra-desenho"><svg class="casa-svg" viewBox="0 0 900 540" role="img" aria-label="Desenho de uma casa sendo construída em cinco etapas"><g class="cota-txt"><text x="400" y="548" text-anchor="middle" class="f0">fundação · sapatas e baldrame</text><text x="440" y="102" text-anchor="middle" class="f4">13,20 m</text><text x="826" y="158" class="f3">+7,20</text></g><g class="fase" data-f="0"><path pathLength="1" d="M30,430 L870,430"/><path pathLength="1" d="M168,442h64v26h-64Z"/><path pathLength="1" d="M190,468 L190,508"/><path pathLength="1" d="M210,468 L210,508"/><path pathLength="1" d="M368,442h64v26h-64Z"/><path pathLength="1" d="M390,468 L390,508"/><path pathLength="1" d="M410,468 L410,508"/><path pathLength="1" d="M568,442h64v26h-64Z"/><path pathLength="1" d="M590,468 L590,508"/><path pathLength="1" d="M610,468 L610,508"/><path pathLength="1" d="M180,420h440v22h-440Z"/><path pathLength="1" d="M60,522 L74,508"/><path pathLength="1" d="M96,522 L110,508"/><path pathLength="1" d="M132,522 L146,508"/><path pathLength="1" d="M168,522 L182,508"/><path pathLength="1" d="M204,522 L218,508"/><path pathLength="1" d="M240,522 L254,508"/><path pathLength="1" d="M276,522 L290,508"/><path pathLength="1" d="M312,522 L326,508"/><path pathLength="1" d="M348,522 L362,508"/><path pathLength="1" d="M384,522 L398,508"/><path pathLength="1" d="M420,522 L434,508"/><path pathLength="1" d="M456,522 L470,508"/><path pathLength="1" d="M492,522 L506,508"/><path pathLength="1" d="M528,522 L542,508"/><path pathLength="1" d="M564,522 L578,508"/><path pathLength="1" d="M600,522 L614,508"/><path pathLength="1" d="M636,522 L650,508"/><path pathLength="1" d="M672,522 L686,508"/><path pathLength="1" d="M708,522 L722,508"/><path pathLength="1" d="M744,522 L758,508"/><path pathLength="1" d="M780,522 L794,508"/><path pathLength="1" d="M816,522 L830,508"/><path pathLength="1" d="M852,522 L866,508"/><path pathLength="1" d="M168,530 L632,530"/><path pathLength="1" d="M168,524 L168,536"/><path pathLength="1" d="M632,524 L632,536"/></g><g class="fase" data-f="1"><path pathLength="1" d="M193,176h14v244h-14Z"/><path pathLength="1" d="M393,176h14v244h-14Z"/><path pathLength="1" d="M593,176h14v244h-14Z"/><path pathLength="1" d="M120,292h640v14h-640Z"/><path pathLength="1" d="M110,162h660v14h-660Z"/><path pathLength="1" d="M740,176 L740,292"/><path pathLength="1" d="M140,176 L140,292"/><path pathLength="1" d="M200,306 L214,320"/><path pathLength="1" d="M400,306 L414,320"/><path pathLength="1" d="M600,306 L586,320"/></g><g class="fase" data-f="2"><path pathLength="1" d="M180,306 L180,420"/><path pathLength="1" d="M620,306 L620,420"/><path pathLength="1" d="M232,322h150v98h-150Z"/><path pathLength="1" d="M432,334h150v66h-150Z"/><path pathLength="1" d="M130,176 L130,292"/><path pathLength="1" d="M750,176 L750,292"/><path pathLength="1" d="M160,198h350v74h-350Z"/><path pathLength="1" d="M540,190h200v96h-200Z"/><path pathLength="1" d="M214,360 L386,360"/><path pathLength="1" d="M440,300 L440,320"/><path pathLength="1" d="M300,320 L300,300"/><path pathLength="1" d="M520,410 L520,306"/></g><g class="fase" data-f="3"><path pathLength="1" d="M110,146h660v16h-660Z"/><path pathLength="1" d="M116,146 L116,130"/><path pathLength="1" d="M764,146 L764,130"/><path pathLength="1" d="M116,130 L764,130"/><path pathLength="1" d="M150,140 L730,140"/><path pathLength="1" d="M780,162 L820,162"/><path pathLength="1" d="M800,150 L800,174"/></g><g class="fase" data-f="4"><path class="pre vidro" d="M232,322h150v98h-150Z"/><path class="pre vidro" d="M432,334h150v66h-150Z"/><path class="pre vidro" d="M160,198h350v74h-350Z"/><path class="pre madeira" d="M540,190h200v96h-200Z"/><path pathLength="1" d="M270,322 L270,420"/><path pathLength="1" d="M307,322 L307,420"/><path pathLength="1" d="M345,322 L345,420"/><path pathLength="1" d="M482,334 L482,400"/><path pathLength="1" d="M532,334 L532,400"/><path pathLength="1" d="M218,198 L218,272"/><path pathLength="1" d="M277,198 L277,272"/><path pathLength="1" d="M336,198 L336,272"/><path pathLength="1" d="M395,198 L395,272"/><path pathLength="1" d="M453,198 L453,272"/><path pathLength="1" d="M552,192 L552,284"/><path pathLength="1" d="M564,192 L564,284"/><path pathLength="1" d="M576,192 L576,284"/><path pathLength="1" d="M588,192 L588,284"/><path pathLength="1" d="M600,192 L600,284"/><path pathLength="1" d="M612,192 L612,284"/><path pathLength="1" d="M624,192 L624,284"/><path pathLength="1" d="M636,192 L636,284"/><path pathLength="1" d="M648,192 L648,284"/><path pathLength="1" d="M660,192 L660,284"/><path pathLength="1" d="M672,192 L672,284"/><path pathLength="1" d="M684,192 L684,284"/><path pathLength="1" d="M696,192 L696,284"/><path pathLength="1" d="M708,192 L708,284"/><path pathLength="1" d="M720,192 L720,284"/><path pathLength="1" d="M732,192 L732,284"/><path pathLength="1" d="M250,340 L272,362"/><path pathLength="1" d="M452,350 L470,334"/><path pathLength="1" d="M180,230 L205,205"/><path pathLength="1" d="M120,292 L120,262"/><path pathLength="1" d="M120,262 L150,262"/><path pathLength="1" d="M70,430 L72,360 M72,380 C40,372 30,340 46,318 C42,292 70,276 90,290 C112,278 136,300 124,324 C138,348 116,376 72,372"/><path pathLength="1" d="M640,430 C640,412 660,404 672,414 C680,400 704,404 704,420 C716,418 722,426 720,430"/><path pathLength="1" d="M800,430 L806,404 L812,430 M806,404 L806,380 M806,388 L796,400 M806,388 L816,398"/><path pathLength="1" d="M806,366 m-7,0 a7,7 0 1,0 14,0 a7,7 0 1,0 -14,0"/><path pathLength="1" d="M110,112 L770,112"/><path pathLength="1" d="M110,106 L110,118"/><path pathLength="1" d="M770,106 L770,118"/></g></svg></div>
+    <div class="obra-desenho"><svg class="casa-svg" viewBox="0 0 900 540" role="img" aria-label="Desenho de uma casa sendo construída em cinco etapas"><g class="cota-txt"><text x="400" y="548" text-anchor="middle" class="f0">fundação · sapatas e baldrame</text><text x="440" y="102" text-anchor="middle" class="f4">13,20 m</text><text x="826" y="158" class="f3">+7,20</text></g><g class="fase" data-f="0"><path pathLength="1" d="M30,430 L870,430"/><path pathLength="1" d="M168,442h64v26h-64Z"/><path pathLength="1" d="M190,468 L190,508"/><path pathLength="1" d="M210,468 L210,508"/><path pathLength="1" d="M368,442h64v26h-64Z"/><path pathLength="1" d="M390,468 L390,508"/><path pathLength="1" d="M410,468 L410,508"/><path pathLength="1" d="M568,442h64v26h-64Z"/><path pathLength="1" d="M590,468 L590,508"/><path pathLength="1" d="M610,468 L610,508"/><path pathLength="1" d="M180,420h440v22h-440Z"/><path pathLength="1" d="M60,522 L74,508"/><path pathLength="1" d="M96,522 L110,508"/><path pathLength="1" d="M132,522 L146,508"/><path pathLength="1" d="M168,522 L182,508"/><path pathLength="1" d="M204,522 L218,508"/><path pathLength="1" d="M240,522 L254,508"/><path pathLength="1" d="M276,522 L290,508"/><path pathLength="1" d="M312,522 L326,508"/><path pathLength="1" d="M348,522 L362,508"/><path pathLength="1" d="M384,522 L398,508"/><path pathLength="1" d="M420,522 L434,508"/><path pathLength="1" d="M456,522 L470,508"/><path pathLength="1" d="M492,522 L506,508"/><path pathLength="1" d="M528,522 L542,508"/><path pathLength="1" d="M564,522 L578,508"/><path pathLength="1" d="M600,522 L614,508"/><path pathLength="1" d="M636,522 L650,508"/><path pathLength="1" d="M672,522 L686,508"/><path pathLength="1" d="M708,522 L722,508"/><path pathLength="1" d="M744,522 L758,508"/><path pathLength="1" d="M780,522 L794,508"/><path pathLength="1" d="M816,522 L830,508"/><path pathLength="1" d="M852,522 L866,508"/><path pathLength="1" d="M168,530 L632,530"/><path pathLength="1" d="M168,524 L168,536"/><path pathLength="1" d="M632,524 L632,536"/></g><g class="fase" data-f="1"><path pathLength="1" d="M193,176h14v244h-14Z"/><path pathLength="1" d="M393,176h14v244h-14Z"/><path pathLength="1" d="M593,176h14v244h-14Z"/><path pathLength="1" d="M120,292h640v14h-640Z"/><path pathLength="1" d="M110,162h660v14h-660Z"/><path pathLength="1" d="M740,176 L740,292"/><path pathLength="1" d="M140,176 L140,292"/><path pathLength="1" d="M200,306 L214,320"/><path pathLength="1" d="M400,306 L414,320"/><path pathLength="1" d="M600,306 L586,320"/></g><g class="fase" data-f="2"><path pathLength="1" d="M180,306 L180,420"/><path pathLength="1" d="M620,306 L620,420"/><path pathLength="1" d="M232,322h150v98h-150Z"/><path pathLength="1" d="M432,334h150v66h-150Z"/><path pathLength="1" d="M130,176 L130,292"/><path pathLength="1" d="M750,176 L750,292"/><path pathLength="1" d="M160,198h350v74h-350Z"/><path pathLength="1" d="M540,190h200v96h-200Z"/><path pathLength="1" d="M214,360 L386,360"/><path pathLength="1" d="M440,300 L440,320"/><path pathLength="1" d="M300,320 L300,300"/><path pathLength="1" d="M520,410 L520,306"/></g><g class="fase" data-f="3"><path pathLength="1" d="M110,146h660v16h-660Z"/><path pathLength="1" d="M116,146 L116,130"/><path pathLength="1" d="M764,146 L764,130"/><path pathLength="1" d="M116,130 L764,130"/><path pathLength="1" d="M150,140 L730,140"/><path pathLength="1" d="M780,162 L820,162"/><path pathLength="1" d="M800,150 L800,174"/></g><g class="fase" data-f="4"><path class="pre vidro" d="M232,322h150v98h-150Z"/><path class="pre vidro" d="M432,334h150v66h-150Z"/><path class="pre vidro" d="M160,198h350v74h-350Z"/><path class="pre madeira" d="M540,190h200v96h-200Z"/><path pathLength="1" d="M270,322 L270,420"/><path pathLength="1" d="M307,322 L307,420"/><path pathLength="1" d="M345,322 L345,420"/><path pathLength="1" d="M482,334 L482,400"/><path pathLength="1" d="M532,334 L532,400"/><path pathLength="1" d="M218,198 L218,272"/><path pathLength="1" d="M277,198 L277,272"/><path pathLength="1" d="M336,198 L336,272"/><path pathLength="1" d="M395,198 L395,272"/><path pathLength="1" d="M453,198 L453,272"/><path pathLength="1" d="M552,192 L552,284"/><path pathLength="1" d="M564,192 L564,284"/><path pathLength="1" d="M576,192 L576,284"/><path pathLength="1" d="M588,192 L588,284"/><path pathLength="1" d="M600,192 L600,284"/><path pathLength="1" d="M612,192 L612,284"/><path pathLength="1" d="M624,192 L624,284"/><path pathLength="1" d="M636,192 L636,284"/><path pathLength="1" d="M648,192 L648,284"/><path pathLength="1" d="M660,192 L660,284"/><path pathLength="1" d="M672,192 L672,284"/><path pathLength="1" d="M684,192 L684,284"/><path pathLength="1" d="M696,192 L696,284"/><path pathLength="1" d="M708,192 L708,284"/><path pathLength="1" d="M720,192 L720,284"/><path pathLength="1" d="M732,192 L732,284"/><path pathLength="1" d="M250,340 L272,362"/><path pathLength="1" d="M452,350 L470,334"/><path pathLength="1" d="M180,230 L205,205"/><path pathLength="1" d="M120,292 L120,262"/><path pathLength="1" d="M120,262 L150,262"/><path pathLength="1" d="M70,430 L72,360 M72,380 C40,372 30,340 46,318 C42,292 70,276 90,290 C112,278 136,300 124,324 C138,348 116,376 72,372"/><path pathLength="1" d="M640,430 C640,412 660,404 672,414 C680,400 704,404 704,420 C716,418 722,426 720,430"/><path pathLength="1" d="M800,430 L806,404 L812,430 M806,404 L806,380 M806,388 L796,400 M806,388 L816,398"/><path pathLength="1" d="M806,366 m-7,0 a7,7 0 1,0 14,0 a7,7 0 1,0 -14,0"/><path pathLength="1" d="M110,112 L770,112"/><path pathLength="1" d="M110,106 L110,118"/><path pathLength="1" d="M770,106 L770,118"/></g></svg>
+      <div class="selo-obra" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="anel" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs><circle cx="60" cy="60" r="56" fill="none" stroke="#027DC3" stroke-width="2.5"/><circle cx="60" cy="60" r="35" fill="none" stroke="#027DC3" stroke-width="1.2"/><text font-family="Archivo,sans-serif" font-size="10.5" font-weight="700" letter-spacing="2.2" fill="#027DC3"><textPath href="#anel">OBRA ENTREGUE · CONSTRUMENDES ·</textPath></text><image href="img/simbolo.svg" x="32" y="32" width="56" height="56"/></svg></div>
+      <div class="cimbo" aria-label="Carimbo da obra: Construmendes Engenharia, responsável técnico Eng. Rodrigo F. Mendes Santos, CREA 21.575 D/PR">
+        <div class="cab"><img src="img/simbolo.svg" alt=""><span><b>CONSTRUMENDES ENGENHARIA LTDA.</b>Gerenciamento e execução de obras</span></div>
+        <div><small>Obra</small>Residência unifamiliar</div><div><small>Local</small>Londrina – PR</div>
+        <div class="largo"><small>Responsável técnico</small>Eng. Rodrigo F. Mendes Santos · CREA 21.575 D/PR</div>
+        <div><small>Etapa</small>Entrega</div><div><small>Folha</small>05/05</div>
+      </div></div>
   </div></div>
 </section>
 
@@ -1444,7 +1471,8 @@ $('#form').addEventListener('submit', e => {
     var r=sec.getBoundingClientRect(), total=r.height-innerHeight*0.9;
     var p=Math.min(1,Math.max(0,(-r.top+innerHeight*0.15)/total));
     barra.style.setProperty('--p',p.toFixed(3));
-    var x=p*5;
+    var x=Math.min(5,p*5.6);
+    sec.classList.toggle('assinado', p>0.9);
     fases.forEach(function(g,i){
       var lp=Math.min(1,Math.max(0,(x-i)/0.85));
       g.style.setProperty('--o',(1-lp).toFixed(3));
