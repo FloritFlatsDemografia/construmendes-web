@@ -1494,7 +1494,7 @@ $('#form').addEventListener('submit', e => {
   var auto=matchMedia('(max-width: 900px), (pointer: coarse)').matches;
   if(auto){
     sec.classList.add('auto'); render(0);
-    var DUR=4000, rodando=false;
+    var DUR=10000, rodando=false;
     function tocar(){
       if(rodando) return; rodando=true; sec.classList.remove('assinado'); if(rep) rep.hidden=true;
       var t0=null;
