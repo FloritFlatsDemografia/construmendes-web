@@ -35,6 +35,8 @@
   "image": "https://floritflatsdemografia.github.io/construmendes-web/img/casa-balanco.jpg",
   "telephone": "+55-43-3344-5464",
   "email": "construmendes@sercomtel.com.br",
+  "legalName": "Construmendes Engenharia Ltda.",
+  "taxID": "05.430.048/0001-53",
   "address": {"@type": "PostalAddress", "streetAddress": "Rua José Oiticica, 110 – Jardim Los Angeles", "addressLocality": "Londrina", "addressRegion": "PR", "postalCode": "86060-360", "addressCountry": "BR"},
   "areaServed": {"@type": "City", "name": "Londrina"},
   "employee": {"@type": "Person", "name": "Rodrigo F. Mendes Santos", "jobTitle": "Engenheiro Civil", "identifier": "CREA 21.575 D/PR"},
@@ -239,6 +241,7 @@ html.intro-on body{overflow:hidden}
 .quiz-res{border:1px solid var(--line);background:#fff;padding:28px}
 .quiz-res h3{font-size:1.5rem;margin:6px 0 10px}
 .quiz-res p{color:var(--ink-soft);margin:0 0 20px}
+.quiz-res .quiz-aviso{font-size:.85rem;margin-top:-12px}
 .quiz-acoes{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 .quiz-volta{background:none;border:0;color:var(--blue);font:inherit;font-weight:600;cursor:pointer;padding:8px 0;text-decoration:underline}
 
@@ -530,6 +533,12 @@ html.intro-on body{overflow:hidden}
 .nota-form a{color:var(--ink-soft)}
 .mapa{margin-top:var(--gut);border:1px solid var(--line);height:360px;background:var(--concrete)}
 .mapa iframe{width:100%;height:100%;border:0;display:block}
+.mapa-aviso{height:100%;min-height:320px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;padding:28px;background:#EEF3F6;background-image:linear-gradient(rgba(2,125,195,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(2,125,195,.07) 1px,transparent 1px);background-size:28px 28px;color:var(--ink)}
+.mapa-aviso svg{color:var(--blue)}
+.mapa-aviso p{margin:0;max-width:40ch}
+.mapa-aviso .pequeno{font-size:.88rem;color:var(--ink-soft)}
+.mapa-bts{display:flex;gap:16px;align-items:center;flex-wrap:wrap;justify-content:center;margin-top:10px}
+.ico-a11y{display:inline-block;width:1.05em;height:1.05em;vertical-align:-.17em;margin-right:5px;color:var(--blue)}
 
 /* ---------- Carimbo (rodapé) ---------- */
 .carimbo{background:var(--paper);padding:56px 0 40px;border-top:1px solid var(--line)}
@@ -828,7 +837,7 @@ html.intro-on body{overflow:hidden}
         <div class="cab"><img src="img/simbolo.svg" alt=""><span><b>CONSTRUMENDES ENGENHARIA LTDA.</b>Gerenciamento e execução de obras</span></div>
         <div><small>Obra</small>Residência unifamiliar</div><div><small>Local</small>Londrina – PR</div>
         <div class="largo"><small>Responsável técnico</small>Eng. Rodrigo F. Mendes Santos · CREA 21.575 D/PR</div>
-        <div><small>Etapa</small>Entrega</div><div><small>Folha</small>05/05</div>
+        <div><small>Etapa</small>Entrega</div><div><small>Folha</small>05/05 · desenho ilustrativo</div>
       </div>
       <button type="button" class="obra-repete" id="obra-repete" hidden>Ver de novo</button></div>
   </div></div>
@@ -877,7 +886,7 @@ html.intro-on body{overflow:hidden}
           <small>Faixa estimada da obra completa</small>
           <output id="m-faixa">–</output>
         </div>
-        <p class="note">O CUB não inclui fundações especiais, projetos, taxas e alguns acabamentos. Por isso, a faixa acrescenta de 15% a 35% ao custo básico. É uma estimativa, não um orçamento.</p>
+        <p class="note">O CUB não inclui fundações especiais, projetos, taxas e alguns acabamentos. Por isso, a faixa acrescenta de 15% a 35% ao custo básico. É uma estimativa aproximada, sem valor de orçamento ou proposta: o preço só é definido em orçamento formal. <a href="termos.html">Termos de uso</a></p>
         <p class="auto"><span class="dot" aria-hidden="true"></span>CUB/PR de <b id="m-mes"></b> (Sinduscon-PR), atualizado automaticamente. Última verificação em <b id="m-verif"></b>.</p>
         <a class="btn btn-wa" id="sim-wa" href="#" target="_blank" rel="noopener">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5 0-1 .3-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 .9c.3.2.5.2.5.4.1.1.1.7-.1 1.3z"/></svg>
@@ -1092,7 +1101,8 @@ html.intro-on body{overflow:hidden}
           <span class="quiz-n">Nossa indicação</span>
           <h3 id="quiz-titulo"></h3>
           <p id="quiz-texto"></p>
-          <div class="quiz-acoes"><a class="btn btn-up" id="quiz-wa" href="#" target="_blank" rel="noopener">Falar com o engenheiro</a><a id="quiz-link" class="saiba" href="#">Ver o serviço</a><button type="button" class="quiz-volta" id="quiz-volta">Refazer</button></div>
+          <p class="quiz-aviso">Indicação orientativa, com base nas suas respostas. O engenheiro confirma o serviço adequado depois de conhecer a obra.</p>
+          <div class="quiz-acoes"><a class="btn btn-blue" id="quiz-wa" href="#" target="_blank" rel="noopener">Falar com o engenheiro</a><a id="quiz-link" class="saiba" href="#">Ver o serviço</a><button type="button" class="quiz-volta" id="quiz-volta">Refazer</button></div>
         </div>
       </div>
     </div>
@@ -1134,11 +1144,16 @@ html.intro-on body{overflow:hidden}
           <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>
           Enviar pelo WhatsApp
         </button>
-        <p class="nota-form">Seus dados vão direto para a conversa no WhatsApp e não ficam guardados no site. <a href="privacidade.html">Política de privacidade</a></p>
+        <p class="nota-form">Ao enviar, abrimos o WhatsApp com a sua mensagem. Os dados não ficam guardados no site e são usados só para responder ao seu pedido de orçamento. <a href="privacidade.html">Política de privacidade</a></p>
       </form>
     </div>
     <div class="mapa">
-      <iframe title="Mapa do escritório da Construmendes em Londrina" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Rua%20Jos%C3%A9%20Oiticica%2C%20110%2C%20Londrina%20PR%2086060-360&z=15&output=embed"></iframe>
+      <div class="mapa-aviso" id="mapa-aviso">
+        <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+        <p><b>Rua José Oiticica, 110 – Jardim Los Angeles, Londrina</b></p>
+        <p class="pequeno">O mapa é fornecido pelo Google, que pode usar cookies. Ele só é carregado se você pedir. <a href="privacidade.html#cookies">Saiba mais</a></p>
+        <div class="mapa-bts"><button type="button" class="btn btn-blue" id="mapa-carregar">Carregar mapa</button><a class="saiba" href="https://www.google.com/maps/search/?api=1&query=Rua%20Jos%C3%A9%20Oiticica%2C%20110%2C%20Londrina%20PR" target="_blank" rel="noopener">Abrir no Google Maps</a></div>
+      </div>
     </div>
   </div>
 </section>
@@ -1154,16 +1169,17 @@ html.intro-on body{overflow:hidden}
         <div class="cell"><small>Registro</small>CREA 21.575 D/PR</div>
       </div>
       <div>
-        <div class="cell"><small>Endereço</small>Rua José Oiticica, 110<br>Londrina, PR, 86060-360</div>
+        <div class="cell"><small>Endereço</small>Rua José Oiticica, 110, Jd. Los Angeles<br>Londrina, PR, 86060-360</div>
+        <div class="cell"><small>CNPJ</small>05.430.048/0001-53</div>
       </div>
       <div>
-        <div class="cell"><small>Contato</small><a href="https://wa.me/5543991174505" target="_blank" rel="noopener">(43) 9 9117-4505</a><br><a href="tel:+554333445464">(43) 3344-5464</a></div>
+        <div class="cell"><small>Contato</small><a href="https://wa.me/5543991174505" target="_blank" rel="noopener">(43) 9 9117-4505</a><br><a href="tel:+554333445464">(43) 3344-5464</a><br><a href="mailto:construmendes@sercomtel.com.br">construmendes@sercomtel.com.br</a></div>
         <div class="cell"><small>Folha</small>01/01 · <span id="ano"></span></div>
       </div>
     </div>
     <div class="legal">
       <span>© <span id="ano2"></span> Construmendes Engenharia Ltda.</span>
-      <span class="legal-links"><a href="gerenciamento-de-obras-londrina.html">Gerenciamento de obras</a><a href="orcamento-de-obra-londrina.html">Orçamento de obra</a><a href="fiscalizacao-de-obra-londrina.html">Fiscalização de obra</a><a href="quanto-custa-construir-em-londrina.html">Quanto custa construir</a><a href="checklist-antes-de-construir.html">Checklist antes de construir</a><a href="privacidade.html">Política de privacidade</a><a href="https://www.instagram.com/construmendesengenharia/" target="_blank" rel="noopener">Instagram</a></span>
+      <span class="legal-links"><a href="gerenciamento-de-obras-londrina.html">Gerenciamento de obras</a><a href="orcamento-de-obra-londrina.html">Orçamento de obra</a><a href="fiscalizacao-de-obra-londrina.html">Fiscalização de obra</a><a href="quanto-custa-construir-em-londrina.html">Quanto custa construir</a><a href="checklist-antes-de-construir.html">Checklist antes de construir</a><a href="privacidade.html">Política de privacidade</a><a href="termos.html">Termos de uso</a><a href="acessibilidade.html"><svg class="ico-a11y" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><circle cx="12" cy="6.2" r="1.7" fill="#fff"/><path d="M6.5 9.2l5.5 1 5.5-1M12 10.2v4.2l-2.6 4.6M12 14.4l2.6 4.6" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Acessibilidade</a><a href="https://www.instagram.com/construmendesengenharia/" target="_blank" rel="noopener">Instagram</a></span>
     </div>
   </div>
 </footer>
@@ -1253,7 +1269,7 @@ function calc() {
   faixa(area ? base : 0);
   $('#m-mes').textContent = CUB.mes;
   $('#m-verif').textContent = CUB.verificado.split('-').reverse().join('/');
-  const txt = `Olá! Fiz uma simulação no site da Construmendes:\n\n• Tipo: ${$('input[name=tipo]:checked + label').textContent}\n• Padrão: ${tipo === 'gal' ? '-' : $('input[name=padrao]:checked + label').textContent}\n• Área: ${area} m²\n• Estimativa: ${area ? brl(base * 1.15) + ' a ' + brl(base * 1.35) : '-'}\n\nGostaria de conversar sobre um orçamento.`;
+  const txt = `Olá! Fiz uma simulação no site da Construmendes:\n\n• Tipo: ${$('input[name=tipo]:checked + label').textContent}\n• Padrão: ${tipo === 'gal' ? '-' : $('input[name=padrao]:checked + label').textContent}\n• Área: ${area} m²\n• Estimativa aproximada (não é orçamento): ${area ? brl(base * 1.15) + ' a ' + brl(base * 1.35) : '-'}\n\nGostaria de conversar sobre um orçamento.`;
   $('#sim-wa').href = `https://wa.me/${WA}?text=` + encodeURIComponent(txt);
 }
 rng.addEventListener('input', () => { num.value = rng.value; calc(); });
@@ -1549,6 +1565,11 @@ $('#form').addEventListener('submit', e => {
 })();
 
 
+</script>
+
+<script>
+/* Mapa do Google só carrega com o clique (cookies de terceiros) */
+(function(){var b=document.getElementById('mapa-carregar');if(!b)return;b.addEventListener('click',function(){var a=document.getElementById('mapa-aviso'),f=document.createElement('iframe');f.title='Mapa do escritório da Construmendes em Londrina';f.referrerPolicy='no-referrer-when-downgrade';f.src='https://maps.google.com/maps?q=Rua%20Jos%C3%A9%20Oiticica%2C%20110%2C%20Londrina%20PR%2086060-360&z=15&output=embed';a.replaceWith(f);});})();
 </script>
 </body>
 </html>
