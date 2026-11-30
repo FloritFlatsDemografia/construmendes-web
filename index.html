@@ -533,6 +533,10 @@ html.intro-on body{overflow:hidden}
 .nota-form a{color:var(--ink-soft)}
 .mapa{margin-top:var(--gut);border:1px solid var(--line);height:360px;background:var(--concrete)}
 .mapa iframe{width:100%;height:100%;border:0;display:block}
+.mapa{position:relative}
+.mapa-esc{position:absolute;inset:0}
+.mapa-gm{position:absolute;left:12px;bottom:12px;z-index:2;background:#fff;color:var(--ink);font-weight:650;font-size:.9rem;padding:9px 14px;border:1px solid var(--line);box-shadow:0 4px 14px rgba(24,41,58,.15);text-decoration:none}
+.mapa-gm:hover{color:var(--blue)}
 .mapa-aviso{height:100%;min-height:320px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;padding:28px;background:#EEF3F6;background-image:linear-gradient(rgba(2,125,195,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(2,125,195,.07) 1px,transparent 1px);background-size:28px 28px;color:var(--ink)}
 .mapa-aviso svg{color:var(--blue)}
 .mapa-aviso p{margin:0;max-width:40ch}
@@ -1148,12 +1152,8 @@ html.intro-on body{overflow:hidden}
       </form>
     </div>
     <div class="mapa">
-      <div class="mapa-aviso" id="mapa-aviso">
-        <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
-        <p><b>Rua José Oiticica, 110 – Jardim Los Angeles, Londrina</b></p>
-        <p class="pequeno">O mapa é fornecido pelo Google, que pode usar cookies. Ele só é carregado se você pedir. <a href="privacidade.html#cookies">Saiba mais</a></p>
-        <div class="mapa-bts"><button type="button" class="btn btn-blue" id="mapa-carregar">Carregar mapa</button><a class="saiba" href="https://www.google.com/maps/search/?api=1&query=Rua%20Jos%C3%A9%20Oiticica%2C%20110%2C%20Londrina%20PR" target="_blank" rel="noopener">Abrir no Google Maps</a></div>
-      </div>
+      <div id="mapa-escritorio" class="mapa-esc" role="img" aria-label="Mapa: escritório da Construmendes na Rua José Oiticica, 110, Jardim Los Angeles, Londrina"></div>
+      <a class="mapa-gm" href="https://www.google.com/maps/search/?api=1&query=Rua%20Jos%C3%A9%20Oiticica%2C%20110%2C%20Londrina%20PR" target="_blank" rel="noopener">Abrir no Google Maps</a>
     </div>
   </div>
 </section>
@@ -1426,7 +1426,17 @@ lista.addEventListener('click', e => {
 });
 const scr = document.createElement('script');
 scr.src = 'https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js'; scr.crossOrigin = '';
+function mapaEscritorio() {
+  const el = document.getElementById('mapa-escritorio'); if (!el || !window.maplibregl || el.dataset.ok) return; el.dataset.ok = 1;
+  const ll = [-51.17246, -23.30995];
+  const m = new maplibregl.Map({ container: el, style: 'https://tiles.openfreemap.org/styles/liberty', center: ll, zoom: 15.6, pitch: 40, bearing: -15, cooperativeGestures: true, attributionControl: { compact: true } });
+  m.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
+  const p = document.createElement('div'); p.innerHTML = '<div class="pin of cai">m</div>';
+  new maplibregl.Marker({ element: p }).setLngLat(ll).setPopup(new maplibregl.Popup({ offset: 22 }).setHTML('<b>Construmendes Engenharia</b>Rua José Oiticica, 110<br>Jardim Los Angeles, Londrina')).addTo(m);
+}
 scr.onload = () => {
+  if ('IntersectionObserver' in window) new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { mapaEscritorio(); o.disconnect(); } }, { rootMargin: '300px' }).observe($('#mapa-escritorio'));
+  else mapaEscritorio();
   if ('IntersectionObserver' in window) {
     new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { iniciarMapa(); o.disconnect(); } }, { rootMargin: '300px' }).observe($('#mapa'));
   } else iniciarMapa();
@@ -1567,9 +1577,5 @@ $('#form').addEventListener('submit', e => {
 
 </script>
 
-<script>
-/* Mapa do Google só carrega com o clique (cookies de terceiros) */
-(function(){var b=document.getElementById('mapa-carregar');if(!b)return;b.addEventListener('click',function(){var a=document.getElementById('mapa-aviso'),f=document.createElement('iframe');f.title='Mapa do escritório da Construmendes em Londrina';f.referrerPolicy='no-referrer-when-downgrade';f.src='https://maps.google.com/maps?q=Rua%20Jos%C3%A9%20Oiticica%2C%20110%2C%20Londrina%20PR%2086060-360&z=15&output=embed';a.replaceWith(f);});})();
-</script>
 </body>
 </html>
