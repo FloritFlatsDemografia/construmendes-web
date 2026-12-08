@@ -1,21 +1,21 @@
 {
   "ano": 2026,
-  "mes": 9,
-  "ref": "setembro/2026",
-  "fonte": "https://sindusconpr.com.br/wp-content/uploads/2026/10/2026-9-Tabela-CUB-m2.pdf",
+  "mes": 11,
+  "ref": "novembro/2026",
+  "fonte": "https://sindusconpr.com.br/wp-content/uploads/2026/12/2026-11-Tabela-CUB-m2.pdf",
   "valores": {
     "res": {
-      "baixo": 2681.59,
-      "normal": 3365.21,
-      "alto": 4109.51
+      "baixo": 2690.42,
+      "normal": 3380.49,
+      "alto": 4129.08
     },
     "com": {
-      "normal": 2674.19,
-      "alto": 2969.34
+      "normal": 2687.75,
+      "alto": 2983.42
     },
     "gal": {
-      "unico": 1475.96
+      "unico": 1485.64
     }
   },
-  "verificado_em": "2026-12-01"
+  "verificado_em": "2026-12-08"
 }
