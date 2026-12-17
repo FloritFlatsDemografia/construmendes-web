@@ -438,7 +438,8 @@ html.intro-on body{overflow:hidden}
 }
 @keyframes gal-anda{to{transform:translateX(calc(-50% - 1.5px))}}
 .filters button.ver{display:inline-flex;align-items:center;gap:8px}
-.filters button.ver svg{width:15px;height:15px}
+.filters button.ver svg{width:15px;height:15px;color:var(--blue)}
+@media (hover:none),(max-width:700px){.gallery button{width:86vw;max-width:520px}}
 .gm{position:fixed;inset:0;z-index:250;background:var(--paper);overflow-y:auto;overscroll-behavior:contain;animation:gm-sobe .35s cubic-bezier(.2,.7,.2,1)}
 .gm[hidden]{display:none}
 @keyframes gm-sobe{from{opacity:0;transform:translateY(40px)}}
@@ -1482,23 +1483,15 @@ gal.innerHTML = OBRAS.map((o, i) => galItem(o, i)).join('') + OBRAS.map((o, i) =
 /* Celular: duas filas de fotos andando em sentidos opostos */
 const modoMovel = matchMedia('(hover: none), (max-width: 700px)').matches;
 if (modoMovel) {
-  const A = OBRAS.map((o, i) => [o, i]);
-  const fila = (lista, cls) => `<div class="fila ${cls}"><div class="trilho">${lista.map(([o, i]) => galItem(o, i)).join('')}${lista.map(([o, i]) => galItem(o, i, 1)).join('')}</div></div>`;
-  gal.classList.add('duas'); gal.removeAttribute('tabindex');
-  gal.innerHTML = fila(A, 'i');
-  // mesma velocidade do letreiro de clientes
-  const trilho = $('.trilho', gal), ritmoM = () => { const f = $('.letreiro .faixa'); if (!f) return 80; const d = parseFloat(getComputedStyle(f).animationDuration) || 38; return f.offsetWidth / 2 / d; };
-  const durM = () => trilho.style.animationDuration = (trilho.scrollWidth / 2 / ritmoM()).toFixed(1) + 's';
-  durM(); addEventListener('load', durM); addEventListener('resize', durM);
   $('.gal-full').classList.add('entra');
-  $('#gal-dica').textContent = 'Toque numa foto para ampliar, ou escolha uma categoria para ver todas.';
+  $('#gal-dica').textContent = 'Deslize com o dedo, toque numa foto para ampliar ou escolha uma categoria.';
 }
 
 /* Carrossel de obras: anda sozinho, acelera nas laterais, laço sem fim */
-if (!modoMovel) (function () {
+(function () {
   const box = $('.gal-full'), dica = $('#gal-dica');
   const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches, toque = matchMedia('(hover: none)').matches;
-  if (toque) dica.textContent = 'Deslize para ver mais obras. Toque numa foto para ampliar.';
+  if (toque) dica.textContent = 'Deslize com o dedo, toque numa foto para ampliar ou escolha uma categoria.';
   const MAX = 1100;                      // px por segundo nas laterais
   // mesma velocidade do letreiro de clientes (metade da faixa a cada ciclo da animação)
   const ritmo = () => { const f = $('.letreiro .faixa'); if (!f) return 80; const d = parseFloat(getComputedStyle(f).animationDuration) || 38; return f.offsetWidth / 2 / d; };
@@ -1518,16 +1511,21 @@ if (!modoMovel) (function () {
   addEventListener('load', novoRitmo); addEventListener('resize', novoRitmo); document.fonts && document.fonts.ready.then(novoRitmo);
   box.addEventListener('mouseleave', () => { dentro = false; alvo = BASE; box.classList.remove('acel-e', 'acel-d'); });
   const parar = () => pausaAte = performance.now() + 2500;
-  ['touchstart', 'wheel', 'keydown'].forEach(t => gal.addEventListener(t, parar, { passive: true }));
-  gal.addEventListener('touchmove', parar, { passive: true });
+  ['wheel', 'keydown'].forEach(t => gal.addEventListener(t, parar, { passive: true }));
+  // dedo: enquanto toca, a faixa obedece ao dedo; ao soltar, volta a andar sozinha logo em seguida
+  let tocando = false;
+  gal.addEventListener('touchstart', () => { tocando = true; vel = 0; }, { passive: true });
+  gal.addEventListener('touchend', () => { tocando = false; pausaAte = performance.now() + 900; pos = gal.scrollLeft; }, { passive: true });
+  gal.addEventListener('touchcancel', () => { tocando = false; pausaAte = performance.now() + 900; }, { passive: true });
   gal.addEventListener('scroll', () => { if (Math.abs(gal.scrollLeft - pos) > 4) { pos = gal.scrollLeft; laco(); } }, { passive: true });
   let visto = false;
   new IntersectionObserver(es => { visivel = es[0].isIntersecting; if (visivel && !visto) { box.classList.add('entra'); setTimeout(() => visto = true, 1200); } }, { threshold: .4 }).observe(box);
   function passo(t) {
     const dt = Math.min(.05, (t - (ult || t)) / 1000); ult = t;
-    const ativo = visivel && !document.hidden && $('#lb').hidden && t > pausaAte;
+    const ativo = visivel && !tocando && !document.hidden && $('#lb').hidden && t > pausaAte;
     vel += ((ativo ? alvo : 0) - vel) * Math.min(1, dt * (visto ? 6 : 1.2));
-    if (Math.abs(vel) > .5) { pos += vel * dt; gal.scrollLeft = pos; if (Math.abs(gal.scrollLeft - pos) > 4) pos = gal.scrollLeft; laco(); }
+    if (tocando) { pos = gal.scrollLeft; vel = 0; }
+    else if (Math.abs(vel) > .5) { pos += vel * dt; gal.scrollLeft = pos; if (Math.abs(gal.scrollLeft - pos) > 4) pos = gal.scrollLeft; laco(); }
     else pos = gal.scrollLeft;
     requestAnimationFrame(passo);
   }
