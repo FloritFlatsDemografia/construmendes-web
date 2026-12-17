@@ -405,23 +405,24 @@ html.intro-on body{overflow:hidden}
 .filters{display:flex;flex-wrap:wrap;gap:8px}
 .filters button{background:#fff;border:1.5px solid var(--line);padding:9px 16px;border-radius:2px;font-weight:550;cursor:pointer}
 .filters button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
-.gallery{display:grid;grid-auto-flow:column;grid-auto-columns:clamp(250px,27vw,350px);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#obras{overflow-x:clip}
+.gal-full{position:relative;width:100vw;margin-left:calc(50% - 50vw)}
+.gallery{display:flex;gap:3px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch;outline-offset:-3px}
 .gallery::-webkit-scrollbar{display:none}
-.gallery button{display:block;scroll-snap-align:start;aspect-ratio:4/5;overflow:hidden;border:0;padding:0;margin:0;border-radius:14px;background:var(--concrete);cursor:zoom-in;position:relative;text-align:left}
+.gallery button{flex:none;width:clamp(280px,31vw,500px);aspect-ratio:1;overflow:hidden;border:0;padding:0;margin:0;background:var(--concrete);cursor:zoom-in;position:relative;text-align:left}
 .gallery button[hidden]{display:none}
-.gallery img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
-.gallery button:hover img{transform:scale(1.05)}
-.gallery .cap{position:absolute;left:0;right:0;bottom:0;padding:44px 16px 14px;color:#fff;font-size:.92rem;font-weight:550;line-height:1.3;background:linear-gradient(180deg,rgba(12,20,28,0),rgba(12,20,28,.78))}
-.gal-nav{display:flex;align-items:center;gap:18px;margin-top:20px}
-.gal-barra{flex:1;height:3px;border-radius:3px;background:var(--line);overflow:hidden}
-.gal-barra span{display:block;height:100%;width:20%;background:var(--blue);border-radius:3px}
-.gal-cont{font-weight:600;font-size:.9rem;color:var(--ink-soft);font-variant-numeric:tabular-nums;min-width:56px}
-.gal-setas{display:flex;gap:8px}
-.gal-setas button{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--line);background:#fff;color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:background .2s,color .2s,border-color .2s,opacity .2s}
-.gal-setas button:hover:not(:disabled){background:var(--ink);border-color:var(--ink);color:#fff}
-.gal-setas button:disabled{opacity:.35;cursor:default}
-.gal-setas svg{width:20px;height:20px}
-@media (max-width:700px){.gallery{grid-auto-columns:80%;margin-inline:calc(var(--gut) * -1);padding-inline:var(--gut);scroll-padding-inline:var(--gut)}.gal-setas{display:none}}
+.gallery img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease),filter .5s}
+.gallery:hover button:not(:hover) img{filter:saturate(.75) brightness(.92)}
+.gallery .cap{position:absolute;left:0;right:0;bottom:0;padding:56px 20px 18px;color:#fff;font-size:.98rem;font-weight:600;line-height:1.3;background:linear-gradient(180deg,rgba(12,20,28,0),rgba(12,20,28,.8));opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s}
+.gallery button:hover .cap,.gallery button:focus-visible .cap{opacity:1;transform:none}
+.gal-lado{position:absolute;top:0;bottom:0;width:clamp(70px,14vw,200px);z-index:2;pointer-events:none;display:grid;align-items:center;opacity:0;transition:opacity .3s;color:#fff}
+.gal-lado.e{left:0;justify-items:start;padding-left:22px;background:linear-gradient(90deg,rgba(12,20,28,.55),rgba(12,20,28,0))}
+.gal-lado.d{right:0;justify-items:end;padding-right:22px;background:linear-gradient(270deg,rgba(12,20,28,.55),rgba(12,20,28,0))}
+.gal-lado svg{width:34px;height:34px;filter:drop-shadow(0 1px 3px rgba(0,0,0,.4))}
+.gal-full.acel-e .gal-lado.e,.gal-full.acel-d .gal-lado.d{opacity:1}
+.gal-dica{margin-top:16px;font-size:.9rem;color:var(--ink-soft)}
+@media (hover:none),(max-width:700px){.gallery .cap{opacity:1;transform:none;font-size:.9rem;padding:44px 16px 14px}.gal-lado{display:none}}
+@media (max-width:700px){.gallery button{width:82vw}}
 .ba-cab{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
 .ba-cab .h-section{margin:0}
 .ba-tabs{display:flex;flex-wrap:wrap;gap:8px}
@@ -601,7 +602,7 @@ html.intro-on body{overflow:hidden}
 .js .gallery button.rvg.in{clip-path:inset(0 0 0 0)}
 .js .gallery button.rvg img{transform:scale(1.18);transition:transform 1.6s var(--ease);transition-delay:var(--rd,0s)}
 .js .gallery button.rvg.in img{transform:none}
-.gallery button:hover img{transform:scale(1.04)!important;transition:transform .5s var(--ease)!important}
+.gallery button:hover img{transform:scale(1.04)}
 .top{transition:box-shadow .3s}
 .top.rolou{box-shadow:0 6px 24px rgba(24,41,58,.08)}
 .top .wrap{transition:height .3s var(--ease)}
@@ -819,8 +820,11 @@ html.intro-on body{overflow:hidden}
         </div>
       </div>
     </div>
-    <div class="gallery" id="gallery" tabindex="0" aria-label="Obras: deslize para ver mais"></div>
-    <div class="gal-nav"><span class="gal-cont" id="gal-cont"></span><div class="gal-barra" aria-hidden="true"><span id="gal-barra"></span></div><div class="gal-setas"><button type="button" id="gal-prev" aria-label="Obras anteriores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><button type="button" id="gal-next" aria-label="Próximas obras"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div></div>
+    <div class="gal-full">
+      <div class="gallery" id="gallery" tabindex="0" aria-label="Obras: deslize para ver mais"></div>
+      <span class="gal-lado e" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></span><span class="gal-lado d" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>
+    </div>
+    <p class="gal-dica" id="gal-dica">Passe o cursor nas laterais para acelerar. Clique numa foto para ampliar.</p>
 
     <div class="ba-grid" id="antes-depois" style="margin-top:clamp(64px,8vw,110px);scroll-margin-top:100px">
       <div class="ba-cab">
@@ -1358,30 +1362,50 @@ const OBRAS = [
   ['res-sobrado', 'res', 'Sobrado residencial', 540, 303],
 ];
 const gal = $('#gallery');
-gal.innerHTML = OBRAS.map(([f, c, t, w, h], i) =>
-  `<button data-c="${c}" data-i="${i}" aria-label="Ampliar: ${t}"><img src="img/${f}-sm.jpg" srcset="img/${f}-sm.webp 800w, img/${f}.webp 1600w" sizes="(max-width:700px) 100vw, 400px" alt="${t}" width="${w}" height="${h}" loading="lazy"><span class="cap">${t}</span></button>`).join('');
+const galItem = ([f, c, t], i, dup) =>
+  `<button data-c="${c}" data-i="${i}"${dup ? ' class="dup" tabindex="-1" aria-hidden="true"' : ` aria-label="Ampliar: ${t}"`}><img src="img/${f}-sm.jpg" srcset="img/${f}-sm.webp 800w, img/${f}.webp 1600w" sizes="(max-width:700px) 82vw, 500px" alt="${dup ? '' : t}" loading="lazy"><span class="cap">${t}</span></button>`;
+gal.innerHTML = OBRAS.map((o, i) => galItem(o, i)).join('') + OBRAS.map((o, i) => galItem(o, i, 1)).join('');
 $$('.filters button').forEach(b => b.addEventListener('click', () => {
   $$('.filters button').forEach(x => x.setAttribute('aria-pressed', x === b));
   const f = b.dataset.f;
   $$('#gallery button').forEach(g => g.hidden = f !== 'all' && g.dataset.c !== f);
 }));
 
-/* Carrossel de obras */
-const gPrev = $('#gal-prev'), gNext = $('#gal-next'), gBar = $('#gal-barra'), gCont = $('#gal-cont');
-function galUpd() {
-  const m = gal.scrollWidth - gal.clientWidth, f = Math.min(1, gal.clientWidth / gal.scrollWidth);
-  gBar.style.width = f * 100 + '%';
-  gBar.style.marginLeft = (m > 0 ? gal.scrollLeft / m * (1 - f) * 100 : 0) + '%';
-  gPrev.disabled = gal.scrollLeft < 4; gNext.disabled = gal.scrollLeft > m - 4;
-  const v = vis(); if (!v.length) { gCont.textContent = ''; return; }
-  const w = v[0].offsetWidth + 14, ini = Math.round(gal.scrollLeft / w) + 1, fim = Math.min(v.length, ini + Math.max(1, Math.floor((gal.clientWidth + 14) / w)) - 1);
-  gCont.textContent = (ini === fim ? ini : ini + '–' + fim) + ' / ' + v.length;
-}
-function galPasso(d) { const v = vis(); if (!v.length) return; const w = v[0].offsetWidth + 14; gal.scrollBy({ left: d * Math.max(w, Math.floor(gal.clientWidth / w) * w), behavior: 'smooth' }); }
-gPrev.onclick = () => galPasso(-1); gNext.onclick = () => galPasso(1);
-gal.addEventListener('scroll', galUpd, { passive: true }); addEventListener('resize', galUpd);
-$$('.filters button').forEach(b => b.addEventListener('click', () => { gal.scrollTo({ left: 0 }); galUpd(); }));
-requestAnimationFrame(galUpd);
+/* Carrossel de obras: anda sozinho, acelera nas laterais, laço sem fim */
+(function () {
+  const box = $('.gal-full'), dica = $('#gal-dica');
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches, toque = matchMedia('(hover: none)').matches;
+  if (toque) dica.textContent = 'Deslize para ver mais obras. Toque numa foto para ampliar.';
+  if (quieto) dica.textContent = 'Deslize para ver mais obras. Clique numa foto para ampliar.';
+  const BASE = 38, MAX = 1100;            // px por segundo
+  let alvo = BASE, vel = BASE, pos = 0, ult = 0, visivel = false, pausaAte = 0, dentro = false;
+  const metade = () => { const d = gal.querySelector('button.dup:not([hidden])'); return d ? d.offsetLeft - gal.firstElementChild.offsetLeft : 0; };
+  function laco() { const m = metade(); if (!m) return; if (gal.scrollLeft >= m) gal.scrollLeft -= m; else if (gal.scrollLeft <= 0) gal.scrollLeft += m; pos = gal.scrollLeft; }
+  box.addEventListener('mousemove', e => {
+    const r = box.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, z = .2;
+    box.classList.toggle('acel-e', x < z); box.classList.toggle('acel-d', x > 1 - z);
+    if (x < z) alvo = -MAX * Math.pow((z - x) / z, 1.3) - 120;
+    else if (x > 1 - z) alvo = MAX * Math.pow((x - 1 + z) / z, 1.3) + 120;
+    else alvo = 8;                        // no centro quase para, para olhar a foto
+  });
+  box.addEventListener('mouseenter', () => dentro = true);
+  box.addEventListener('mouseleave', () => { dentro = false; alvo = BASE; box.classList.remove('acel-e', 'acel-d'); });
+  const parar = () => pausaAte = performance.now() + 2500;
+  ['touchstart', 'wheel', 'keydown'].forEach(t => gal.addEventListener(t, parar, { passive: true }));
+  gal.addEventListener('touchmove', parar, { passive: true });
+  gal.addEventListener('scroll', () => { if (Math.abs(gal.scrollLeft - pos) > 2) { laco(); pos = gal.scrollLeft; } }, { passive: true });
+  new IntersectionObserver(es => visivel = es[0].isIntersecting).observe(box);
+  function passo(t) {
+    const dt = Math.min(.05, (t - (ult || t)) / 1000); ult = t;
+    const ativo = visivel && !document.hidden && $('#lb').hidden && t > pausaAte && !(quieto && !dentro);
+    vel += ((ativo ? (quieto ? (dentro && Math.abs(alvo) > 100 ? alvo : 0) : alvo) : 0) - vel) * Math.min(1, dt * 6);
+    if (Math.abs(vel) > .5) { pos += vel * dt; gal.scrollLeft = pos; if (Math.abs(gal.scrollLeft - pos) > 1.5) pos = gal.scrollLeft; laco(); }
+    else pos = gal.scrollLeft;
+    requestAnimationFrame(passo);
+  }
+  requestAnimationFrame(passo);
+  $$('.filters button').forEach(b => b.addEventListener('click', () => { gal.scrollLeft = 0; pos = 0; }));
+})();
 
 /* Antes e depois em abas */
 const baTabs = $$('.ba-tabs button');
@@ -1395,7 +1419,7 @@ $$('a[data-aba]').forEach(a => a.addEventListener('click', () => baAba(+a.datase
 /* Lightbox */
 const lb = $('#lb'), lbImg = $('img', lb), lbCap = $('p', lb);
 let cur = 0, lastFocus;
-const vis = () => $$('#gallery button:not([hidden])');
+const vis = () => $$('#gallery button:not([hidden]):not(.dup)');
 function show(i) {
   const v = vis(); cur = (i + v.length) % v.length;
   const [f, , t] = OBRAS[+v[cur].dataset.i];
@@ -1403,7 +1427,7 @@ function show(i) {
 }
 function open(i) { lastFocus = document.activeElement; show(i); lb.hidden = false; document.body.style.overflow = 'hidden'; $('.x', lb).focus(); }
 function close() { lb.hidden = true; document.body.style.overflow = ''; lastFocus && lastFocus.focus(); }
-gal.addEventListener('click', e => { const b = e.target.closest('button'); if (b) open(vis().indexOf(b)); });
+gal.addEventListener('click', e => { const b = e.target.closest('button'); if (b) open(vis().findIndex(x => x.dataset.i === b.dataset.i)); });
 $('.x', lb).onclick = close;
 $('.prev', lb).onclick = () => show(cur - 1);
 $('.next', lb).onclick = () => show(cur + 1);
