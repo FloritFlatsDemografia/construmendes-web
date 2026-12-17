@@ -442,6 +442,13 @@ html.intro-on body{overflow:hidden}
 .ba-seg::before{content:"";position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:999px;background:var(--ink);transition:transform .35s cubic-bezier(.5,0,.2,1),background .35s}
 .ba-seg.d::before{transform:translateX(100%);background:var(--blue)}
 .ba-seg.meio::before{opacity:0}
+.ba-alto{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(22px,3.5vw,52px);align-items:center}
+.ba-alto .ba{aspect-ratio:5/4}
+.ba-lado .h-sub{margin:0 0 10px}
+.ba-durante{margin:20px 0 22px}
+.ba-durante img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:50% 42%;border-radius:12px}
+.ba-durante figcaption{margin-top:8px;font-size:.88rem;color:var(--ink-soft)}
+@media (max-width:820px){.ba-alto{grid-template-columns:1fr}}
 
 /* ---------- De pai para filho ---------- */
 .legado{position:relative;height:280vh;background:var(--ink);color:#fff;--t:0}
@@ -725,6 +732,7 @@ html.intro-on body{overflow:hidden}
     <a href="#inicio" class="logo" aria-label="Construmendes Engenharia – início"><img src="img/logo.png" alt="Construmendes Engenharia Ltda." width="913" height="138"></a>
     <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
     <ul class="nav" id="nav">
+      <li><a href="#obras">Obras</a></li>
       <li><a href="#como-trabalhamos">Serviços</a></li>
       <li><a href="#simulador">Simulador</a></li>
       <li><a href="#casos">Casos de sucesso</a></li>
@@ -776,6 +784,64 @@ html.intro-on body{overflow:hidden}
 <div class="letreiro" aria-label="Alguns clientes e locais de obra">
   <div class="faixa"><div style="display:inline-flex;gap:56px"><span>Shopping Catuaí</span><span>Boulevard Londrina Shopping</span><span>Royal Park Residence</span><span>Morada Imperial</span><span>Recanto do Pitanguá</span><span>German Car BMW</span><span>Oficina Honda Caiuá</span><span>Multi Stampa</span><span>Botoclinic</span><span>Barbearia FM</span></div><div style="display:inline-flex;gap:56px" aria-hidden="true"><span>Shopping Catuaí</span><span>Boulevard Londrina Shopping</span><span>Royal Park Residence</span><span>Morada Imperial</span><span>Recanto do Pitanguá</span><span>German Car BMW</span><span>Oficina Honda Caiuá</span><span>Multi Stampa</span><span>Botoclinic</span><span>Barbearia FM</span></div></div>
 </div>
+
+<!-- OBRAS -->
+<section class="sec" id="obras">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="h-section">Obras entregues</h2>
+      <div>
+        <p class="lead" style="margin-bottom:22px">Residências, comércios, galpões e interiores em Londrina e região.</p>
+        <div class="filters" role="group" aria-label="Filtrar obras">
+          <button aria-pressed="true" data-f="all">Todas</button>
+          <button aria-pressed="false" data-f="res">Residenciais</button>
+          <button aria-pressed="false" data-f="com">Comerciais e industriais</button>
+          <button aria-pressed="false" data-f="int">Interiores</button>
+        </div>
+      </div>
+    </div>
+    <div class="gallery" id="gallery"></div>
+
+    <div class="ba-grid" id="antes-depois" style="margin-top:clamp(64px,8vw,110px);scroll-margin-top:100px">
+      <h3 class="h-section" style="font-size:clamp(1.6rem,2.6vw,2.2rem)">Antes e depois</h3>
+      <div class="ba-alto">
+        <div class="ba" style="--x:50%;--xn:50">
+          <img src="img/sede-antes.jpg" srcset="img/sede-antes-sm.webp 800w, img/sede-antes.webp 1600w" sizes="(max-width:820px) 100vw, 700px" alt="Antes: imóvel antigo de dois pavimentos com grades na frente" loading="lazy">
+          <img class="after" src="img/sede-depois.jpg" srcset="img/sede-depois-sm.webp 800w, img/sede-depois.webp 1600w" sizes="(max-width:820px) 100vw, 700px" alt="Depois: sede nova com pele de vidro e brises de madeira na fachada" loading="lazy">
+          <span class="lbl a">Antes</span><span class="lbl d">Depois</span>
+          <span class="linha"></span><span class="alca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
+          <input type="range" min="0" max="100" value="50" aria-label="Comparar antes e depois da sede da comunidade">
+        </div>
+        <div class="ba-lado">
+          <h4 class="h-sub">Comunidade de crescimento espiritual</h4>
+          <p class="ba-cap">O imóvel antigo deu lugar a uma sede nova, com pele de vidro e brises de madeira na fachada. Arraste para comparar.</p>
+          <figure class="ba-durante"><img src="img/sede-espiritual-obra-sm.jpg" srcset="img/sede-espiritual-obra-sm.webp 800w" sizes="420px" alt="A mesma obra em execução, com a placa da Construmendes no tapume" width="800" height="1000" loading="lazy"><figcaption>Durante a obra</figcaption></figure>
+          <div class="ba-seg meio" role="group" aria-label="Mostrar"><button type="button" data-v="100" aria-pressed="false">Antes</button><button type="button" data-v="0" aria-pressed="false">Depois</button></div>
+        </div>
+      </div>
+      <div>
+        <div class="ba" style="--x:50%;--xn:50">
+          <img src="img/antes-fac.jpg" srcset="img/antes-fac-sm.webp 800w, img/antes-fac.webp 1600w" sizes="(max-width:1240px) 100vw, 1180px" alt="Fachada antes da reforma: casa antiga verde com portas de madeira" loading="lazy">
+          <img class="after" src="img/depois-fac.jpg" srcset="img/depois-fac-sm.webp 800w, img/depois-fac.webp 1600w" sizes="(max-width:1240px) 100vw, 1180px" alt="Fachada depois da reforma: loja de motos moderna com vitrines" loading="lazy">
+          <span class="lbl a">Antes</span><span class="lbl d">Depois</span>
+          <span class="linha"></span><span class="alca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
+          <input type="range" min="0" max="100" value="50" aria-label="Comparar antes e depois da fachada">
+        </div>
+        <div class="ba-pe"><p class="ba-cap">Retrofit comercial: residência antiga transformada em loja e oficina de motocicletas.</p><div class="ba-seg meio" role="group" aria-label="Mostrar"><button type="button" data-v="100" aria-pressed="false">Antes</button><button type="button" data-v="0" aria-pressed="false">Depois</button></div></div>
+      </div>
+      <div>
+        <div class="ba" style="--x:50%;--xn:50">
+          <img src="img/antes-int.jpg" srcset="img/antes-int-sm.webp 800w, img/antes-int.webp 1600w" sizes="(max-width:1240px) 100vw, 1180px" alt="Interior antes da reforma: paredes verdes e forro danificado" loading="lazy">
+          <img class="after" src="img/depois-int.jpg" srcset="img/depois-int-sm.webp 800w, img/depois-int.webp 1600w" sizes="(max-width:1240px) 100vw, 1180px" alt="Interior depois da reforma: bar com balcão de madeira e iluminação pendente" loading="lazy">
+          <span class="lbl a">Antes</span><span class="lbl d">Depois</span>
+          <span class="linha"></span><span class="alca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
+          <input type="range" min="0" max="100" value="50" aria-label="Comparar antes e depois do interior">
+        </div>
+        <div class="ba-pe"><p class="ba-cap">O mesmo imóvel por dentro: novo forro, instalações e acabamentos.</p><div class="ba-seg meio" role="group" aria-label="Mostrar"><button type="button" data-v="100" aria-pressed="false">Antes</button><button type="button" data-v="0" aria-pressed="false">Depois</button></div></div>
+      </div>
+    </div>
+  </div>
+</section>
 
 <!-- COMO TRABALHAMOS -->
 <section class="sec fundo" id="como-trabalhamos" style="--foto:url(img/obra-estrutura.webp)">
@@ -933,49 +999,6 @@ html.intro-on body{overflow:hidden}
       <div id="mapa" role="region" aria-label="Mapa de obras em Londrina"></div>
     </div>
     <p class="mapa-nota">Os pontos indicam o condomínio ou o shopping, não o endereço de cada residência.</p>
-  </div>
-</section>
-
-<!-- OBRAS -->
-<section class="sec" id="obras">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2 class="h-section">Obras entregues</h2>
-      <div>
-        <p class="lead" style="margin-bottom:22px">Residências, comércios, galpões e interiores em Londrina e região.</p>
-        <div class="filters" role="group" aria-label="Filtrar obras">
-          <button aria-pressed="true" data-f="all">Todas</button>
-          <button aria-pressed="false" data-f="res">Residenciais</button>
-          <button aria-pressed="false" data-f="com">Comerciais e industriais</button>
-          <button aria-pressed="false" data-f="int">Interiores</button>
-        </div>
-      </div>
-    </div>
-    <div class="gallery" id="gallery"></div>
-
-    <div class="ba-grid" id="antes-depois" style="margin-top:clamp(64px,8vw,110px);scroll-margin-top:100px">
-      <h3 class="h-section" style="font-size:clamp(1.6rem,2.6vw,2.2rem)">Antes e depois</h3>
-      <div>
-        <div class="ba" style="--x:50%;--xn:50">
-          <img src="img/antes-fac.jpg" srcset="img/antes-fac-sm.webp 800w, img/antes-fac.webp 1600w" sizes="(max-width:1240px) 100vw, 1180px" alt="Fachada antes da reforma: casa antiga verde com portas de madeira" loading="lazy">
-          <img class="after" src="img/depois-fac.jpg" srcset="img/depois-fac-sm.webp 800w, img/depois-fac.webp 1600w" sizes="(max-width:1240px) 100vw, 1180px" alt="Fachada depois da reforma: loja de motos moderna com vitrines" loading="lazy">
-          <span class="lbl a">Antes</span><span class="lbl d">Depois</span>
-          <span class="linha"></span><span class="alca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
-          <input type="range" min="0" max="100" value="50" aria-label="Comparar antes e depois da fachada">
-        </div>
-        <div class="ba-pe"><p class="ba-cap">Retrofit comercial: residência antiga transformada em loja e oficina de motocicletas.</p><div class="ba-seg meio" role="group" aria-label="Mostrar"><button type="button" data-v="100" aria-pressed="false">Antes</button><button type="button" data-v="0" aria-pressed="false">Depois</button></div></div>
-      </div>
-      <div>
-        <div class="ba" style="--x:50%;--xn:50">
-          <img src="img/antes-int.jpg" srcset="img/antes-int-sm.webp 800w, img/antes-int.webp 1600w" sizes="(max-width:1240px) 100vw, 1180px" alt="Interior antes da reforma: paredes verdes e forro danificado" loading="lazy">
-          <img class="after" src="img/depois-int.jpg" srcset="img/depois-int-sm.webp 800w, img/depois-int.webp 1600w" sizes="(max-width:1240px) 100vw, 1180px" alt="Interior depois da reforma: bar com balcão de madeira e iluminação pendente" loading="lazy">
-          <span class="lbl a">Antes</span><span class="lbl d">Depois</span>
-          <span class="linha"></span><span class="alca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
-          <input type="range" min="0" max="100" value="50" aria-label="Comparar antes e depois do interior">
-        </div>
-        <div class="ba-pe"><p class="ba-cap">O mesmo imóvel por dentro: novo forro, instalações e acabamentos.</p><div class="ba-seg meio" role="group" aria-label="Mostrar"><button type="button" data-v="100" aria-pressed="false">Antes</button><button type="button" data-v="0" aria-pressed="false">Depois</button></div></div>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -1280,6 +1303,7 @@ calc();
 
 /* Galeria */
 const OBRAS = [
+  ['sede-espiritual', 'com', 'Comunidade de crescimento espiritual: sede nova', 1440, 1800],
   ['casa-balanco', 'res', 'Residência contemporânea com laje em balanço', 1440, 1440],
   ['res-piscina', 'res', 'Residência térrea com área de lazer', 1080, 1080],
   ['galpao', 'com', 'Galpão industrial', 1440, 962],
@@ -1288,12 +1312,14 @@ const OBRAS = [
   ['comercial-marcelo', 'com', 'Edifício comercial', 1440, 1440],
   ['res-brise', 'res', 'Fachada com brises de madeira', 1080, 1080],
   ['escritorio', 'int', 'Escritório: reforma de interiores', 1440, 1440],
+  ['sede-espiritual-obra', 'com', 'Comunidade de crescimento espiritual: obra em execução', 1440, 1800],
   ['res-arvores', 'res', 'Residência em condomínio', 1440, 1065],
   ['obra-estrutura', 'com', 'Obra comercial em execução', 1280, 1280],
   ['hall-madeira', 'int', 'Hall de entrada em madeira', 836, 1040],
   ['res-piscina-noite', 'res', 'Residência com piscina', 1440, 1080],
   ['institucional', 'com', 'Obra institucional', 960, 720],
   ['cozinha', 'int', 'Cozinha planejada', 1440, 1795],
+  ['sede-espiritual-fachada', 'com', 'Comunidade de crescimento espiritual: fachada com brises e pele de vidro', 1440, 1440],
   ['res-pedra', 'res', 'Residência com fachada em pedra', 1440, 1440],
   ['playground', 'com', 'Área de lazer de condomínio', 960, 720],
   ['res-madeira-escura', 'res', 'Residência em condomínio', 1406, 910],
