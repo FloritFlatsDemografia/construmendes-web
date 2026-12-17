@@ -403,7 +403,8 @@ html.intro-on body{overflow:hidden}
 
 /* ---------- Projetos ---------- */
 .filters{display:flex;flex-wrap:wrap;gap:8px}
-.filters button{background:#fff;border:1.5px solid var(--line);padding:9px 16px;border-radius:2px;font-weight:550;cursor:pointer}
+#obras .sec-head{grid-template-columns:minmax(0,4fr) minmax(0,8fr)}
+.filters button{background:#fff;border:1.5px solid var(--line);padding:9px 14px;border-radius:2px;font-weight:550;cursor:pointer}
 .filters button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
 #obras,.obra-sobe{overflow-x:clip}
 .gal-full{position:relative;width:100vw;margin-left:calc(50% - 50vw)}
@@ -923,10 +924,11 @@ html.intro-on body{overflow:hidden}
     <div class="sec-head">
       <h2 class="h-section">Obras entregues</h2>
       <div>
-        <p class="lead" style="margin-bottom:22px">Residências, comércios, galpões e interiores em Londrina e região.</p>
+        <p class="lead" style="margin-bottom:22px">Residências, comércios, galpões, sedes e interiores em Londrina e região.</p>
         <div class="filters" role="group" aria-label="Ver obras por categoria">
           <button type="button" class="ver" data-f="res">Residenciais</button>
-          <button type="button" class="ver" data-f="com">Comerciais e industriais</button>
+          <button type="button" class="ver" data-f="com">Comerciais</button>
+          <button type="button" class="ver" data-f="ins">Institucionais</button>
           <button type="button" class="ver" data-f="int">Interiores</button>
           <button type="button" class="ver" data-f="all"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>Ver todas</button>
         </div>
@@ -1405,7 +1407,7 @@ html.intro-on body{overflow:hidden}
     <ul class="gm-nums"><li><b>+150</b><span>projetos</span></li><li><b>+60</b><span>residências</span></li><li><b>+30</b><span>anos</span></li></ul>
     <div class="gm-bio"><b>Construmendes Engenharia</b><span>Gerenciamento e execução de obras</span><span>Residenciais, comerciais e industriais · Londrina e região</span><span class="crea">Eng. Rodrigo F. Mendes Santos · CREA 21.575 D/PR</span></div>
   </div>
-  <div class="gm-abas" role="group" aria-label="Categorias"><button type="button" class="dest" data-f="all"><span class="anel"><img src="img/res-brise-sm.jpg" alt="" loading="lazy"></span><small>Todas</small></button><button type="button" class="dest" data-f="res"><span class="anel"><img src="img/casa-balanco-sm.jpg" alt="" loading="lazy"></span><small>Residenciais</small></button><button type="button" class="dest" data-f="com"><span class="anel"><img src="img/comercial-marcelo-sm.jpg" alt="" loading="lazy"></span><small>Comerciais</small></button><button type="button" class="dest" data-f="int"><span class="anel"><img src="img/hall-madeira-sm.jpg" alt="" loading="lazy"></span><small>Interiores</small></button><a class="dest" href="#antes-depois" data-fecha><span class="anel"><img src="img/depois-fac-sm.jpg" alt="" loading="lazy"></span><small>Antes e depois</small></a></div>
+  <div class="gm-abas" role="group" aria-label="Categorias"><button type="button" class="dest" data-f="all"><span class="anel"><img src="img/res-brise-sm.jpg" alt="" loading="lazy"></span><small>Todas</small></button><button type="button" class="dest" data-f="res"><span class="anel"><img src="img/casa-balanco-sm.jpg" alt="" loading="lazy"></span><small>Residenciais</small></button><button type="button" class="dest" data-f="com"><span class="anel"><img src="img/comercial-marcelo-sm.jpg" alt="" loading="lazy"></span><small>Comerciais</small></button><button type="button" class="dest" data-f="ins"><span class="anel"><img src="img/sede-espiritual-sm.jpg" alt="" loading="lazy"></span><small>Institucionais</small></button><button type="button" class="dest" data-f="int"><span class="anel"><img src="img/hall-madeira-sm.jpg" alt="" loading="lazy"></span><small>Interiores</small></button></div>
   <div class="gm-tabs"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg><b id="gm-cat">Todas as obras</b></span></div>
   <div class="gm-grade" id="gm-grade"></div>
 </div>
@@ -1499,7 +1501,7 @@ const OBRAS = [
   ['casa-balanco', 'res', 'Residência contemporânea com laje em balanço', 1440, 1440],
   ['res-brise', 'res', 'Fachada com brises de madeira', 1080, 1080],
   ['res-concreto', 'res', 'Residência em condomínio', 1440, 1135],
-  ['sede-espiritual', 'com', 'Comunidade de crescimento espiritual: sede nova', 1440, 1800],
+  ['sede-espiritual', 'ins', 'Comunidade de crescimento espiritual: sede nova', 1440, 1800],
   ['obra-fachada', 'res', 'Residência em execução', 1440, 1107],
   ['res-piscina', 'res', 'Residência térrea com área de lazer', 1080, 1080],
   ['comercial-marcelo', 'com', 'Edifício comercial', 1440, 1440],
@@ -1509,12 +1511,12 @@ const OBRAS = [
   ['hall-madeira', 'int', 'Hall de entrada em madeira', 836, 1040],
   ['res-madeira-escura', 'res', 'Residência em condomínio', 1406, 910],
   ['sala-estar', 'int', 'Sala de estar integrada', 1440, 1440],
-  ['sede-espiritual-fachada', 'com', 'Comunidade de crescimento espiritual: fachada com brises e pele de vidro', 1440, 1440],
+  ['sede-espiritual-fachada', 'ins', 'Comunidade de crescimento espiritual: fachada com brises e pele de vidro', 1440, 1440],
   ['galpao', 'com', 'Galpão industrial', 1440, 962],
   ['res-arvores', 'res', 'Residência em condomínio', 1440, 1065],
   ['escritorio', 'int', 'Escritório: reforma de interiores', 1440, 1440],
   ['gourmet', 'int', 'Espaço gourmet', 1440, 808],
-  ['institucional', 'com', 'Obra institucional', 960, 720],
+  ['institucional', 'ins', 'Obra institucional', 960, 720],
   ['cozinha', 'int', 'Cozinha planejada', 1440, 1795],
   ['playground', 'com', 'Área de lazer de condomínio', 960, 720],
   ['res-vidro', 'res', 'Sobrado com guarda-corpo de vidro', 561, 328],
@@ -1651,7 +1653,7 @@ lb.addEventListener('touchend', e => { if (tx === null) return; const dx = e.cha
 
 /* Pop-up de categoria, estilo galeria do Instagram */
 const gm = $('#gm'), gmGrade = $('#gm-grade'), gmTit = $('#gm-tit');
-const NOMES = { all: 'Todas as obras', res: 'Residenciais', com: 'Comerciais e industriais', int: 'Interiores' };
+const NOMES = { all: 'Todas as obras', res: 'Residenciais', com: 'Comerciais e industriais', ins: 'Institucionais', int: 'Interiores' };
 let gmLista = [], gmFoco;
 function gmMostra(f) {
   gmLista = OBRAS.map((o, i) => [o, i]).filter(([o]) => f === 'all' || o[1] === f).map(([, i]) => i);
