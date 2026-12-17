@@ -1402,7 +1402,7 @@ html.intro-on body{overflow:hidden}
   <div class="gm-perfil">
     <div class="gm-avatar"><span><img src="img/simbolo-branco.svg" alt="Construmendes Engenharia"></span></div>
     <div class="gm-nome"><h4>construmendesengenharia</h4><div class="gm-bts"><a class="gm-bt azul" href="#contato" data-fecha>Pedir orçamento</a><a class="gm-bt" href="https://wa.me/5543991174505" target="_blank" rel="noopener">WhatsApp</a><a class="gm-bt ico" href="https://instagram.com/construmendesengenharia" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg></a></div></div>
-    <ul class="gm-nums"><li><b id="gm-n">27</b><span>fotos</span></li><li><b>+150</b><span>projetos</span></li><li><b>+30</b><span>anos</span></li></ul>
+    <ul class="gm-nums"><li><b>+150</b><span>projetos</span></li><li><b>+60</b><span>residências</span></li><li><b>+30</b><span>anos</span></li></ul>
     <div class="gm-bio"><b>Construmendes Engenharia</b><span>Gerenciamento e execução de obras</span><span>Residenciais, comerciais e industriais · Londrina e região</span><span class="crea">Eng. Rodrigo F. Mendes Santos · CREA 21.575 D/PR</span></div>
   </div>
   <div class="gm-abas" role="group" aria-label="Categorias"><button type="button" class="dest" data-f="all"><span class="anel"><img src="img/res-brise-sm.jpg" alt="" loading="lazy"></span><small>Todas</small></button><button type="button" class="dest" data-f="res"><span class="anel"><img src="img/casa-balanco-sm.jpg" alt="" loading="lazy"></span><small>Residenciais</small></button><button type="button" class="dest" data-f="com"><span class="anel"><img src="img/comercial-marcelo-sm.jpg" alt="" loading="lazy"></span><small>Comerciais</small></button><button type="button" class="dest" data-f="int"><span class="anel"><img src="img/hall-madeira-sm.jpg" alt="" loading="lazy"></span><small>Interiores</small></button><a class="dest" href="#antes-depois" data-fecha><span class="anel"><img src="img/depois-fac-sm.jpg" alt="" loading="lazy"></span><small>Antes e depois</small></a></div>
@@ -1655,7 +1655,6 @@ const NOMES = { all: 'Todas as obras', res: 'Residenciais', com: 'Comerciais e i
 let gmLista = [], gmFoco;
 function gmMostra(f) {
   gmLista = OBRAS.map((o, i) => [o, i]).filter(([o]) => f === 'all' || o[1] === f).map(([, i]) => i);
-  $('#gm-n').textContent = gmLista.length;
   $('#gm-cat').textContent = NOMES[f];
   $$('.gm-abas button').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === f));
   gmGrade.innerHTML = gmLista.map((i, k) => { const [n, , t] = OBRAS[i]; return `<button type="button" data-k="${k}" aria-label="Ampliar: ${t}"><img src="img/${n}-sm.jpg" srcset="img/${n}-sm.webp 800w" sizes="(min-width:935px) 310px, 34vw" alt="${t}" loading="lazy"><span class="cap">${t}</span></button>`; }).join('');
