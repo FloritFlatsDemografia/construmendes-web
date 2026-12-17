@@ -422,7 +422,16 @@ html.intro-on body{overflow:hidden}
 .gal-full.acel-e .gal-lado.e,.gal-full.acel-d .gal-lado.d{opacity:1}
 .gal-dica{margin-top:16px;font-size:.9rem;color:var(--ink-soft)}
 @media (hover:none),(max-width:700px){.gallery .cap{opacity:1;transform:none;font-size:.9rem;padding:44px 16px 14px}.gal-lado{display:none}}
-@media (max-width:700px){.gallery button{width:82vw}}
+.gal-mov{display:none}
+@media (hover:none),(max-width:700px){
+  .gallery{scroll-snap-type:x mandatory;gap:8px;scroll-padding-inline:8vw}
+  .gallery button{width:min(84vw,520px);scroll-snap-align:center;scroll-snap-stop:always;border-radius:10px}
+  .gal-dica{display:none}
+  .gal-mov{display:flex;align-items:center;gap:14px;margin-top:16px}
+  .gal-mov b{font-weight:600;font-size:.9rem;color:var(--ink-soft);font-variant-numeric:tabular-nums;min-width:54px}
+  .gal-mov i{flex:1;height:3px;border-radius:3px;background:var(--line);overflow:hidden}
+  .gal-mov i span{display:block;height:100%;width:0;background:var(--blue)}
+}
 .ba-cab{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
 .ba-cab .h-section{margin:0}
 .ba-tabs{display:flex;flex-wrap:wrap;gap:8px}
@@ -824,6 +833,7 @@ html.intro-on body{overflow:hidden}
       <div class="gallery" id="gallery" tabindex="0" aria-label="Obras: deslize para ver mais"></div>
       <span class="gal-lado e" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></span><span class="gal-lado d" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>
     </div>
+    <div class="gal-mov" aria-hidden="true"><b id="gal-num"></b><i><span id="gal-prog"></span></i></div>
     <p class="gal-dica" id="gal-dica">Passe o cursor nas laterais para acelerar. Clique numa foto para ampliar.</p>
 
     <div class="ba-grid" id="antes-depois" style="margin-top:clamp(64px,8vw,110px);scroll-margin-top:100px">
@@ -1371,8 +1381,40 @@ $$('.filters button').forEach(b => b.addEventListener('click', () => {
   $$('#gallery button').forEach(g => g.hidden = f !== 'all' && g.dataset.c !== f);
 }));
 
+/* Carrossel no celular: uma foto por vez, avança sozinho a cada 4 s, o dedo encaixa na próxima */
+const modoMovel = matchMedia('(hover: none), (max-width: 700px)').matches;
+if (modoMovel) (function () {
+  const num = $('#gal-num'), prog = $('#gal-prog'), quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const TEMPO = 4000;
+  const itens = () => $$('#gallery button:not([hidden])');
+  const x = b => b.offsetLeft + b.offsetWidth / 2 - gal.clientWidth / 2;
+  function atual() { const v = itens(), c = gal.scrollLeft; let m = 0, d = 1e9; v.forEach((b, i) => { const k = Math.abs(x(b) - c); if (k < d) { d = k; m = i; } }); return m; }
+  function ir(i, suave) { const v = itens(); if (v[i]) gal.scrollTo({ left: x(v[i]), behavior: suave ? 'smooth' : 'instant' }); }
+  function ajusta() {            // laço: mantém a posição no meio das duas cópias
+    const v = itens(), n = v.length / 2, i = atual();
+    if (i < n / 2) ir(i + n); else if (i >= n + n / 2) ir(i - n);
+    num.textContent = (atual() % n) + 1 + ' / ' + n;
+  }
+  let t = 0, ult = 0, tocando = false, visivel = false, fim;
+  gal.addEventListener('touchstart', () => { tocando = true; t = 0; }, { passive: true });
+  gal.addEventListener('touchend', () => { tocando = false; t = 0; }, { passive: true });
+  gal.addEventListener('scroll', () => { clearTimeout(fim); fim = setTimeout(ajusta, 140); num.textContent = (atual() % (itens().length / 2)) + 1 + ' / ' + itens().length / 2; }, { passive: true });
+  new IntersectionObserver(es => visivel = es[0].isIntersecting, { threshold: .5 }).observe(gal);
+  function passo(ts) {
+    const dt = ts - (ult || ts); ult = ts;
+    if (!quieto && visivel && !tocando && !document.hidden && $('#lb').hidden) {
+      t += dt; if (t >= TEMPO) { t = 0; ir(atual() + 1, true); }
+    }
+    prog.style.width = quieto ? '0' : Math.min(100, t / TEMPO * 100) + '%';
+    requestAnimationFrame(passo);
+  }
+  const comeca = () => { ir(itens().length / 2); ajusta(); t = 0; };
+  requestAnimationFrame(() => { comeca(); requestAnimationFrame(passo); });
+  $$('.filters button').forEach(b => b.addEventListener('click', () => requestAnimationFrame(comeca)));
+})();
+
 /* Carrossel de obras: anda sozinho, acelera nas laterais, laço sem fim */
-(function () {
+if (!modoMovel) (function () {
   const box = $('.gal-full'), dica = $('#gal-dica');
   const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches, toque = matchMedia('(hover: none)').matches;
   if (toque) dica.textContent = 'Deslize para ver mais obras. Toque numa foto para ampliar.';
