@@ -372,6 +372,10 @@ html.intro-on body{overflow:hidden}
 .caso h3{font-variation-settings:"wdth" 110;font-weight:700;font-size:1.3rem;line-height:1.2}
 .caso ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
 .caso li{background:#fff;border:1px solid var(--line);padding:6px 12px;font-size:.95rem;font-weight:550}
+.caso li.tem-foto{padding:0;border-color:var(--blue)}
+.caso li.tem-foto button{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border:0;background:none;font:inherit;color:var(--blue);cursor:pointer}
+.caso li.tem-foto button:hover{background:var(--blue);color:#fff}
+.caso li.tem-foto svg{width:15px;height:15px}
 .caso .tipo{color:var(--ink-soft);font-variation-settings:"wdth" 80;text-align:right}
 .caso a{color:var(--blue);font-weight:650;text-decoration:none}
 .caso a:hover{text-decoration:underline}
@@ -1165,7 +1169,7 @@ html.intro-on body{overflow:hidden}
       <div class="caso"><h3>Shopping Catuaí</h3><ul><li>Multi Stampa (duas lojas)</li><li>Botoclinic</li><li>Ibrahin</li></ul><span class="tipo">Comercial</span></div>
       <div class="caso"><h3>Shopping Boulevard</h3><ul><li>Fátima Martins</li><li>Barbearia FM</li><li>Ibrahin</li></ul><span class="tipo">Comercial</span></div>
       <div class="caso"><h3>Concessionárias e oficinas</h3><ul><li>German Car BMW</li><li>Oficina Honda Caiuá</li></ul><span class="tipo">Automotivo</span></div>
-      <div class="caso"><h3>Retrofit de loja de motos</h3><ul><li>Fachada</li><li>Interiores</li></ul><span class="tipo"><a href="#antes-depois">Ver antes e depois</a></span></div>
+      <div class="caso"><h3>Retrofit de loja de motos</h3><ul><li class="tem-foto"><button type="button" data-fotos="antes-fac|Loja de motos: fachada antes da reforma,depois-fac|Loja de motos: fachada depois da reforma"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg>Fachada</button></li><li class="tem-foto"><button type="button" data-fotos="antes-int|Loja de motos: interior antes da reforma,depois-int|Loja de motos: interior depois da reforma"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg>Interiores</button></li></ul><span class="tipo"><a href="#antes-depois">Ver antes e depois</a></span></div>
     </div>
   </div>
 </section>
@@ -1636,7 +1640,7 @@ const lb = $('#lb'), lbImg = $('img', lb), lbCap = $('p', lb);
 let cur = 0, lbLista = OBRAS.map((_, i) => i), lastFocus;
 function show(i) {
   cur = (i + lbLista.length) % lbLista.length;
-  const [f, , t] = OBRAS[lbLista[cur]];
+  const it = lbLista[cur], [f, , t] = typeof it === 'number' ? OBRAS[it] : it;
   lbImg.src = `img/${f}.webp`; lbImg.alt = t; lbCap.textContent = `${t}  ·  ${cur + 1}/${lbLista.length}`;
 }
 function open(i) { lastFocus = document.activeElement; show(i); lb.hidden = false; document.body.style.overflow = 'hidden'; $('.x', lb).focus(); }
@@ -1650,6 +1654,11 @@ lb.addEventListener('click', e => { if (e.target === lb) close(); });
 let tx = null;
 lb.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
 lb.addEventListener('touchend', e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1)); tx = null; });
+
+$$('[data-fotos]').forEach(b => b.addEventListener('click', () => {
+  lbLista = b.dataset.fotos.split(',').map(x => { const [f, t] = x.split('|'); return [f, '', t]; });
+  open(0);
+}));
 
 /* Pop-up de categoria, estilo galeria do Instagram */
 const gm = $('#gm'), gmGrade = $('#gm-grade'), gmTit = $('#gm-tit');
