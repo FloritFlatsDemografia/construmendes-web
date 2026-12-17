@@ -462,7 +462,7 @@ html.intro-on body{overflow:hidden}
 .ba-tabs button{background:#fff;border:1.5px solid var(--line);padding:9px 16px;border-radius:999px;font-weight:550;cursor:pointer}
 .ba-tabs button[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
 .ba-painel[hidden]{display:none}
-@media (max-width:700px){.ba-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(var(--gut) * -1);padding-inline:var(--gut)}.ba-tabs button{flex:none}}
+@media (max-width:700px){.ba-tabs{gap:6px}.ba-tabs button{padding:8px 13px;font-size:.92rem}}
 .lb{position:fixed;inset:0;z-index:300;background:rgba(12,20,28,.95);display:grid;grid-template-rows:1fr auto;place-items:center;padding:56px 64px 24px}
 .lb[hidden]{display:none}
 .lb img{max-width:100%;max-height:calc(100svh - 140px);object-fit:contain}
@@ -862,8 +862,8 @@ html.intro-on body{overflow:hidden}
         <h3 class="h-section" style="font-size:clamp(1.6rem,2.6vw,2.2rem)">Antes e depois</h3>
         <div class="ba-tabs" role="tablist" aria-label="Escolha a obra">
           <button type="button" role="tab" id="bt-0" aria-controls="bp-0" aria-selected="true">Comunidade espiritual</button>
-          <button type="button" role="tab" id="bt-1" aria-controls="bp-1" aria-selected="false" tabindex="-1">Loja de motos: fachada</button>
-          <button type="button" role="tab" id="bt-2" aria-controls="bp-2" aria-selected="false" tabindex="-1">Loja de motos: interior</button>
+          <button type="button" role="tab" id="bt-1" aria-controls="bp-1" aria-selected="false" tabindex="-1">Motos: fachada</button>
+          <button type="button" role="tab" id="bt-2" aria-controls="bp-2" aria-selected="false" tabindex="-1">Motos: interior</button>
         </div>
       </div>
       <div class="ba-alto ba-painel" role="tabpanel" id="bp-0" aria-labelledby="bt-0">
@@ -1468,6 +1468,14 @@ function show(i) {
 function open(i) { lastFocus = document.activeElement; show(i); lb.hidden = false; document.body.style.overflow = 'hidden'; $('.x', lb).focus(); }
 function close() { lb.hidden = true; document.body.style.overflow = gm.hidden ? '' : 'hidden'; lastFocus && lastFocus.focus(); }
 gal.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { lbLista = OBRAS.map((_, i) => i); open(+b.dataset.i); } });
+
+$('.x', lb).onclick = close;
+$('.prev', lb).onclick = () => show(cur - 1);
+$('.next', lb).onclick = () => show(cur + 1);
+lb.addEventListener('click', e => { if (e.target === lb) close(); });
+let tx = null;
+lb.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
+lb.addEventListener('touchend', e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1)); tx = null; });
 
 /* Pop-up de categoria, estilo galeria do Instagram */
 const gm = $('#gm'), gmGrade = $('#gm-grade'), gmTit = $('#gm-tit');
