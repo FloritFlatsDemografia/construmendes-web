@@ -409,7 +409,7 @@ html.intro-on body{overflow:hidden}
 .gal-full{position:relative;width:100vw;margin-left:calc(50% - 50vw)}
 .gallery{display:flex;gap:3px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch;outline-offset:-3px}
 .gallery::-webkit-scrollbar{display:none}
-.gallery button{flex:none;width:clamp(280px,31vw,500px);aspect-ratio:1;overflow:hidden;border:0;padding:0;margin:0;background:var(--concrete);cursor:zoom-in;position:relative;text-align:left}
+.gallery button{flex:none;width:clamp(300px,38vw,760px);aspect-ratio:1;overflow:hidden;border:0;padding:0;margin:0;background:var(--concrete);cursor:zoom-in;position:relative;text-align:left}
 .gallery button[hidden]{display:none}
 .gallery img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease),filter .5s}
 .gallery:hover button:not(:hover) img{filter:saturate(.75) brightness(.92)}
@@ -432,7 +432,7 @@ html.intro-on body{overflow:hidden}
   .duas .trilho{display:flex;gap:3px;width:max-content;animation:gal-anda 90s linear infinite}
   .duas .fila.v .trilho{animation-direction:reverse;animation-duration:110s}
   .duas .fila:active .trilho{animation-play-state:paused}
-  .duas button{width:42vw;max-width:260px}
+  .duas button{width:64vw;max-width:400px}
   .duas .cap{display:none}
   .gal-dica{margin-top:14px}
 }
@@ -456,6 +456,30 @@ html.intro-on body{overflow:hidden}
 .gm-grade button:hover img{transform:scale(1.05)}
 .gm-grade .cap{position:absolute;left:0;right:0;bottom:0;padding:30px 10px 8px;color:#fff;font-size:.8rem;font-weight:600;line-height:1.25;text-align:left;background:linear-gradient(180deg,rgba(12,20,28,0),rgba(12,20,28,.75));opacity:0;transition:opacity .25s}
 .gm-grade button:hover .cap{opacity:1}
+ .ad{position:relative;height:280vh;background:#0f1a24;color:#fff}
+.ad-palco{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center;padding-top:62px;overflow:hidden}
+.ad-palco .wrap{width:100%}
+.ad-cab{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(24px,4vh,44px)}
+.ad-cab .h-section{color:#fff;margin:0}
+.ad-cab .lead{color:rgba(255,255,255,.7);margin:0}
+.ad-grade{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,1.6vw,24px);max-width:calc((100svh - 330px) * 4);margin-inline:auto}
+.ad-card{margin:0;--p:0}
+.ad-foto{position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:14px;background:#1c2a37;box-shadow:0 30px 60px -30px rgba(0,0,0,.7)}
+.ad-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ad-foto img:first-child{filter:saturate(.7);transform:scale(calc(1 + var(--p) * .06))}
+.ad-foto .dep{clip-path:inset(calc((1 - var(--p)) * 100%) 0 0 0);transform:scale(calc(1.08 - var(--p) * .08))}
+.ad-linha{position:absolute;left:0;right:0;top:calc((1 - var(--p)) * 100%);height:3px;margin-top:-1.5px;background:#fff;box-shadow:0 0 22px 4px rgba(2,125,195,.9);opacity:calc(min(var(--p) * 25, (1 - var(--p)) * 25, 1));z-index:2}
+.ad-tag{position:absolute;top:14px;left:14px;z-index:3;padding:6px 13px;border-radius:999px;font-weight:650;font-size:.85rem;color:#fff}
+.ad-tag.a{background:rgba(12,20,28,.6);opacity:calc(1 - var(--p) * 2.2)}
+.ad-tag.d{background:var(--blue);opacity:calc(var(--p) * 2.2 - 1.2)}
+.ad-card figcaption{margin-top:16px}
+.ad-card figcaption b{display:block;font-size:1.08rem;font-weight:650;line-height:1.25}
+.ad-card figcaption span{display:block;margin-top:5px;color:rgba(255,255,255,.65);font-size:.95rem;line-height:1.45}
+@media (max-width:760px){
+  .ad{height:auto}
+  .ad-palco{position:static;height:auto;padding-block:72px}
+  .ad-grade{grid-template-columns:1fr;gap:40px;max-width:none}
+}
 .ba-cab{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
 .ba-cab .h-section{margin:0}
 .ba-tabs{display:flex;flex-wrap:wrap;gap:8px}
@@ -856,51 +880,6 @@ html.intro-on body{overflow:hidden}
       <span class="gal-lado e" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></span><span class="gal-lado d" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></span>
     </div>
     <p class="gal-dica" id="gal-dica">Passe o cursor nas laterais para acelerar. Clique numa foto para ampliar.</p>
-
-    <div class="ba-grid" id="antes-depois" style="margin-top:clamp(64px,8vw,110px);scroll-margin-top:100px">
-      <div class="ba-cab">
-        <h3 class="h-section" style="font-size:clamp(1.6rem,2.6vw,2.2rem)">Antes e depois</h3>
-        <div class="ba-tabs" role="tablist" aria-label="Escolha a obra">
-          <button type="button" role="tab" id="bt-0" aria-controls="bp-0" aria-selected="true">Comunidade espiritual</button>
-          <button type="button" role="tab" id="bt-1" aria-controls="bp-1" aria-selected="false" tabindex="-1">Motos: fachada</button>
-          <button type="button" role="tab" id="bt-2" aria-controls="bp-2" aria-selected="false" tabindex="-1">Motos: interior</button>
-        </div>
-      </div>
-      <div class="ba-alto ba-painel" role="tabpanel" id="bp-0" aria-labelledby="bt-0">
-        <div class="ba" style="--x:50%;--xn:50">
-          <img src="img/sede-antes.jpg" srcset="img/sede-antes-sm.webp 800w, img/sede-antes.webp 1600w" sizes="(max-width:820px) 100vw, 700px" alt="Antes: imóvel antigo de dois pavimentos com grades na frente" loading="lazy">
-          <img class="after" src="img/sede-depois.jpg" srcset="img/sede-depois-sm.webp 800w, img/sede-depois.webp 1600w" sizes="(max-width:820px) 100vw, 700px" alt="Depois: sede nova com pele de vidro e brises de madeira na fachada" loading="lazy">
-          <span class="lbl a">Antes</span><span class="lbl d">Depois</span>
-          <span class="linha"></span><span class="alca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
-          <input type="range" min="0" max="100" value="50" aria-label="Comparar antes e depois da sede da comunidade">
-        </div>
-        <div class="ba-lado">
-          <h4 class="h-sub">Comunidade de crescimento espiritual</h4>
-          <p class="ba-cap">O imóvel antigo deu lugar a uma sede nova, com pele de vidro e brises de madeira na fachada. Arraste para comparar.</p>
-          <div class="ba-seg meio" role="group" aria-label="Mostrar"><button type="button" data-v="100" aria-pressed="false">Antes</button><button type="button" data-v="0" aria-pressed="false">Depois</button></div>
-        </div>
-      </div>
-      <div class="ba-painel" role="tabpanel" id="bp-1" aria-labelledby="bt-1" hidden>
-        <div class="ba" style="--x:50%;--xn:50">
-          <img src="img/antes-fac.jpg" srcset="img/antes-fac-sm.webp 800w, img/antes-fac.webp 1600w" sizes="(max-width:1240px) 100vw, 1180px" alt="Fachada antes da reforma: casa antiga verde com portas de madeira" loading="lazy">
-          <img class="after" src="img/depois-fac.jpg" srcset="img/depois-fac-sm.webp 800w, img/depois-fac.webp 1600w" sizes="(max-width:1240px) 100vw, 1180px" alt="Fachada depois da reforma: loja de motos moderna com vitrines" loading="lazy">
-          <span class="lbl a">Antes</span><span class="lbl d">Depois</span>
-          <span class="linha"></span><span class="alca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
-          <input type="range" min="0" max="100" value="50" aria-label="Comparar antes e depois da fachada">
-        </div>
-        <div class="ba-pe"><p class="ba-cap">Retrofit comercial: residência antiga transformada em loja e oficina de motocicletas.</p><div class="ba-seg meio" role="group" aria-label="Mostrar"><button type="button" data-v="100" aria-pressed="false">Antes</button><button type="button" data-v="0" aria-pressed="false">Depois</button></div></div>
-      </div>
-      <div class="ba-painel" role="tabpanel" id="bp-2" aria-labelledby="bt-2" hidden>
-        <div class="ba" style="--x:50%;--xn:50">
-          <img src="img/antes-int.jpg" srcset="img/antes-int-sm.webp 800w, img/antes-int.webp 1600w" sizes="(max-width:1240px) 100vw, 1180px" alt="Interior antes da reforma: paredes verdes e forro danificado" loading="lazy">
-          <img class="after" src="img/depois-int.jpg" srcset="img/depois-int-sm.webp 800w, img/depois-int.webp 1600w" sizes="(max-width:1240px) 100vw, 1180px" alt="Interior depois da reforma: bar com balcão de madeira e iluminação pendente" loading="lazy">
-          <span class="lbl a">Antes</span><span class="lbl d">Depois</span>
-          <span class="linha"></span><span class="alca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
-          <input type="range" min="0" max="100" value="50" aria-label="Comparar antes e depois do interior">
-        </div>
-        <div class="ba-pe"><p class="ba-cap">O mesmo imóvel por dentro: novo forro, instalações e acabamentos.</p><div class="ba-seg meio" role="group" aria-label="Mostrar"><button type="button" data-v="100" aria-pressed="false">Antes</button><button type="button" data-v="0" aria-pressed="false">Depois</button></div></div>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -944,6 +923,47 @@ html.intro-on body{overflow:hidden}
     </div>
     <p style="margin-top:28px"><a href="gerenciamento-de-obras-londrina.html" style="color:var(--blue);font-weight:650">Veja em detalhe como funciona o gerenciamento de obras</a></p>
     <div class="extra"><b>Também fazemos:</b><span>orçamentos avulsos e consultoria</span><span>reformas e ampliações</span><span>obras comerciais e galpões</span></div>
+  </div>
+</section>
+
+<!-- ANTES E DEPOIS: as fotos se transformam com o scroll -->
+<section class="ad" id="antes-depois" aria-label="Antes e depois">
+  <div class="ad-palco">
+    <div class="wrap">
+      <div class="ad-cab">
+        <h2 class="h-section">Antes e depois</h2>
+        <p class="lead">Role a página e veja cada obra se transformar.</p>
+      </div>
+      <div class="ad-grade">
+      <figure class="ad-card">
+        <div class="ad-foto">
+          <img src="img/sede-antes.jpg" srcset="img/sede-antes-sm.webp 800w, img/sede-antes.webp 1600w" sizes="(max-width:760px) 100vw, 400px" alt="Antes: imóvel antigo de dois pavimentos com grades na frente" loading="lazy">
+          <img class="dep" src="img/sede-depois.jpg" srcset="img/sede-depois-sm.webp 800w, img/sede-depois.webp 1600w" sizes="(max-width:760px) 100vw, 400px" alt="Depois: sede nova com pele de vidro e brises de madeira" loading="lazy">
+          <span class="ad-linha" aria-hidden="true"></span>
+          <span class="ad-tag a">Antes</span><span class="ad-tag d">Depois</span>
+        </div>
+        <figcaption><b>Comunidade de crescimento espiritual</b><span>O imóvel antigo deu lugar a uma sede nova, com pele de vidro e brises de madeira.</span></figcaption>
+      </figure>
+      <figure class="ad-card">
+        <div class="ad-foto">
+          <img src="img/antes-fac.jpg" srcset="img/antes-fac-sm.webp 800w, img/antes-fac.webp 1600w" sizes="(max-width:760px) 100vw, 400px" alt="Fachada antes da reforma: casa antiga verde com portas de madeira" loading="lazy">
+          <img class="dep" src="img/depois-fac.jpg" srcset="img/depois-fac-sm.webp 800w, img/depois-fac.webp 1600w" sizes="(max-width:760px) 100vw, 400px" alt="Fachada depois da reforma: loja de motos moderna com vitrines" loading="lazy">
+          <span class="ad-linha" aria-hidden="true"></span>
+          <span class="ad-tag a">Antes</span><span class="ad-tag d">Depois</span>
+        </div>
+        <figcaption><b>Loja de motos: fachada</b><span>Residência antiga transformada em loja e oficina de motocicletas.</span></figcaption>
+      </figure>
+      <figure class="ad-card">
+        <div class="ad-foto">
+          <img src="img/antes-int.jpg" srcset="img/antes-int-sm.webp 800w, img/antes-int.webp 1600w" sizes="(max-width:760px) 100vw, 400px" alt="Interior antes da reforma: paredes verdes e forro danificado" loading="lazy">
+          <img class="dep" src="img/depois-int.jpg" srcset="img/depois-int-sm.webp 800w, img/depois-int.webp 1600w" sizes="(max-width:760px) 100vw, 400px" alt="Interior depois da reforma: bar com balcão de madeira e iluminação pendente" loading="lazy">
+          <span class="ad-linha" aria-hidden="true"></span>
+          <span class="ad-tag a">Antes</span><span class="ad-tag d">Depois</span>
+        </div>
+        <figcaption><b>Loja de motos: interior</b><span>O mesmo imóvel por dentro: novo forro, instalações e acabamentos.</span></figcaption>
+      </figure>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -1043,7 +1063,7 @@ html.intro-on body{overflow:hidden}
       <div class="caso"><h3>Shopping Catuaí</h3><ul><li>Multi Stampa (duas lojas)</li><li>Botoclinic</li><li>Ibrahin</li></ul><span class="tipo">Comercial</span></div>
       <div class="caso"><h3>Shopping Boulevard</h3><ul><li>Fátima Martins</li><li>Barbearia FM</li><li>Ibrahin</li></ul><span class="tipo">Comercial</span></div>
       <div class="caso"><h3>Concessionárias e oficinas</h3><ul><li>German Car BMW</li><li>Oficina Honda Caiuá</li></ul><span class="tipo">Automotivo</span></div>
-      <div class="caso"><h3>Retrofit de loja de motos</h3><ul><li>Fachada</li><li>Interiores</li></ul><span class="tipo"><a href="#antes-depois" data-aba="1">Ver antes e depois</a></span></div>
+      <div class="caso"><h3>Retrofit de loja de motos</h3><ul><li>Fachada</li><li>Interiores</li></ul><span class="tipo"><a href="#antes-depois">Ver antes e depois</a></span></div>
     </div>
   </div>
 </section>
@@ -1399,7 +1419,7 @@ const OBRAS = [
 ];
 const gal = $('#gallery');
 const galItem = ([f, c, t], i, dup) =>
-  `<button data-c="${c}" data-i="${i}"${dup ? ' class="dup" tabindex="-1" aria-hidden="true"' : ` aria-label="Ampliar: ${t}"`}><img src="img/${f}-sm.jpg" srcset="img/${f}-sm.webp 800w, img/${f}.webp 1600w" sizes="(max-width:700px) 82vw, 500px" alt="${dup ? '' : t}" loading="lazy"><span class="cap">${t}</span></button>`;
+  `<button data-c="${c}" data-i="${i}"${dup ? ' class="dup" tabindex="-1" aria-hidden="true"' : ` aria-label="Ampliar: ${t}"`}><img src="img/${f}-sm.jpg" srcset="img/${f}-sm.webp 800w, img/${f}.webp 1600w" sizes="(max-width:700px) 64vw, 760px" alt="${dup ? '' : t}" loading="lazy"><span class="cap">${t}</span></button>`;
 gal.innerHTML = OBRAS.map((o, i) => galItem(o, i)).join('') + OBRAS.map((o, i) => galItem(o, i, 1)).join('');
 
 /* Celular: duas filas de fotos andando em sentidos opostos */
@@ -1418,10 +1438,13 @@ if (!modoMovel) (function () {
   const box = $('.gal-full'), dica = $('#gal-dica');
   const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches, toque = matchMedia('(hover: none)').matches;
   if (toque) dica.textContent = 'Deslize para ver mais obras. Toque numa foto para ampliar.';
-  const BASE = 38, MAX = 1100;            // px por segundo
-  let alvo = BASE, vel = BASE, pos = 0, ult = 0, visivel = false, pausaAte = 0, dentro = false;
+  const MAX = 1100;                      // px por segundo nas laterais
+  // mesma velocidade do letreiro de clientes (metade da faixa a cada ciclo da animação)
+  const ritmo = () => { const f = $('.letreiro .faixa'); if (!f) return 80; const d = parseFloat(getComputedStyle(f).animationDuration) || 38; return f.offsetWidth / 2 / d; };
+  let BASE = ritmo();
+  let alvo = BASE, vel = 0, pos = 0, ult = 0, visivel = false, pausaAte = 0, dentro = false;
   const metade = () => { const d = gal.querySelector('button.dup:not([hidden])'); return d ? d.offsetLeft - gal.firstElementChild.offsetLeft : 0; };
-  function laco() { const m = metade(); if (!m) return; if (gal.scrollLeft >= m) gal.scrollLeft -= m; else if (gal.scrollLeft <= 0) gal.scrollLeft += m; pos = gal.scrollLeft; }
+  function laco() { const m = metade(); if (!m) return; if (pos >= m) pos -= m; else if (pos <= 0) pos += m; else return; gal.scrollLeft = pos; }
   box.addEventListener('mousemove', e => {
     const r = box.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, z = .2;
     box.classList.toggle('acel-e', x < z); box.classList.toggle('acel-d', x > 1 - z);
@@ -1430,18 +1453,20 @@ if (!modoMovel) (function () {
     else alvo = BASE * .35;               // no centro vai mais devagar, para olhar a foto
   });
   box.addEventListener('mouseenter', () => dentro = true);
+  const novoRitmo = () => { const b = ritmo(); if (!dentro) alvo = b; BASE = b; };
+  addEventListener('load', novoRitmo); addEventListener('resize', novoRitmo); document.fonts && document.fonts.ready.then(novoRitmo);
   box.addEventListener('mouseleave', () => { dentro = false; alvo = BASE; box.classList.remove('acel-e', 'acel-d'); });
   const parar = () => pausaAte = performance.now() + 2500;
   ['touchstart', 'wheel', 'keydown'].forEach(t => gal.addEventListener(t, parar, { passive: true }));
   gal.addEventListener('touchmove', parar, { passive: true });
-  gal.addEventListener('scroll', () => { if (Math.abs(gal.scrollLeft - pos) > 2) { laco(); pos = gal.scrollLeft; } }, { passive: true });
+  gal.addEventListener('scroll', () => { if (Math.abs(gal.scrollLeft - pos) > 4) { pos = gal.scrollLeft; laco(); } }, { passive: true });
   let visto = false;
   new IntersectionObserver(es => { visivel = es[0].isIntersecting; if (visivel && !visto) { box.classList.add('entra'); setTimeout(() => visto = true, 1200); } }, { threshold: .4 }).observe(box);
   function passo(t) {
     const dt = Math.min(.05, (t - (ult || t)) / 1000); ult = t;
     const ativo = visivel && !document.hidden && $('#lb').hidden && t > pausaAte;
     vel += ((ativo ? alvo : 0) - vel) * Math.min(1, dt * (visto ? 6 : 1.2));
-    if (Math.abs(vel) > .5) { pos += vel * dt; gal.scrollLeft = pos; if (Math.abs(gal.scrollLeft - pos) > 1.5) pos = gal.scrollLeft; laco(); }
+    if (Math.abs(vel) > .5) { pos += vel * dt; gal.scrollLeft = pos; if (Math.abs(gal.scrollLeft - pos) > 4) pos = gal.scrollLeft; laco(); }
     else pos = gal.scrollLeft;
     requestAnimationFrame(passo);
   }
@@ -1456,6 +1481,25 @@ baTabs.forEach((t, i) => {
   t.addEventListener('keydown', e => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d) { const n = (i + d + baTabs.length) % baTabs.length; baAba(n); baTabs[n].focus(); } });
 });
 $$('a[data-aba]').forEach(a => a.addEventListener('click', () => baAba(+a.dataset.aba)));
+
+/* Antes e depois: a foto "depois" sobe por cima do "antes" conforme o scroll */
+(function () {
+  const sec = $('#antes-depois'), cards = $$('.ad-card', sec), mq = matchMedia('(max-width: 760px)');
+  const lim = v => Math.max(0, Math.min(1, v)), suave = v => v * v * (3 - 2 * v);
+  let pedido = false;
+  function atualiza() {
+    pedido = false;
+    const vh = innerHeight;
+    if (mq.matches) {
+      cards.forEach(c => { const r = c.getBoundingClientRect(); c.style.setProperty('--p', suave(lim((vh * .82 - r.top) / (vh * .5))).toFixed(4)); });
+    } else {
+      const r = sec.getBoundingClientRect(), prog = lim(-r.top / Math.max(1, r.height - vh));
+      cards.forEach((c, i) => c.style.setProperty('--p', suave(lim((prog - .06 - i * .2) / .42)).toFixed(4)));
+    }
+  }
+  const pede = () => { if (!pedido) { pedido = true; requestAnimationFrame(atualiza); } };
+  addEventListener('scroll', pede, { passive: true }); addEventListener('resize', pede); atualiza();
+})();
 
 /* Lightbox */
 const lb = $('#lb'), lbImg = $('img', lb), lbCap = $('p', lb);
