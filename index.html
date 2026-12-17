@@ -456,7 +456,15 @@ html.intro-on body{overflow:hidden}
 .gm-grade button:hover img{transform:scale(1.05)}
 .gm-grade .cap{position:absolute;left:0;right:0;bottom:0;padding:30px 10px 8px;color:#fff;font-size:.8rem;font-weight:600;line-height:1.25;text-align:left;background:linear-gradient(180deg,rgba(12,20,28,0),rgba(12,20,28,.75));opacity:0;transition:opacity .25s}
 .gm-grade button:hover .cap{opacity:1}
-.ad{position:relative;height:440vh;background:#0f1a24;color:#fff}
+.ad{position:relative;background:#0f1a24;color:#fff}
+.ad-pc{padding-block:clamp(72px,9vw,120px)}
+.ad-pc .ba-lado .h-sub{color:#fff;font-size:1.45rem}
+.ad-pc .ba-cap{color:rgba(255,255,255,.72)}
+.ad-pc .ba-cap b{color:#fff;font-weight:650}
+.ad-pc .ba-lado .ba-cap + .ba-cap{margin-top:12px}
+.ad-pc .ba-grid{gap:56px}
+@media (min-width:761px){.ad-palco{display:none!important}}
+@media (max-width:760px){.ad-pc{display:none}}
 .ad-palco{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center;padding-top:62px;overflow:hidden}
 .ad-palco .wrap{width:100%}
 .ad-cab{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:clamp(18px,3vh,36px)}
@@ -934,6 +942,49 @@ html.intro-on body{overflow:hidden}
 
 <!-- ANTES E DEPOIS: as fotos se transformam com o scroll -->
 <section class="ad" id="antes-depois" aria-label="Antes e depois">
+  <div class="wrap ad-pc">
+    <div class="ad-cab">
+      <h2 class="h-section">Antes e depois</h2>
+      <p class="lead">Arraste a linha para comparar cada obra.</p>
+    </div>
+    <div class="ba-grid">
+      <div class="ba-alto">
+        <div class="ba" style="--x:50%;--xn:50">
+          <img src="img/sede-antes.jpg" srcset="img/sede-antes-sm.webp 800w, img/sede-antes.webp 1600w" sizes="(max-width:1240px) 60vw, 700px" alt="Antes: imóvel antigo de dois pavimentos com grades na frente" loading="lazy">
+          <img class="after" src="img/sede-depois.jpg" srcset="img/sede-depois-sm.webp 800w, img/sede-depois.webp 1600w" sizes="(max-width:1240px) 60vw, 700px" alt="Depois: sede nova com pele de vidro e brises de madeira" loading="lazy">
+          <span class="lbl a">Antes</span><span class="lbl d">Depois</span>
+          <span class="linha"></span><span class="alca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
+          <input type="range" min="0" max="100" value="50" aria-label="Comparar antes e depois da sede da comunidade">
+        </div>
+        <div class="ba-lado">
+          <h3 class="h-sub">Comunidade de crescimento espiritual</h3>
+          <p class="ba-cap">Um imóvel antigo de dois pavimentos, com grades e escada externa, deu lugar a uma sede nova.</p>
+          <p class="ba-cap">A fachada ganhou linhas limpas, uma pele de vidro na circulação vertical e um grande painel de brises de madeira que filtra a luz dos salões.</p>
+          <div class="ba-seg meio" role="group" aria-label="Mostrar"><button type="button" data-v="100" aria-pressed="false">Antes</button><button type="button" data-v="0" aria-pressed="false">Depois</button></div>
+        </div>
+      </div>
+      <div>
+        <div class="ba" style="--x:50%;--xn:50">
+          <img src="img/antes-fac.jpg" srcset="img/antes-fac-sm.webp 800w, img/antes-fac.webp 1600w" sizes="(max-width:1240px) 100vw, 1180px" alt="Fachada antes da reforma: casa antiga verde com portas de madeira" loading="lazy">
+          <img class="after" src="img/depois-fac.jpg" srcset="img/depois-fac-sm.webp 800w, img/depois-fac.webp 1600w" sizes="(max-width:1240px) 100vw, 1180px" alt="Fachada depois da reforma: loja de motos moderna com vitrines" loading="lazy">
+          <span class="lbl a">Antes</span><span class="lbl d">Depois</span>
+          <span class="linha"></span><span class="alca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
+          <input type="range" min="0" max="100" value="50" aria-label="Comparar antes e depois da fachada">
+        </div>
+        <div class="ba-pe"><p class="ba-cap"><b>Loja de motos: fachada.</b> Residência antiga transformada em loja e oficina de motocicletas.</p><div class="ba-seg meio" role="group" aria-label="Mostrar"><button type="button" data-v="100" aria-pressed="false">Antes</button><button type="button" data-v="0" aria-pressed="false">Depois</button></div></div>
+      </div>
+      <div>
+        <div class="ba" style="--x:50%;--xn:50">
+          <img src="img/antes-int.jpg" srcset="img/antes-int-sm.webp 800w, img/antes-int.webp 1600w" sizes="(max-width:1240px) 100vw, 1180px" alt="Interior antes da reforma: paredes verdes e forro danificado" loading="lazy">
+          <img class="after" src="img/depois-int.jpg" srcset="img/depois-int-sm.webp 800w, img/depois-int.webp 1600w" sizes="(max-width:1240px) 100vw, 1180px" alt="Interior depois da reforma: bar com balcão de madeira e iluminação pendente" loading="lazy">
+          <span class="lbl a">Antes</span><span class="lbl d">Depois</span>
+          <span class="linha"></span><span class="alca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
+          <input type="range" min="0" max="100" value="50" aria-label="Comparar antes e depois do interior">
+        </div>
+        <div class="ba-pe"><p class="ba-cap"><b>Loja de motos: interior.</b> O mesmo imóvel por dentro: novo forro, instalações e acabamentos.</p><div class="ba-seg meio" role="group" aria-label="Mostrar"><button type="button" data-v="100" aria-pressed="false">Antes</button><button type="button" data-v="0" aria-pressed="false">Depois</button></div></div>
+      </div>
+    </div>
+  </div>
   <div class="ad-palco">
     <div class="wrap">
       <div class="ad-cab">
@@ -1521,8 +1572,8 @@ $$('a[data-aba]').forEach(a => a.addEventListener('click', () => baAba(+a.datase
   }
   let visivel = false;
   new IntersectionObserver(es => visivel = es[0].isIntersecting).observe(sec);
-  function quadro() { if (visivel) (mq.matches ? celular : computador)(); requestAnimationFrame(quadro); }
-  medidas(); computador();
+  function quadro() { if (visivel && mq.matches) celular(); requestAnimationFrame(quadro); }
+  medidas();
   addEventListener('resize', () => { medidas(); }); addEventListener('load', medidas); document.fonts && document.fonts.ready.then(medidas);
   requestAnimationFrame(quadro);
 })();
