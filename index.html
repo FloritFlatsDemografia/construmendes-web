@@ -432,8 +432,8 @@ html.intro-on body{overflow:hidden}
   .duas .trilho{display:flex;gap:3px;width:max-content;animation:gal-anda 90s linear infinite}
   .duas .fila.v .trilho{animation-direction:reverse;animation-duration:110s}
   .duas .fila:active .trilho{animation-play-state:paused}
-  .duas button{width:64vw;max-width:400px}
-  .duas .cap{display:none}
+  .duas button{width:86vw;max-width:520px}
+  .duas .cap{display:block!important;opacity:1}
   .gal-dica{margin-top:14px}
 }
 @keyframes gal-anda{to{transform:translateX(calc(-50% - 1.5px))}}
@@ -1482,10 +1482,14 @@ gal.innerHTML = OBRAS.map((o, i) => galItem(o, i)).join('') + OBRAS.map((o, i) =
 /* Celular: duas filas de fotos andando em sentidos opostos */
 const modoMovel = matchMedia('(hover: none), (max-width: 700px)').matches;
 if (modoMovel) {
-  const A = OBRAS.map((o, i) => [o, i]).filter((_, k) => k % 2 === 0), B = OBRAS.map((o, i) => [o, i]).filter((_, k) => k % 2 === 1);
+  const A = OBRAS.map((o, i) => [o, i]);
   const fila = (lista, cls) => `<div class="fila ${cls}"><div class="trilho">${lista.map(([o, i]) => galItem(o, i)).join('')}${lista.map(([o, i]) => galItem(o, i, 1)).join('')}</div></div>`;
   gal.classList.add('duas'); gal.removeAttribute('tabindex');
-  gal.innerHTML = fila(A, 'i') + fila(B, 'v');
+  gal.innerHTML = fila(A, 'i');
+  // mesma velocidade do letreiro de clientes
+  const trilho = $('.trilho', gal), ritmoM = () => { const f = $('.letreiro .faixa'); if (!f) return 80; const d = parseFloat(getComputedStyle(f).animationDuration) || 38; return f.offsetWidth / 2 / d; };
+  const durM = () => trilho.style.animationDuration = (trilho.scrollWidth / 2 / ritmoM()).toFixed(1) + 's';
+  durM(); addEventListener('load', durM); addEventListener('resize', durM);
   $('.gal-full').classList.add('entra');
   $('#gal-dica').textContent = 'Toque numa foto para ampliar, ou escolha uma categoria para ver todas.';
 }
